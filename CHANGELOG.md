@@ -17,11 +17,20 @@ release.
 - The text editor has a style menu with five heading levels, regrouped buttons,
   and a labelled link button that can also remove a link.
 - An import file can be up to 5 MiB.
+- The definitions list has one card for toolbar and table. The toolbar holds an
+  EN/DE/RU switch, a compact search field, sorting, and icon buttons. It and the
+  column headings stay in view while the table scrolls.
+- A click anywhere in a list row opens the definition. Edit and Delete are icon
+  buttons, and every icon button shows its name on hover.
+- The definition view is split into cards. It no longer shows the slug or a
+  Refresh button, and it hides the examples and images cards when they are
+  empty.
 - The slug field is gone. The slug comes from the English title, and a title
   that another definition already uses blocks the save with a warning.
 
 ### Added
 
+- A favicon.
 - Import of a definition in all three languages from a txt, md, xml or json
   file.
 - Up to five images can be chosen for a new definition. They upload after it is
@@ -37,6 +46,7 @@ release.
 
 ### Added
 
+- A favicon.
 - A searchable and sortable definition table with create, edit, detail, and
   delete workflows.
 - English, German, and Russian interface text and definition content.

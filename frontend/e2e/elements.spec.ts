@@ -39,9 +39,7 @@ test('table, language independence, search, sorting, history, and links', async 
   await expect(rows.first()).toContainText('Alpha')
   await page.getByLabel('Sort by', { exact: true }).selectOption('newest')
   await expect(rows.first()).toContainText('Missing German')
-  await page
-    .getByLabel('Definition language', { exact: true })
-    .selectOption('DE')
+  await page.getByRole('radio', { name: 'DE', exact: true }).click()
   await page.getByLabel('Search title or slug', { exact: true }).fill(' APF ')
   await expect(rows).toHaveCount(1)
   await expect(rows.first()).toContainText('Apfel')
@@ -50,16 +48,19 @@ test('table, language independence, search, sorting, history, and links', async 
   await expect(rows.first()).toContainText('Apfel')
   await expect(rows.last()).toContainText('Translation missing (missing)')
   await chooseInterfaceLanguage(page, 'ru')
-  await expect(page.getByLabel('Язык терминов', { exact: true })).toHaveValue(
-    'DE',
-  )
+  await expect(
+    page
+      .getByRole('radiogroup', { name: 'Язык терминов' })
+      .getByRole('radio', { name: 'DE', exact: true }),
+  ).toBeChecked()
   await expect(rows.first()).toContainText('Apfel')
-  await page.getByRole('link', { name: 'Apfel', exact: true }).click()
+  await expect(page.getByRole('status')).toContainText('Показано: 3 / 3')
+  await rows.first().getByRole('cell', { name: 'beta', exact: true }).click()
   await expect(page).toHaveURL(/\/it-definitions\/beta-id\?language=DE$/)
   await page.goBack()
-  await expect(page.getByLabel('Язык терминов', { exact: true })).toHaveValue(
-    'DE',
-  )
+  await expect(
+    page.getByRole('radio', { name: 'DE', exact: true }),
+  ).toBeChecked()
   await page.reload()
   await expect(rows.first()).toContainText('Apfel')
   await page
@@ -205,6 +206,7 @@ test('delete error keeps the record and allows an explicit retry', async ({
   })
   await page.goto('/it-definitions')
   await page.getByRole('button', { name: 'Delete: Alpha', exact: true }).click()
+  await expect(page).toHaveURL(/\/it-definitions$/)
   const dialog = page.getByRole('dialog')
   await dialog.getByRole('button', { name: 'Delete', exact: true }).click()
   await expect(dialog.getByRole('alert')).toContainText(
@@ -263,4 +265,38 @@ test('populated table and dialog fit mobile and remain accessible in Russian', a
     path: 'test-results/delete-mobile.png',
     fullPage: true,
   })
+})
+
+test('toolbar and column headings stay in view while a long table scrolls', async ({
+  page,
+}) => {
+  await page.route('**/api/elements', (route) =>
+    route.fulfill({
+      json: Array.from({ length: 60 }, (_, index) => ({
+        id: `id-${index}`,
+        slug: `term-${String(index).padStart(2, '0')}`,
+        titles: { EN: `Term ${String(index).padStart(2, '0')}` },
+        updatedAt: '2026-09-01T12:00:00Z',
+      })),
+    }),
+  )
+  await page.goto('/it-definitions')
+  const table = page.getByRole('region', { name: 'Definitions' })
+  await page
+    .getByRole('link', { name: 'Term 59', exact: true })
+    .scrollIntoViewIfNeeded()
+  await expect(
+    page.getByRole('link', { name: 'Term 59', exact: true }),
+  ).toBeInViewport()
+  await expect(
+    page.getByRole('columnheader', { name: 'Title' }),
+  ).toBeInViewport()
+  await expect(
+    page.getByRole('searchbox', { name: 'Search title or slug' }),
+  ).toBeInViewport()
+  expect(await table.evaluate((node) => node.scrollTop)).toBeGreaterThan(0)
+  await page.setViewportSize({ width: 375, height: 812 })
+  await expect(page.getByRole('status')).toContainText('Shown: 60 / 60')
+  await expect(page.getByText('Shown:')).toHaveCSS('width', '1px')
+  await expect(page.getByRole('status').locator('span').nth(1)).toBeHidden()
 })

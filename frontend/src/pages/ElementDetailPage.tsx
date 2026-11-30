@@ -8,6 +8,11 @@ import { useCanEdit } from '../features/auth/context'
 import { useI18n } from '../i18n/context'
 import { localizeApiError } from '../i18n/errors'
 import { definitionsPath, elementPath } from '../utils/paths'
+import { cardClass, iconButtonClass } from '../features/elements/formStyles'
+import { ContentLanguageSwitch } from '../features/elements/ContentLanguageSwitch'
+import { BackIcon, EditIcon } from '../components/icons'
+
+const cardSpaced = `${cardClass} space-y-3`
 
 export function ElementDetailPage() {
   const canEdit = useCanEdit()
@@ -23,138 +28,117 @@ export function ElementDetailPage() {
     (entry) => entry.languageCode === contentLanguage,
   )
   const suffix = params.size ? `?${params.toString()}` : ''
+  const images = [...(element?.images ?? [])].sort(
+    (a, b) => a.displayOrder - b.displayOrder || a.id.localeCompare(b.id),
+  )
   return (
-    <article className="min-w-0 space-y-6 rounded-2xl border border-line bg-surface p-6 shadow-sm sm:p-8">
-      <h1 className="text-3xl font-bold">{t.detail}</h1>
-      <div className="flex flex-wrap items-end gap-5">
-        <div>
-          <label
-            htmlFor="content-language"
-            className="block text-sm font-semibold"
-          >
-            {t.contentLanguage}
-          </label>
-          <select
-            id="content-language"
-            value={contentLanguage}
-            className="mt-1 rounded border border-line bg-surface p-2"
-            onChange={(event) =>
-              setParams((previous) => {
-                const next = new URLSearchParams(previous)
-                next.set('language', event.target.value)
-                return next
-              })
-            }
-          >
-            <option value="EN" lang="en">
-              English
-            </option>
-            <option value="DE" lang="de">
-              Deutsch
-            </option>
-            <option value="RU" lang="ru">
-              Русский
-            </option>
-          </select>
+    <div className="min-w-0 space-y-5">
+      <div className={cardClass}>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h1 className="text-3xl font-bold">{t.detail}</h1>
+          <div className="flex flex-wrap items-center gap-2">
+            <ContentLanguageSwitch
+              value={contentLanguage}
+              onChange={(code) =>
+                setParams((previous) => {
+                  const next = new URLSearchParams(previous)
+                  next.set('language', code)
+                  return next
+                })
+              }
+            />
+            <Link
+              to={`${definitionsPath}${suffix}`}
+              aria-label={t.back}
+              title={t.back}
+              className={iconButtonClass}
+            >
+              <BackIcon />
+            </Link>
+            {element && canEdit && (
+              <Link
+                to={`${elementPath(id, true)}${suffix}`}
+                aria-label={t.edit}
+                title={t.edit}
+                className={`${iconButtonClass} text-brand`}
+              >
+                <EditIcon />
+              </Link>
+            )}
+          </div>
         </div>
-        <Link
-          to={`${definitionsPath}${suffix}`}
-          className="text-brand underline"
-        >
-          {t.back}
-        </Link>
-        {element && canEdit && (
-          <Link
-            to={`${elementPath(id, true)}${suffix}`}
-            className="text-brand underline"
-          >
-            {t.edit}
-          </Link>
-        )}
-        <button
-          type="button"
-          disabled={query.isFetching}
-          onClick={() => void query.refetch()}
-          className="text-brand underline disabled:opacity-50"
-        >
-          {query.isError ? t.retry : t.refresh}
-        </button>
-      </div>
-      <p role="status">
-        {query.isPending
-          ? t.detailLoading
-          : query.isFetching
-            ? t.refreshing
-            : ''}
-      </p>
-      {query.isError && (
-        <p role="alert">
-          {missing
-            ? t.definitionMissing
-            : `${element ? `${t.detailStale} ` : ''}${localizeApiError(query.error, language).message}`}
+        <p role="status" className="text-sm text-muted">
+          {query.isPending
+            ? t.detailLoading
+            : query.isFetching
+              ? t.refreshing
+              : ''}
         </p>
-      )}
+        {query.isError && (
+          <div role="alert" className="mt-3">
+            <p>
+              {missing
+                ? t.definitionMissing
+                : `${element ? `${t.detailStale} ` : ''}${localizeApiError(query.error, language).message}`}
+            </p>
+            <button
+              type="button"
+              disabled={query.isFetching}
+              onClick={() => void query.refetch()}
+              className="mt-2 text-brand underline disabled:opacity-50"
+            >
+              {t.retry}
+            </button>
+          </div>
+        )}
+      </div>
       {element && (
         <>
-          <p className="break-all text-sm text-muted">{element.slug}</p>
-          <h2
-            className="break-words text-2xl font-bold"
-            lang={
-              translation?.title.trim()
-                ? contentLanguage.toLowerCase()
-                : language
-            }
-          >
-            {translation?.title.trim() || t.missingTitle}
-          </h2>
-          {!translation && <p role="status">{t.translationMissing}</p>}
-          {translation && (
-            <>
-              <section aria-label={t.explanationHeading}>
-                {translation.content.trim() ? (
-                  <div lang={contentLanguage.toLowerCase()}>
-                    <SafeMarkdown>{translation.content}</SafeMarkdown>
-                  </div>
-                ) : (
-                  <p>{t.contentMissing}</p>
-                )}
-              </section>
-              <section aria-labelledby="examples-heading" className="space-y-3">
-                <h2 id="examples-heading" className="text-xl font-semibold">
-                  {t.examplesHeading}
-                </h2>
-                {translation.examples?.trim() ? (
-                  <div lang={contentLanguage.toLowerCase()}>
-                    <SafeMarkdown>{translation.examples}</SafeMarkdown>
-                  </div>
-                ) : (
-                  <p>{t.examplesMissing}</p>
-                )}
-              </section>
-            </>
-          )}
-          <section aria-labelledby="images-heading" className="space-y-3">
-            <h2 id="images-heading" className="text-xl font-semibold">
-              {t.imagesHeading}
+          <section aria-label={t.explanationHeading} className={cardSpaced}>
+            <h2
+              className="break-words text-2xl font-bold"
+              lang={
+                translation?.title.trim()
+                  ? contentLanguage.toLowerCase()
+                  : language
+              }
+            >
+              {translation?.title.trim() || t.missingTitle}
             </h2>
-            {element.images.length ? (
-              <div className="grid min-w-0 gap-4 sm:grid-cols-2">
-                {[...element.images]
-                  .sort(
-                    (a, b) =>
-                      a.displayOrder - b.displayOrder ||
-                      a.id.localeCompare(b.id),
-                  )
-                  .map((image) => (
-                    <DetailImage key={`${id}:${image.id}`} image={image} />
-                  ))}
-              </div>
-            ) : (
-              <p>{t.imagesMissing}</p>
-            )}
+            {!translation && <p role="status">{t.translationMissing}</p>}
+            {translation &&
+              (translation.content.trim() ? (
+                <div lang={contentLanguage.toLowerCase()}>
+                  <SafeMarkdown>{translation.content}</SafeMarkdown>
+                </div>
+              ) : (
+                <p>{t.contentMissing}</p>
+              ))}
           </section>
+          {translation?.examples?.trim() && (
+            <section aria-labelledby="examples-heading" className={cardSpaced}>
+              <h2 id="examples-heading" className="text-xl font-semibold">
+                {t.examplesHeading}
+              </h2>
+              <div lang={contentLanguage.toLowerCase()}>
+                <SafeMarkdown>{translation.examples}</SafeMarkdown>
+              </div>
+            </section>
+          )}
+          {images.length > 0 && (
+            <section aria-labelledby="images-heading" className={cardSpaced}>
+              <h2 id="images-heading" className="text-xl font-semibold">
+                {t.imagesHeading}
+              </h2>
+              <div className="grid min-w-0 gap-4 sm:grid-cols-2">
+                {images.map((image) => (
+                  <DetailImage key={`${id}:${image.id}`} image={image} />
+                ))}
+              </div>
+            </section>
+          )}
         </>
       )}
-    </article>
+    </div>
   )
 }

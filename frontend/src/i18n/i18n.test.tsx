@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { MemoryRouter } from 'react-router-dom'
 import App from '../App'
@@ -55,13 +55,17 @@ test('switches the interface without changing content selection or unrelated sto
     </MemoryRouter>,
   )
   expect(
-    screen.getByRole('combobox', { name: 'Definition language' }),
-  ).toHaveValue('RU')
+    within(
+      screen.getByRole('radiogroup', { name: 'Definition language' }),
+    ).getByRole('radio', { name: 'RU' }),
+  ).toBeChecked()
   await chooseInterfaceLanguage('Interface language', 'Deutsch')
   expect(document.title).toBe('Ein Ort für dein IT-Wissen | IT Useful')
   expect(
-    screen.getByRole('combobox', { name: 'Sprache der Begriffe' }),
-  ).toHaveValue('RU')
+    within(
+      screen.getByRole('radiogroup', { name: 'Sprache der Begriffe' }),
+    ).getByRole('radio', { name: 'RU' }),
+  ).toBeChecked()
   expect(localStorage.getItem(UI_LANGUAGE_KEY)).toBe('de')
   expect(localStorage.getItem('content-language')).toBe('RU')
   unmount()

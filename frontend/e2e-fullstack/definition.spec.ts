@@ -34,7 +34,7 @@ test('create, translate, edit, upload, reload and delete through the real API', 
   expect(created.slug).toBe('en-full-stack')
   await page.reload()
   for (const code of ['EN', 'DE', 'RU']) {
-    await page.locator('#content-language').selectOption(code)
+    await page.getByRole('radio', { name: code, exact: true }).click()
     await expect(
       page.getByRole('heading', { name: `${code} full stack`, exact: true }),
     ).toBeVisible()

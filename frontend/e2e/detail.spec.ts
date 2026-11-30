@@ -29,12 +29,16 @@ test('list opens selected translation and preserves search through detail, edit,
     page.getByRole('heading', { name: 'HTTP auf Deutsch' }),
   ).toBeVisible()
   await expect(page.getByText('Eine Anfrage und eine Antwort.')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Examples' })).toHaveCount(0)
+  await expect(page.getByText('http', { exact: true })).toHaveCount(0)
   await expect(
-    page.getByText('No examples have been added in this language yet.'),
-  ).toBeVisible()
+    page.getByRole('link', { name: 'Edit definition', exact: true }),
+  ).toHaveAttribute('title', 'Edit definition')
   await page.getByRole('link', { name: 'Edit definition', exact: true }).click()
   await page.getByRole('link', { name: 'Cancel', exact: true }).click()
-  await expect(page.locator('#content-language')).toHaveValue('DE')
+  await expect(
+    page.getByRole('radio', { name: 'DE', exact: true }),
+  ).toBeChecked()
   await page.getByRole('link', { name: 'Back to definitions' }).click()
   await expect(page.locator('#search')).toHaveValue('http')
   await expect(page.locator('#sort')).toHaveValue('newest')
@@ -54,7 +58,7 @@ test('language changes are independent, survive reload, and support browser hist
     page.getByRole('heading', { name: 'How it works', level: 3 }),
   ).toBeVisible()
   await expect(page.locator('pre')).toContainText('GET / HTTP/1.1')
-  await page.locator('#content-language').selectOption('RU')
+  await page.getByRole('radio', { name: 'RU', exact: true }).click()
   await expect(
     page.getByRole('heading', { name: 'HTTP по-русски' }),
   ).toBeVisible()
@@ -64,10 +68,14 @@ test('language changes are independent, survive reload, and support browser hist
     page.getByRole('heading', { name: 'HTTP по-русски' }),
   ).toHaveAttribute('lang', 'ru')
   await page.reload()
-  await expect(page.locator('#content-language')).toHaveValue('RU')
-  await page.locator('#content-language').selectOption('EN')
+  await expect(
+    page.getByRole('radio', { name: 'RU', exact: true }),
+  ).toBeChecked()
+  await page.getByRole('radio', { name: 'EN', exact: true }).click()
   await page.goBack()
-  await expect(page.locator('#content-language')).toHaveValue('RU')
+  await expect(
+    page.getByRole('radio', { name: 'RU', exact: true }),
+  ).toBeChecked()
 })
 
 test('missing translation, blank fields, and empty gallery have clear states without fallback', async ({
@@ -87,14 +95,12 @@ test('missing translation, blank fields, and empty gallery have clear states wit
   await expect(
     page.getByText(/This translation is not available/),
   ).toBeVisible()
-  await expect(page.getByText('No images have been added yet.')).toBeVisible()
-  await page.locator('#content-language').selectOption('EN')
+  await page.getByRole('radio', { name: 'EN', exact: true }).click()
   await expect(
     page.getByText('No explanation has been added in this language yet.'),
   ).toBeVisible()
-  await expect(
-    page.getByText('No examples have been added in this language yet.'),
-  ).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Examples' })).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Images' })).toHaveCount(0)
   await expect(
     page.getByRole('heading', { name: 'Translation missing' }),
   ).toBeVisible()
@@ -144,12 +150,16 @@ test('refresh failure retains content but confirmed deletion removes cached cont
   await page.route('**/api/elements/example-id', (route) =>
     route.fulfill({ status, json: status === 200 ? elementFixture : {} }),
   )
+  await page.clock.install()
   await page.goto('/it-definitions/example-id')
   await expect(
     page.getByRole('heading', { name: 'HTTP', exact: true }),
   ).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Refresh' })).toHaveCount(0)
   status = 503
-  await page.getByRole('button', { name: 'Refresh', exact: true }).click()
+  // Loaded content goes stale after 30 seconds and reloads when the tab regains focus.
+  await page.clock.fastForward(31_000)
+  await page.evaluate(() => window.dispatchEvent(new Event('visibilitychange')))
   await expect(page.getByRole('alert')).toContainText(
     'Previously loaded content is shown',
   )
