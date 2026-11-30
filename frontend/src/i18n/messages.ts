@@ -5,6 +5,7 @@ import { imageMessages } from './imageMessages'
 import { authMessages } from './authMessages'
 import { accountMessages } from './accountMessages'
 import { dashboardMessages } from './dashboardMessages'
+import { mdMessages } from './mdMessages'
 export type UiLanguage = 'en' | 'de' | 'ru'
 
 const en = {
@@ -15,6 +16,7 @@ const en = {
   ...authMessages.en,
   ...accountMessages.en,
   ...dashboardMessages.en,
+  ...mdMessages.en,
   skip: 'Skip to content',
   nav: 'Main navigation',
   definitions: 'Definitions',
@@ -49,6 +51,7 @@ const en = {
   errorMalformed: 'The request has an invalid format.',
   errorElementMissing: 'This definition was not found.',
   errorImageMissing: 'This image was not found.',
+  errorMdFileMissing: 'This file was not found.',
   errorImage: 'Choose a valid JPEG, PNG, or WebP image.',
   errorSlug: 'Another definition already uses this title.',
   errorOrder: 'This image position is already in use.',
@@ -75,6 +78,7 @@ export const messages: Record<UiLanguage, Messages> = {
     ...authMessages.de,
     ...accountMessages.de,
     ...dashboardMessages.de,
+    ...mdMessages.de,
     skip: 'Zum Inhalt springen',
     nav: 'Hauptnavigation',
     definitions: 'Begriffe',
@@ -111,6 +115,7 @@ export const messages: Record<UiLanguage, Messages> = {
     errorMalformed: 'Die Anfrage hat ein ungültiges Format.',
     errorElementMissing: 'Dieser Begriff wurde nicht gefunden.',
     errorImageMissing: 'Dieses Bild wurde nicht gefunden.',
+    errorMdFileMissing: 'Diese Datei wurde nicht gefunden.',
     errorImage: 'Wähle ein gültiges JPEG-, PNG- oder WebP-Bild.',
     errorSlug: 'Eine andere Definition verwendet diesen Titel bereits.',
     errorOrder: 'Diese Bildposition wird bereits verwendet.',
@@ -135,6 +140,7 @@ export const messages: Record<UiLanguage, Messages> = {
     ...authMessages.ru,
     ...accountMessages.ru,
     ...dashboardMessages.ru,
+    ...mdMessages.ru,
     skip: 'Перейти к содержимому',
     nav: 'Основная навигация',
     definitions: 'Термины',
@@ -169,6 +175,7 @@ export const messages: Record<UiLanguage, Messages> = {
     errorMalformed: 'Неверный формат запроса.',
     errorElementMissing: 'Этот термин не найден.',
     errorImageMissing: 'Это изображение не найдено.',
+    errorMdFileMissing: 'Этот файл не найден.',
     errorImage: 'Выбери корректное изображение JPEG, PNG или WebP.',
     errorSlug: 'Этот заголовок уже используется другим определением.',
     errorOrder: 'Эта позиция изображения уже занята.',

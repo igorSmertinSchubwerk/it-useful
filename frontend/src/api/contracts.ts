@@ -53,3 +53,19 @@ export interface ImageUploadRequest {
   altText?: string
   displayOrder?: number
 }
+
+export const mdFileListSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  updatedAt: z.string(),
+})
+export const mdFileDetailSchema = mdFileListSchema.extend({
+  content: z.string(),
+  createdAt: z.string(),
+})
+export type MdFileListItem = z.infer<typeof mdFileListSchema>
+export type MdFileDetail = z.infer<typeof mdFileDetailSchema>
+export interface MdFileWriteRequest {
+  name: string
+  content: string
+}

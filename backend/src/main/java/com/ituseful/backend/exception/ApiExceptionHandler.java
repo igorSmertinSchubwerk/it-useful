@@ -67,6 +67,11 @@ public class ApiExceptionHandler {
 		return response(HttpStatus.NOT_FOUND, exception.getMessage(), "element_not_found", request);
 	}
 
+	@ExceptionHandler(MdFileNotFoundException.class)
+	ResponseEntity<ProblemDetail> handleMdFileNotFound(MdFileNotFoundException exception, HttpServletRequest request) {
+		return response(HttpStatus.NOT_FOUND, exception.getMessage(), "md_file_not_found", request);
+	}
+
 	@ExceptionHandler(ImageNotFoundException.class)
 	ResponseEntity<ProblemDetail> handleImageNotFound(ImageNotFoundException exception, HttpServletRequest request) {
 		return response(HttpStatus.NOT_FOUND, exception.getMessage(), "image_not_found", request);

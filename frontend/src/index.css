@@ -100,6 +100,20 @@
   --color-dock-active-ink: #312e81;
 }
 
+[data-section='md-runner'] {
+  --color-canvas: #ecfdf5;
+  --color-surface: #ffffff;
+  --color-ink: #062f2a;
+  --color-muted: #3f5f59;
+  --color-brand: #0f766e;
+  --color-line: #a7e3d6;
+  --color-on-brand: #ffffff;
+  --color-dock: #115e59;
+  --color-dock-ink: #ffffff;
+  --color-dock-active: #ffffff;
+  --color-dock-active-ink: #115e59;
+}
+
 [data-section='settings'] {
   --color-canvas: #f3f4f6;
   --color-surface: #ffffff;
@@ -140,6 +154,20 @@
   --color-dock-ink: #ffffff;
   --color-dock-active: #ffffff;
   --color-dock-active-ink: #312e81;
+}
+
+:root[data-theme='dark'] [data-section='md-runner'] {
+  --color-canvas: #08201d;
+  --color-surface: #10302b;
+  --color-ink: #d5f5ee;
+  --color-muted: #9cc9c0;
+  --color-brand: #5eead4;
+  --color-line: #1f514a;
+  --color-on-brand: #062f2a;
+  --color-dock: #0f766e;
+  --color-dock-ink: #ffffff;
+  --color-dock-active: #ffffff;
+  --color-dock-active-ink: #115e59;
 }
 
 :root[data-theme='dark'] [data-section='settings'] {
