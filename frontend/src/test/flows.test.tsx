@@ -38,7 +38,11 @@ test('list handles loaded records, content language, search and no matches', asy
   mount()
   const user = userEvent.setup()
   expect(await screen.findByRole('link', { name: 'HTTP' })).toBeVisible()
-  await user.selectOptions(screen.getByLabelText('Definition language'), 'DE')
+  await user.click(
+    within(
+      screen.getByRole('radiogroup', { name: 'Definition language' }),
+    ).getByRole('radio', { name: 'DE' }),
+  )
   expect(screen.getByRole('link', { name: 'Deutsch HTTP' })).toHaveAttribute(
     'lang',
     'de',
@@ -49,6 +53,31 @@ test('list handles loaded records, content language, search and no matches', asy
     screen.getByRole('button', { name: 'Clear search and sorting' }),
   )
   expect(screen.getByRole('table')).toBeVisible()
+  expect(screen.getByRole('status')).toHaveTextContent('Shown: 1 / 1')
+})
+
+test('list row opens the definition, icon actions name themselves on hover', async () => {
+  server.use(
+    http.get('http://localhost/api/elements', () => HttpResponse.json(list)),
+    http.get('http://localhost/api/elements/example-id', () =>
+      HttpResponse.json(elementFixture),
+    ),
+  )
+  const router = mount()
+  const user = userEvent.setup()
+  expect(
+    await screen.findByRole('link', { name: 'Edit definition: HTTP' }),
+  ).toHaveAttribute('title', 'Edit definition')
+  expect(screen.getByRole('button', { name: 'Delete: HTTP' })).toHaveAttribute(
+    'title',
+    'Delete',
+  )
+  expect(screen.getByRole('button', { name: 'Refresh' })).toHaveAttribute(
+    'title',
+    'Refresh',
+  )
+  await user.click(screen.getByRole('cell', { name: 'http' }))
+  expect(router.state.location.pathname).toBe('/it-definitions/example-id')
 })
 
 test('list recovers from a failed read to an empty catalogue', async () => {

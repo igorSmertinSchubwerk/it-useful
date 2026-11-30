@@ -55,7 +55,7 @@ test('seed the complete workflow and validate rejected input', async ({
   const id = new URL(page.url()).pathname.split('/').at(-1)!
 
   for (const code of ['EN', 'DE', 'RU'] as const) {
-    await page.locator('#content-language').selectOption(code)
+    await page.getByRole('radio', { name: code, exact: true }).click()
     await expect(
       page.getByRole('heading', {
         name: titles[code],
@@ -179,7 +179,7 @@ test('retains content after restart, permits editing, and deletes cleanly', asyn
     ['DE', titles.DE],
     ['RU', 'Приёмочное определение — изменено'],
   ] as const) {
-    await page.locator('#content-language').selectOption(code)
+    await page.getByRole('radio', { name: code, exact: true }).click()
     await expect(
       page.getByRole('heading', {
         name: expectedTitle,

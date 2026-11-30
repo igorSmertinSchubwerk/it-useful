@@ -20,8 +20,15 @@ test('renders the foundation without console errors or detected accessibility vi
     page.getByText('No definitions yet.', { exact: true }),
   ).toBeVisible()
   await expect(
-    page.getByRole('combobox', { name: 'Definition language' }),
-  ).toHaveValue('EN')
+    page.getByRole('radio', { name: 'EN', exact: true }),
+  ).toBeChecked()
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute(
+    'href',
+    '/favicon.png',
+  )
+  expect(
+    (await page.request.get('/favicon.png')).headers()['content-type'],
+  ).toBe('image/png')
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
   expect(errors).toEqual([])
 })

@@ -41,8 +41,10 @@ for (const language of ['en', 'de', 'ru'] as const) {
     await expect(page.locator('html')).toHaveAttribute('lang', language)
     await expect(page).toHaveTitle(`${t.homeTitle} | IT Useful`)
     await expect(
-      page.getByRole('combobox', { name: t.contentLanguage, exact: true }),
-    ).toHaveValue('EN')
+      page
+        .getByRole('radiogroup', { name: t.contentLanguage, exact: true })
+        .getByRole('radio', { name: 'EN', exact: true }),
+    ).toBeChecked()
     await page.reload()
     await expect(page.locator('html')).toHaveAttribute('lang', language)
     for (const [path, heading] of [

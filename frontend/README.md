@@ -64,8 +64,9 @@ button are shown. Detail, create, and edit pages are connected to the same API.
 Choose the definition language independently of the interface language. The
 table shows that translation's title, slug, and last-updated date. Missing
 translations are clearly labelled; they are not replaced with another language.
-Dates use the interface locale and browser time zone. Title links open detail
-routes; edit/create links open the corresponding forms.
+Dates use the interface locale and browser time zone. A click anywhere in a row
+opens the detail route, except on the edit and delete icon buttons. The title
+stays a link for keyboard use.
 
 Search matches the selected-language title or slug, case-insensitively, with
 leading/trailing whitespace ignored. Sort by localized title in either direction
@@ -81,8 +82,9 @@ avoid one entry per keystroke. Interface preference remains separate in localSto
 TanStack Query owns the server list (`elementKeys.list`), with a 30-second stale
 time and explicit Retry on errors. Search/sort/language changes reuse the same
 list rather than fetching separate translations. Refresh errors retain the cached
-table with a warning. The table scrolls horizontally inside its labelled,
-keyboard-focusable region on narrow screens.
+table with a warning. The toolbar and the table share one card. The table
+scrolls inside its labelled, keyboard-focusable region, at most 70 % of the
+window height, so the toolbar and the column headings stay in view.
 
 Filtering and sorting are deliberately client-side while the catalogue is small.
 Before lists grow to thousands of records, or measured payload/render times make
@@ -103,14 +105,16 @@ undoing the confirmed deletion locally.
 
 Title links preserve the list's content language, search, and sorting in the
 URL. The detail content selector works independently of interface language,
-supports refresh and browser history, and the Back link restores list filters.
+supports browser history, and the Back link restores list filters.
 The edit form and its Cancel link also preserve these parameters.
 
 The card loads all translations with `elementKeys.detail(id)` and a 30-second
-stale time. Missing translations never fall back silently. Missing titles,
-blank explanations, absent examples, and an empty gallery have localized
-messages. Loading, failed requests, Retry, and Refresh are supported. A failed
-refresh preserves cached content with a warning, except HTTP 404, which hides
+stale time. Missing translations never fall back silently. Missing titles and
+blank explanations have localized messages. The examples card and the images
+card are hidden when they are empty, and the slug is not shown. Loading, failed
+requests, and Retry are supported. There is no Refresh button: stale content
+reloads when the page opens or the window regains focus. A failed
+reload preserves cached content with a warning, except HTTP 404, which hides
 cached content and the edit action because the definition no longer exists.
 
 Explanation and examples use the same `SafeMarkdown` component and the installed
