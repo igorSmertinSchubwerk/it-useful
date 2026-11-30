@@ -99,7 +99,7 @@ test('dashboard shows a card per section with definition count and latest change
   expect(document.title).toBe('Dashboard | IT Useful')
 })
 
-test('main menu has two tabs and the settings icon opens Settings', async () => {
+test('main menu has three tabs and the settings icon opens Settings', async () => {
   renderApp('/it-definitions')
   const main = await screen.findByRole('navigation', {
     name: 'Main navigation',
@@ -108,7 +108,7 @@ test('main menu has two tabs and the settings icon opens Settings', async () => 
     within(main)
       .getAllByRole('link')
       .map((link) => link.textContent),
-  ).toEqual(['Dashboard', 'IT definitions'])
+  ).toEqual(['Dashboard', 'IT definitions', 'MD runner'])
   expect(
     within(main).getByRole('link', { name: 'IT definitions' }),
   ).toHaveAttribute('aria-current', 'page')

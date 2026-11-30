@@ -48,7 +48,10 @@ for _ in {1..60}; do
   sleep 1
 done
 [[ "$ready" == true ]] || { echo "Test PostgreSQL did not become ready." >&2; exit 1; }
-java -jar backend/target/it-useful-backend-0.0.1-SNAPSHOT.jar \
+# The jar name carries the project version, and target/ can hold older builds.
+backend_version="$(cd backend && ./mvnw -q help:evaluate -Dexpression=project.version -DforceStdout)"
+backend_jar="backend/target/it-useful-backend-$backend_version.jar"
+java -jar "$backend_jar" \
   --spring.profiles.active=e2e --spring.docker.compose.enabled=false \
   --server.address=127.0.0.1 --server.port=0 \
   --spring.datasource.url="jdbc:postgresql://127.0.0.1:$db_port/it_useful_e2e" \

@@ -269,6 +269,23 @@ Drafts are not persisted and are lost if navigation is confirmed or the browser
 is terminated. A successful save bypasses the warning. Clean forms navigate
 normally. Editor tests must use a data router such as `createMemoryRouter`.
 
+## MD runner
+
+The third tab stores Markdown files in the database through `/api/md-files`.
+
+- **Files** (`/md-runner`): a searchable table. **Upload files** stores several
+  `.md`, `.markdown` or `.txt` files at once, each under its file name without
+  the extension. A file longer than 50,000 characters is refused and named in
+  the result.
+- **Reader** (`/md-runner/:id`): renders the file with the same `SafeMarkdown`
+  component as a definition.
+- **Editor** (`/md-runner/new`, `/md-runner/:id/edit`): a name and the visual
+  editor of the definition form. The editor rewrites Markdown it does not
+  support, such as tables and raw HTML, when the file is saved.
+
+Reading needs a signed-in account. Uploading, editing and deleting need the
+`ADMIN` role, as for definitions.
+
 ## Managing images
 
 Save a new definition first, then open Edit to manage its shared images.

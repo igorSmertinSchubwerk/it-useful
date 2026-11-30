@@ -45,7 +45,7 @@ function names(elements: HTMLElement[]) {
 }
 
 test.each(['/it-definitions', '/it-definitions/new', '/settings'])(
-  '%s has only the main menu, with Dashboard and IT definitions',
+  '%s has only the main menu, with Dashboard, IT definitions and MD runner',
   async (path) => {
     renderApp(path)
     const main = await screen.findByRole('navigation', {
@@ -54,6 +54,7 @@ test.each(['/it-definitions', '/it-definitions/new', '/settings'])(
     expect(names(within(main).getAllByRole('link'))).toEqual([
       'Dashboard',
       'IT definitions',
+      'MD runner',
     ])
     expect(names(screen.getAllByRole('navigation'))).toEqual([
       'Main navigation',

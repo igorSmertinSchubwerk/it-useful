@@ -255,6 +255,22 @@ current value. Success returns `200 OK` with updated metadata.
 `DELETE /api/images/{imageId}` returns `204 No Content` and permanently removes
 both the metadata and stored file.
 
+## Markdown file endpoints
+
+The MD runner stores plain Markdown files. A file has an `id`, a `name` of 1–255
+characters, a `content` of at most 50,000 characters that may be empty, and
+`createdAt` and `updatedAt`. Names are not unique.
+
+| Method and path | Body | Success |
+| --- | --- | --- |
+| `GET /api/md-files` | – | `200` with `id`, `name` and `updatedAt` per file, ordered by name. The content is left out. |
+| `GET /api/md-files/{id}` | – | `200` with the complete file |
+| `POST /api/md-files` | `{ "name", "content" }` | `201` with the file and a `Location` header |
+| `PUT /api/md-files/{id}` | `{ "name", "content" }` | `200` with the file |
+| `DELETE /api/md-files/{id}` | – | `204` |
+
+An unknown `id` answers `404` with code `md_file_not_found`.
+
 ## Error format
 
 API errors use `application/problem+json`. Every problem has a stable `code` and
@@ -302,6 +318,7 @@ Stable codes currently include:
 | 409 | `account_not_disabled` | Only a disabled account can be enabled |
 | 409 | `last_admin` | The last confirmed admin cannot be disabled or demoted |
 | 404 | `element_not_found` | The element UUID does not exist |
+| 404 | `md_file_not_found` | The Markdown file UUID does not exist |
 | 404 | `image_not_found` | The image UUID does not exist |
 | 409 | `duplicate_slug` | Another element has the slug |
 | 409 | `duplicate_image_order` | The element already has an image at that order |

@@ -41,6 +41,8 @@ release.
 
 ### Added
 
+- MD runner: a third tab that stores Markdown files, with a file list, upload
+  of several files, a reader and an editor.
 - Upload several definitions: one txt, md, xml or json file creates many
   definitions. Existing titles are skipped and reported.
 - A favicon.

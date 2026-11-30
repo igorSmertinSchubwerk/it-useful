@@ -5,6 +5,9 @@ import { SettingsPage } from '../pages/SettingsPage'
 import ElementListPage from '../pages/ElementListPage'
 import { ElementEditorPage } from '../pages/ElementEditorPage'
 import { ElementDetailPage } from '../pages/ElementDetailPage'
+import { MdFileListPage } from '../pages/MdFileListPage'
+import { MdFileReaderPage } from '../pages/MdFileReaderPage'
+import { MdFileEditorPage } from '../pages/MdFileEditorPage'
 import { NotFoundPage } from '../pages/NotFoundPage'
 import { SignInPage } from '../pages/SignInPage'
 import { AcceptInvitationPage } from '../pages/AcceptInvitationPage'
@@ -62,6 +65,24 @@ export function AppRoutes() {
             element={
               <AdminOnly>
                 <ElementEditorPage mode="edit" />
+              </AdminOnly>
+            }
+          />
+          <Route path="md-runner" element={<MdFileListPage />} />
+          <Route
+            path="md-runner/new"
+            element={
+              <AdminOnly>
+                <MdFileEditorPage mode="create" />
+              </AdminOnly>
+            }
+          />
+          <Route path="md-runner/:id" element={<MdFileReaderPage />} />
+          <Route
+            path="md-runner/:id/edit"
+            element={
+              <AdminOnly>
+                <MdFileEditorPage mode="edit" />
               </AdminOnly>
             }
           />
