@@ -247,3 +247,31 @@ test('ordered images, retry, safe Markdown, and Russian mobile accessibility', a
     fullPage: true,
   })
 })
+
+test('title band uses the brand colour and the back dock sticks', async ({
+  page,
+}) => {
+  await page.route('**/api/elements/example-id', (route) =>
+    route.fulfill({ json: elementFixture }),
+  )
+  await page.goto('/it-definitions/example-id')
+  const title = page.getByRole('heading', { name: 'HTTP', exact: true })
+  const [brand, onBrand] = await page.evaluate(() =>
+    ['bg-brand', 'bg-on-brand'].map((name) => {
+      const probe = document
+        .querySelector('main')!
+        .appendChild(document.createElement('i'))
+      probe.className = name
+      const colour = getComputedStyle(probe).backgroundColor
+      probe.remove()
+      return colour
+    }),
+  )
+  await expect(title).toHaveCSS('background-color', brand)
+  await expect(title).toHaveCSS('color', onBrand)
+  await expect(
+    page.locator('[data-dock]').filter({
+      has: page.getByRole('link', { name: 'Back to definitions' }),
+    }),
+  ).toHaveCSS('position', 'sticky')
+})

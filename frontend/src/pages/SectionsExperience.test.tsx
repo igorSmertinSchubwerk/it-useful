@@ -61,14 +61,14 @@ test.each(['/it-definitions', '/it-definitions/new', '/settings'])(
   },
 )
 
-test('New definition is one button beside the list heading and keeps the list filters', async () => {
+test('New definition is one button in the bottom dock and keeps the list filters', async () => {
   renderApp('/it-definitions?language=DE')
-  const heading = await screen.findByRole('heading', { level: 1 })
+  await screen.findByRole('heading', { level: 1 })
 
   const create = screen.getAllByRole('link', { name: 'New definition' })
   expect(create).toHaveLength(1)
   expect(create[0]).toHaveAttribute('href', '/it-definitions/new?language=DE')
-  expect(create[0].parentElement).toContainElement(heading)
+  expect(create[0].parentElement).toHaveAttribute('data-dock')
 })
 
 test('an admin on the server variant sees General, Accounts, and Change password as cards', async () => {

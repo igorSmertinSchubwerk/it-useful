@@ -281,7 +281,6 @@ test('toolbar and column headings stay in view while a long table scrolls', asyn
     }),
   )
   await page.goto('/it-definitions')
-  const table = page.getByRole('region', { name: 'Definitions' })
   await page
     .getByRole('link', { name: 'Term 59', exact: true })
     .scrollIntoViewIfNeeded()
@@ -294,9 +293,45 @@ test('toolbar and column headings stay in view while a long table scrolls', asyn
   await expect(
     page.getByRole('searchbox', { name: 'Search title or slug' }),
   ).toBeInViewport()
-  expect(await table.evaluate((node) => node.scrollTop)).toBeGreaterThan(0)
+  // Below the desktop width the table scrolls inside its card instead.
   await page.setViewportSize({ width: 375, height: 812 })
+  await page
+    .getByRole('link', { name: 'Term 59', exact: true })
+    .scrollIntoViewIfNeeded()
+  await expect(
+    page.getByRole('columnheader', { name: 'Title' }),
+  ).toBeInViewport()
+  expect(
+    await page
+      .getByRole('region', { name: 'Definitions' })
+      .evaluate((node) => node.scrollTop),
+  ).toBeGreaterThan(0)
   await expect(page.getByRole('status')).toContainText('Shown: 60 / 60')
   await expect(page.getByText('Shown:')).toHaveCSS('width', '1px')
   await expect(page.getByRole('status').locator('span').nth(1)).toBeHidden()
+})
+
+test('actions column hugs its buttons, links carry no underline, the create dock sticks', async ({
+  page,
+}) => {
+  await page.route('**/api/elements', (route) =>
+    route.fulfill({ json: records }),
+  )
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/it-definitions')
+  const cell = page.locator('tbody tr').first().locator('td').last()
+  // Two 36 px buttons, an 8 px gap and 16 px padding on each side.
+  expect((await cell.boundingBox())!.width).toBeLessThanOrEqual(113)
+  const title = page.getByRole('link', { name: 'Alpha', exact: true })
+  await expect(title).toHaveCSS('text-decoration-line', 'none')
+  await expect(title).toHaveCSS('font-weight', '600')
+  await expect(page.getByRole('link', { name: 'Privacy policy' })).toHaveCSS(
+    'text-decoration-line',
+    'none',
+  )
+  await expect(
+    page.locator('[data-dock]').filter({
+      has: page.getByRole('link', { name: 'New definition' }),
+    }),
+  ).toHaveCSS('position', 'sticky')
 })

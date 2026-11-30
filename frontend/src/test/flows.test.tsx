@@ -76,8 +76,16 @@ test('list row opens the definition, icon actions name themselves on hover', asy
     'title',
     'Refresh',
   )
+  expect(
+    screen.getByRole('link', { name: 'New definition' }).closest('[data-dock]'),
+  ).not.toBeNull()
   await user.click(screen.getByRole('cell', { name: 'http' }))
   expect(router.state.location.pathname).toBe('/it-definitions/example-id')
+  expect(
+    (await screen.findByRole('link', { name: 'Back to definitions' })).closest(
+      '[data-dock]',
+    ),
+  ).not.toBeNull()
 })
 
 test('list recovers from a failed read to an empty catalogue', async () => {

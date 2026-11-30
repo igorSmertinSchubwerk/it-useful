@@ -50,7 +50,7 @@ function DashboardCard({
         {title}
       </h2>
       <div className="mt-4 grid flex-1 content-start gap-3">{children}</div>
-      <Link to={to} className="mt-6 font-bold underline underline-offset-4">
+      <Link to={to} className="mt-6 font-bold">
         {linkLabel}
       </Link>
     </section>
@@ -102,7 +102,7 @@ function DefinitionsCard() {
                   <li key={item.id}>
                     <Link
                       to={elementPath(item.id)}
-                      className="inline-block rounded-full bg-white px-4 py-1.5 font-semibold text-tile-ink hover:underline"
+                      className="inline-block rounded-full bg-white px-4 py-1.5 font-semibold text-tile-ink"
                     >
                       {item.titles[contentLanguage]?.trim() || item.slug}
                     </Link>

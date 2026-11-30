@@ -8,7 +8,12 @@ import { useCanEdit } from '../features/auth/context'
 import { useI18n } from '../i18n/context'
 import { localizeApiError } from '../i18n/errors'
 import { definitionsPath, elementPath } from '../utils/paths'
-import { cardClass, iconButtonClass } from '../features/elements/formStyles'
+import {
+  cardClass,
+  dockClass,
+  dockPrimaryClass,
+  iconButtonClass,
+} from '../features/elements/formStyles'
 import { ContentLanguageSwitch } from '../features/elements/ContentLanguageSwitch'
 import { BackIcon, EditIcon } from '../components/icons'
 
@@ -47,14 +52,6 @@ export function ElementDetailPage() {
                 })
               }
             />
-            <Link
-              to={`${definitionsPath}${suffix}`}
-              aria-label={t.back}
-              title={t.back}
-              className={iconButtonClass}
-            >
-              <BackIcon />
-            </Link>
             {element && canEdit && (
               <Link
                 to={`${elementPath(id, true)}${suffix}`}
@@ -85,7 +82,7 @@ export function ElementDetailPage() {
               type="button"
               disabled={query.isFetching}
               onClick={() => void query.refetch()}
-              className="mt-2 text-brand underline disabled:opacity-50"
+              className="mt-2 text-brand disabled:opacity-50"
             >
               {t.retry}
             </button>
@@ -94,9 +91,12 @@ export function ElementDetailPage() {
       </div>
       {element && (
         <>
-          <section aria-label={t.explanationHeading} className={cardSpaced}>
+          <section
+            aria-label={t.explanationHeading}
+            className="min-w-0 rounded-2xl border border-line bg-surface shadow-sm"
+          >
             <h2
-              className="break-words text-2xl font-bold"
+              className="break-words rounded-t-[15px] bg-brand px-5 py-4 text-2xl font-bold text-on-brand sm:px-6"
               lang={
                 translation?.title.trim()
                   ? contentLanguage.toLowerCase()
@@ -105,15 +105,17 @@ export function ElementDetailPage() {
             >
               {translation?.title.trim() || t.missingTitle}
             </h2>
-            {!translation && <p role="status">{t.translationMissing}</p>}
-            {translation &&
-              (translation.content.trim() ? (
-                <div lang={contentLanguage.toLowerCase()}>
-                  <SafeMarkdown>{translation.content}</SafeMarkdown>
-                </div>
-              ) : (
-                <p>{t.contentMissing}</p>
-              ))}
+            <div className="p-5 sm:p-6">
+              {!translation && <p role="status">{t.translationMissing}</p>}
+              {translation &&
+                (translation.content.trim() ? (
+                  <div lang={contentLanguage.toLowerCase()}>
+                    <SafeMarkdown>{translation.content}</SafeMarkdown>
+                  </div>
+                ) : (
+                  <p>{t.contentMissing}</p>
+                ))}
+            </div>
           </section>
           {translation?.examples?.trim() && (
             <section aria-labelledby="examples-heading" className={cardSpaced}>
@@ -139,6 +141,12 @@ export function ElementDetailPage() {
           )}
         </>
       )}
+      <div data-dock className={dockClass}>
+        <Link to={`${definitionsPath}${suffix}`} className={dockPrimaryClass}>
+          <BackIcon />
+          {t.back}
+        </Link>
+      </div>
     </div>
   )
 }

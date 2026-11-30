@@ -99,7 +99,7 @@ function InviteForm() {
           <button
             type="button"
             onClick={() => void navigator.clipboard.writeText(created.link)}
-            className="justify-self-start text-brand underline"
+            className="justify-self-start text-brand"
           >
             {t.copyLink}
           </button>
@@ -168,7 +168,7 @@ function AccountRow({
       disabled={busy}
       aria-label={`${label} ${account.email}`}
       onClick={onClick}
-      className="text-brand underline disabled:opacity-50"
+      className="text-brand disabled:opacity-50"
     >
       {label}
     </button>
@@ -230,7 +230,7 @@ function OpenInvitations() {
                 disabled={revoke.isPending}
                 aria-label={`${t.revokeInvitationFor} ${invitation.email}`}
                 onClick={() => revoke.mutate(invitation.id)}
-                className="text-red-800 underline disabled:opacity-50"
+                className="text-red-800 disabled:opacity-50"
               >
                 {t.revoke}
               </button>
@@ -327,7 +327,7 @@ export function AccountsCard() {
             <button
               type="button"
               onClick={() => void navigator.clipboard.writeText(reset.link)}
-              className="justify-self-start text-brand underline"
+              className="justify-self-start text-brand"
             >
               {t.copyResetLink}
             </button>

@@ -28,6 +28,12 @@ release.
 - The slug field is gone. The slug comes from the English title, and a title
   that another definition already uses blocks the save with a warning.
 
+- New definition on the list and Back on the definition view sit in a dock that
+  sticks to the bottom of the window, like Cancel and Save on the form.
+- Links have no underline. They use the section colour, and titles are bold.
+- The definition title sits on a coloured band at the top of its card.
+- The Actions column of the list is only as wide as its two buttons.
+
 ### Added
 
 - A favicon.
@@ -43,6 +49,12 @@ release.
   scrollbar.
 
 ## [0.1.0] - 2026-09-08
+
+- New definition on the list and Back on the definition view sit in a dock that
+  sticks to the bottom of the window, like Cancel and Save on the form.
+- Links have no underline. They use the section colour, and titles are bold.
+- The definition title sits on a coloured band at the top of its card.
+- The Actions column of the list is only as wide as its two buttons.
 
 ### Added
 

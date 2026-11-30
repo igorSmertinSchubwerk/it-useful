@@ -44,7 +44,7 @@ export function AuthenticationGate() {
             type="button"
             disabled={loggingOut}
             onClick={() => void logout()}
-            className="text-brand underline disabled:opacity-50"
+            className="text-brand disabled:opacity-50"
           >
             {loggingOut ? t.loggingOut : t.logout}
           </button>
@@ -68,15 +68,11 @@ export function AuthenticationGate() {
             : t.authUnavailableText}
       </p>
       {state.status === 'error' ? (
-        <button
-          type="button"
-          onClick={retry}
-          className="mt-6 text-brand underline"
-        >
+        <button type="button" onClick={retry} className="mt-6 text-brand">
           {t.retry}
         </button>
       ) : (
-        <Link to="/sign-in" className="mt-6 inline-block text-brand underline">
+        <Link to="/sign-in" className="mt-6 inline-block text-brand">
           {t.signInAgain}
         </Link>
       )}
