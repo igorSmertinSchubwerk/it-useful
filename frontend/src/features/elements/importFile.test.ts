@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { parseDefinitionFile } from './importFile'
+import { parseDefinitionFile, parseDefinitionsFile } from './importFile'
 
 const all = {
   EN: { title: 'API', content: 'An **interface**.', examples: 'GET /users' },
@@ -84,4 +84,73 @@ test.each([
   ['none.json', '{"fr": {"title": "API"}}'],
 ])('parseDefinitionFile rejects %s', (name, text) => {
   expect(parseDefinitionFile(name, text)).toBeUndefined()
+})
+
+const two = [
+  { EN: { title: 'API', content: 'An interface.' } },
+  { EN: { title: 'DNS', content: 'Names.' }, DE: { title: 'DNS (DE)' } },
+]
+
+test('parseDefinitionsFile reads several definitions from a JSON array', () => {
+  const json = JSON.stringify([
+    { en: { title: 'API', explanation: 'An interface.' } },
+    {
+      en: { title: 'DNS', explanation: 'Names.' },
+      de: { title: 'DNS (DE)' },
+    },
+  ])
+  expect(parseDefinitionsFile('many.json', json)).toEqual(two)
+})
+
+test('parseDefinitionsFile reads several definitions from XML', () => {
+  const xml = `<definitions>
+  <definition><en><title>API</title><explanation>An interface.</explanation></en></definition>
+  <definition>
+    <en><title>DNS</title><explanation>Names.</explanation></en>
+    <de><title>DNS (DE)</title></de>
+  </definition>
+</definitions>`
+  expect(parseDefinitionsFile('many.xml', xml)).toEqual(two)
+})
+
+test.each(['many.txt', 'many.md'])(
+  'parseDefinitionsFile splits %s at [definition] lines',
+  (name) => {
+    const text = `[definition]
+[en.title]
+API
+[en.explanation]
+An interface.
+
+[definition]
+[en.title]
+DNS
+[en.explanation]
+Names.
+[de.title]
+DNS (DE)
+`
+    expect(parseDefinitionsFile(name, text)).toEqual(two)
+  },
+)
+
+test('parseDefinitionsFile reads a single-definition file as one definition', () => {
+  expect(parseDefinitionsFile('one.json', '{"en":{"title":"API"}}')).toEqual([
+    { EN: { title: 'API' } },
+  ])
+})
+
+test('parseDefinitionsFile drops entries without a documented key and rejects an empty result', () => {
+  expect(parseDefinitionsFile('many.json', '[{"fr":{"title":"x"}}]')).toBe(
+    undefined,
+  )
+})
+
+test('parseDefinitionFile rejects a file that holds several definitions', () => {
+  expect(
+    parseDefinitionFile(
+      'many.json',
+      '[{"en":{"title":"A"}},{"en":{"title":"B"}}]',
+    ),
+  ).toBe(undefined)
 })

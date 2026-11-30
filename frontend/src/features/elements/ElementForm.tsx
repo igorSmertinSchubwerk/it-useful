@@ -36,7 +36,7 @@ import { UnsavedChanges } from './UnsavedChanges'
 import { ImageManager } from './ImageManager'
 import { PendingImages } from './PendingImages'
 import { RichTextEditor } from './RichTextEditor'
-import { parseDefinitionFile } from './importFile'
+import { maxImportBytes, parseDefinitionFile } from './importFile'
 import { duplicateTitles } from './titles'
 import {
   cardClass,
@@ -62,7 +62,6 @@ const knownMessages = new Set([
   'errorField',
   'errorSlug',
 ])
-const maxImportBytes = 5 * 1024 * 1024
 const alertClass =
   'rounded-2xl border border-red-300 bg-red-50 px-5 py-3 text-red-900'
 

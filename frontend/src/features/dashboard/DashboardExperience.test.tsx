@@ -93,12 +93,9 @@ test('dashboard shows a card per section with definition count and latest change
     within(definitionsCard).getByRole('link', { name: 'Open IT definitions' }),
   ).toHaveAttribute('href', '/it-definitions')
 
-  const settingsCard = card('Settings')
-  expect(within(settingsCard).getByText('English')).toBeVisible()
-  expect(within(settingsCard).getByText('Local mode')).toBeVisible()
   expect(
-    within(settingsCard).getByRole('link', { name: 'Open settings' }),
-  ).toHaveAttribute('href', '/settings')
+    screen.queryByRole('region', { name: 'Settings' }),
+  ).not.toBeInTheDocument()
   expect(document.title).toBe('Dashboard | IT Useful')
 })
 
@@ -130,86 +127,6 @@ test('main menu has two tabs and the settings icon opens Settings', async () => 
   expect(
     screen.getAllByRole('combobox', { name: 'Interface language' }),
   ).toHaveLength(1)
-})
-
-test('an admin sees accounts waiting for confirmation and open invitations', async () => {
-  serveDefinitions()
-  server.use(
-    http.get('http://localhost/api/session', () =>
-      HttpResponse.json(adminSession),
-    ),
-    http.get('http://localhost/api/admin/accounts', () =>
-      HttpResponse.json([
-        {
-          id: 'a1',
-          email: 'admin@example.com',
-          role: 'ADMIN',
-          status: 'CONFIRMED',
-          createdAt: '2026-01-01T00:00:00Z',
-        },
-        {
-          id: 'a2',
-          email: 'waiting@example.com',
-          role: 'USER',
-          status: 'ACCEPTED',
-          createdAt: '2026-01-02T00:00:00Z',
-        },
-      ]),
-    ),
-    http.get('http://localhost/api/admin/invitations', () =>
-      HttpResponse.json([
-        {
-          id: 'i1',
-          email: 'one@example.com',
-          role: 'USER',
-          expiresAt: '2026-12-01T00:00:00Z',
-        },
-        {
-          id: 'i2',
-          email: 'two@example.com',
-          role: 'USER',
-          expiresAt: '2026-12-01T00:00:00Z',
-        },
-      ]),
-    ),
-  )
-  renderApp('/', true)
-
-  const settingsCard = await screen.findByRole('region', { name: 'Settings' })
-  expect(within(settingsCard).getByText('admin@example.com')).toBeVisible()
-  expect(
-    await within(settingsCard).findByText('1 account waiting for confirmation'),
-  ).toBeVisible()
-  expect(within(settingsCard).getByText('2 open invitations')).toBeVisible()
-  expect(
-    within(screen.getByRole('banner')).getByRole('link', { name: 'Settings' }),
-  ).toHaveAttribute('href', '/settings')
-})
-
-test('a user sees no account administration figures on the dashboard', async () => {
-  let adminReads = 0
-  serveDefinitions()
-  server.use(
-    http.get('http://localhost/api/session', () =>
-      HttpResponse.json({
-        ...adminSession,
-        email: 'user@example.com',
-        role: 'USER',
-      }),
-    ),
-    http.get('http://localhost/api/admin/*', () => {
-      adminReads++
-      return HttpResponse.json([])
-    }),
-  )
-  renderApp('/', true)
-
-  const settingsCard = await screen.findByRole('region', { name: 'Settings' })
-  expect(within(settingsCard).getByText('user@example.com')).toBeVisible()
-  expect(
-    within(settingsCard).queryByText(/waiting for confirmation/),
-  ).not.toBeInTheDocument()
-  expect(adminReads).toBe(0)
 })
 
 test('signing in opens the dashboard', async () => {

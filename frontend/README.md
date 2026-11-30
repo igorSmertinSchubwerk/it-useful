@@ -62,7 +62,7 @@ button are shown. Detail, create, and edit pages are connected to the same API.
 ## Definition table
 
 Choose the definition language independently of the interface language. The
-table shows that translation's title, slug, and last-updated date. Missing
+table shows that translation's title and last-updated date. Missing
 translations are clearly labelled; they are not replaced with another language.
 Dates use the interface locale and browser time zone. A click anywhere in a row
 opens the detail route, except on the edit and delete icon buttons. The title
@@ -194,6 +194,37 @@ Keeps **copies**.
 - Redis
 [de.title]
 Zwischenspeicher
+```
+
+### Importing several definitions from one file
+
+**Upload several definitions** in the list dock creates one definition per
+entry. The keys are the same as above. Every entry needs a title and an
+explanation in all three languages. An entry whose title exists already is
+skipped and named in the result, and an incomplete entry is counted there.
+
+- `.json`: an array of the objects shown above, `[ { "en": … }, { "en": … } ]`.
+- `.xml`: `<definitions>` around several `<definition>` elements.
+- `.txt` and `.md`: a line holding only `[definition]` starts each definition.
+
+```text
+[definition]
+[en.title]
+Cache
+[en.explanation]
+Keeps **copies**.
+[de.title]
+Zwischenspeicher
+[de.explanation]
+Hält Kopien.
+[ru.title]
+Кэш
+[ru.explanation]
+Хранит копии.
+
+[definition]
+[en.title]
+Proxy
 ```
 
 ### Images in the form

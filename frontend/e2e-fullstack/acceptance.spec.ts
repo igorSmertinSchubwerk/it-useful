@@ -119,9 +119,8 @@ test('seed the complete workflow and validate rejected input', async ({
   ).toBeVisible()
 
   await page.getByRole('link', { name: 'Back to definitions' }).click()
-  await page.getByLabel('Search title or slug', { exact: true }).fill(slug!)
+  await page.getByLabel('Search title', { exact: true }).fill(slug!)
   await expect(page.locator('tbody tr')).toHaveCount(1)
-  await expect(page.locator('tbody tr')).toContainText(slug!)
 
   await page.goto('/it-definitions/00000000-0000-0000-0000-000000000000')
   await expect(page.getByRole('alert')).toContainText(
@@ -209,7 +208,7 @@ test('retains content after restart, permits editing, and deletes cleanly', asyn
   ).toBeVisible()
 
   await page.getByRole('link', { name: 'Back to definitions' }).click()
-  await page.getByLabel('Search title or slug', { exact: true }).fill(slug!)
+  await page.getByLabel('Search title', { exact: true }).fill(slug!)
   await page
     .getByRole('button', {
       name: `Delete: Akzeptanzbegriff — nach Neustart`,
