@@ -41,3 +41,16 @@ test('retains safe links', () => {
     '/elements/example-id',
   )
 })
+
+test('SafeMarkdown keeps five heading sizes apart while every heading stays h3', () => {
+  render(
+    <SafeMarkdown>
+      {'# One\n\n## Two\n\n### Three\n\n#### Four\n\n##### Five'}
+    </SafeMarkdown>,
+  )
+  expect(
+    screen
+      .getAllByRole('heading', { level: 3 })
+      .map((heading) => `${heading.textContent}:${heading.dataset.level}`),
+  ).toEqual(['One:1', 'Two:2', 'Three:3', 'Four:4', 'Five:5'])
+})

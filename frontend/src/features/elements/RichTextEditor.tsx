@@ -5,6 +5,7 @@ import type { Editor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import { Heading } from '@tiptap/extension-heading'
 import { Markdown } from '@tiptap/markdown'
+import { LinkIcon } from '../../components/icons'
 import { useI18n } from '../../i18n/context'
 import type { MessageKey } from '../../i18n/messages'
 
@@ -46,12 +47,6 @@ const tools: Tool[][] = [
   ],
   [
     {
-      label: 'formatHeading',
-      glyph: 'H',
-      active: (editor) => editor.isActive('heading'),
-      run: (editor) => editor.chain().focus().toggleHeading({ level: 3 }).run(),
-    },
-    {
       label: 'formatBullet',
       glyph: '•',
       active: (editor) => editor.isActive('bulletList'),
@@ -64,6 +59,8 @@ const tools: Tool[][] = [
       active: (editor) => editor.isActive('orderedList'),
       run: (editor) => editor.chain().focus().toggleOrderedList().run(),
     },
+  ],
+  [
     {
       label: 'formatQuote',
       glyph: '❝',
@@ -78,13 +75,19 @@ const tools: Tool[][] = [
     },
   ],
 ]
+const headingLevels = [1, 2, 3, 4, 5] as const
 // The page keeps its single h1 and an unbroken heading order, so every heading
-// shows as h2 under it. The saved Markdown keeps the level it had.
+// is an h2 under it and data-level sets its size. The saved Markdown keeps the
+// level it had.
 const FlatHeading = Heading.extend({
-  renderHTML({ HTMLAttributes }) {
-    return ['h2', HTMLAttributes, 0]
+  renderHTML({ node, HTMLAttributes }) {
+    return [
+      'h2',
+      { ...HTMLAttributes, 'data-level': node.attrs.level as number },
+      0,
+    ]
   },
-}).configure({ levels: [1, 2, 3] })
+}).configure({ levels: [1, 2, 3, 4, 5, 6] })
 // A click must not move the focus to the button. Otherwise the editor gets it
 // back a frame later, and keys pressed in between are lost.
 const keepEditorFocus = (event: MouseEvent) => event.preventDefault()
@@ -92,7 +95,7 @@ const toolClass =
   'grid h-9 min-w-9 place-items-center rounded-lg px-2 font-semibold hover:bg-brand/10 aria-pressed:bg-brand aria-pressed:text-on-brand'
 // Mirrors SafeMarkdown, so a text looks the same while editing and reading.
 const contentClass =
-  'min-h-40 space-y-4 break-words p-4 leading-relaxed outline-none [&_a]:text-brand [&_a]:underline [&_blockquote]:border-l-4 [&_blockquote]:border-line [&_blockquote]:pl-4 [&_code]:font-mono [&_h2]:text-lg [&_h2]:font-semibold [&_li]:my-1 [&_ol]:list-decimal [&_ol]:pl-6 [&_pre]:max-w-full [&_pre]:overflow-x-auto [&_pre]:rounded [&_pre]:bg-canvas [&_pre]:p-4 [&_ul]:list-disc [&_ul]:pl-6'
+  'min-h-40 space-y-4 break-words p-4 leading-relaxed outline-none [&_a]:text-brand [&_a]:underline [&_blockquote]:border-l-4 [&_blockquote]:border-line [&_blockquote]:pl-4 [&_code]:font-mono [&_li]:my-1 [&_ol]:list-decimal [&_ol]:pl-6 [&_pre]:max-w-full [&_pre]:overflow-x-auto [&_pre]:rounded [&_pre]:bg-canvas [&_pre]:p-4 [&_ul]:list-disc [&_ul]:pl-6'
 
 /** A visual text editor that reads and reports its content as Markdown. */
 export function RichTextEditor({
@@ -176,6 +179,13 @@ export function RichTextEditor({
       editor.isActive('link'),
     ],
   })
+  const level = useEditorState({
+    editor,
+    selector: ({ editor }) =>
+      editor.isActive('heading')
+        ? (editor.getAttributes('heading').level as number)
+        : 0,
+  })
   const names = tools.flat().map((tool) => tool.label)
   return (
     <div
@@ -187,6 +197,31 @@ export function RichTextEditor({
         aria-controls={id}
         className="flex flex-wrap items-center gap-1 border-b border-line bg-canvas p-1.5"
       >
+        <select
+          disabled={disabled}
+          aria-label={t.formatStyle}
+          title={t.formatStyle}
+          value={level}
+          className="mr-1 h-9 max-w-full rounded-lg border border-line bg-surface px-2 font-semibold"
+          onChange={(event) => {
+            const chosen = Number(event.target.value)
+            const chain = editor.chain().focus()
+            if (chosen) chain.setHeading({ level: chosen as 1 }).run()
+            else chain.setParagraph().run()
+          }}
+        >
+          <option value={0}>{t.formatParagraph}</option>
+          {headingLevels.map((value) => (
+            <option key={value} value={value}>
+              {t.formatHeading} {value}
+            </option>
+          ))}
+          {level > 5 && (
+            <option value={level}>
+              {t.formatHeading} {level}
+            </option>
+          )}
+        </select>
         {tools.map((group, index) => (
           <div
             key={index}
@@ -226,7 +261,10 @@ export function RichTextEditor({
             )
           }
         >
-          <span aria-hidden="true">🔗</span>
+          <span className="flex items-center gap-1.5">
+            <LinkIcon />
+            {t.formatLink}
+          </span>
         </button>
       </div>
       {link !== null && (
@@ -249,6 +287,18 @@ export function RichTextEditor({
           <button type="button" className={toolClass} onClick={applyLink}>
             {t.linkApply}
           </button>
+          {pressed[names.length] && (
+            <button
+              type="button"
+              className={toolClass}
+              onClick={() => {
+                editor.chain().focus().extendMarkRange('link').unsetLink().run()
+                setLink(null)
+              }}
+            >
+              {t.linkRemove}
+            </button>
+          )}
         </div>
       )}
       <EditorContent editor={editor} />

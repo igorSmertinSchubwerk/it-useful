@@ -12,6 +12,7 @@ import {
 } from '../features/elements/list'
 import { DeleteElementDialog } from '../features/elements/DeleteElementDialog'
 import { useCanEdit } from '../features/auth/context'
+import { cardClass } from '../features/elements/formStyles'
 
 export default function ElementListPage() {
   const canEdit = useCanEdit()
@@ -38,117 +39,121 @@ export default function ElementListPage() {
   }
   const dateFormat = new Intl.DateTimeFormat(language, { dateStyle: 'medium' })
   return (
-    <>
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <h1
-          ref={heading}
-          tabIndex={-1}
-          className="text-3xl font-bold tracking-tight sm:text-4xl"
-        >
-          {t.homeTitle}
-        </h1>
-        {canEdit && (
-          <Link
-            to={`${definitionsPath}/new${params.size ? `?${params.toString()}` : ''}`}
-            className="rounded bg-brand px-4 py-2 font-semibold text-on-brand hover:opacity-90"
+    <div className="min-w-0 space-y-5">
+      <div className={cardClass}>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <h1
+            ref={heading}
+            tabIndex={-1}
+            className="text-3xl font-bold tracking-tight sm:text-4xl"
           >
-            {t.create}
-          </Link>
-        )}
-      </div>
-      <p className="mt-4 text-muted">{t.editorNotice}</p>
-      <div className="mt-6 flex flex-wrap items-end gap-4">
-        <div>
-          <label
-            htmlFor="content-language"
-            className="block text-sm font-semibold"
-          >
-            {t.contentLanguage}
-          </label>
-          <select
-            id="content-language"
-            value={contentLanguage}
-            onChange={(event) => updateParam('language', event.target.value)}
-            className="mt-1 max-w-full rounded border border-line bg-surface p-2"
-          >
-            <option value="EN" lang="en">
-              English
-            </option>
-            <option value="DE" lang="de">
-              Deutsch
-            </option>
-            <option value="RU" lang="ru">
-              Русский
-            </option>
-          </select>
+            {t.homeTitle}
+          </h1>
+          {canEdit && (
+            <Link
+              to={`${definitionsPath}/new${params.size ? `?${params.toString()}` : ''}`}
+              className="rounded-full bg-brand px-5 py-2 font-semibold text-on-brand hover:opacity-90"
+            >
+              {t.create}
+            </Link>
+          )}
         </div>
-        <div className="min-w-0 basis-48 flex-1">
-          <label htmlFor="search" className="block text-sm font-semibold">
-            {t.search}
-          </label>
-          <input
-            id="search"
-            type="search"
-            value={search}
-            onChange={(event) => updateParam('q', event.target.value, true)}
-            className="mt-1 w-full rounded border border-line bg-surface p-2"
-          />
+        <p className="mt-4 text-muted">{t.editorNotice}</p>
+      </div>
+      <div className={cardClass}>
+        <div className="flex flex-wrap items-end gap-4">
+          <div>
+            <label
+              htmlFor="content-language"
+              className="block text-sm font-semibold"
+            >
+              {t.contentLanguage}
+            </label>
+            <select
+              id="content-language"
+              value={contentLanguage}
+              onChange={(event) => updateParam('language', event.target.value)}
+              className="mt-1 max-w-full rounded-xl border border-line bg-surface px-3 py-2"
+            >
+              <option value="EN" lang="en">
+                English
+              </option>
+              <option value="DE" lang="de">
+                Deutsch
+              </option>
+              <option value="RU" lang="ru">
+                Русский
+              </option>
+            </select>
+          </div>
+          <div className="min-w-0 basis-48 flex-1">
+            <label htmlFor="search" className="block text-sm font-semibold">
+              {t.search}
+            </label>
+            <input
+              id="search"
+              type="search"
+              value={search}
+              onChange={(event) => updateParam('q', event.target.value, true)}
+              className="mt-1 w-full rounded-xl border border-line bg-surface px-3 py-2"
+            />
+          </div>
+          <div className="max-w-full">
+            <label htmlFor="sort" className="block text-sm font-semibold">
+              {t.sort}
+            </label>
+            <select
+              id="sort"
+              value={sort}
+              onChange={(event) => updateParam('sort', event.target.value)}
+              className="mt-1 max-w-full rounded-xl border border-line bg-surface px-3 py-2"
+            >
+              <option value="title-asc">{t.titleAsc}</option>
+              <option value="title-desc">{t.titleDesc}</option>
+              <option value="newest">{t.newest}</option>
+              <option value="oldest">{t.oldest}</option>
+            </select>
+          </div>
         </div>
-        <div className="max-w-full">
-          <label htmlFor="sort" className="block text-sm font-semibold">
-            {t.sort}
-          </label>
-          <select
-            id="sort"
-            value={sort}
-            onChange={(event) => updateParam('sort', event.target.value)}
-            className="mt-1 max-w-full rounded border border-line bg-surface p-2"
+        <div className="mt-4 flex flex-wrap gap-4">
+          <button
+            type="button"
+            className="text-brand underline"
+            onClick={() =>
+              setParams((previous) => {
+                const next = new URLSearchParams(previous)
+                next.delete('q')
+                next.delete('sort')
+                return next
+              })
+            }
           >
-            <option value="title-asc">{t.titleAsc}</option>
-            <option value="title-desc">{t.titleDesc}</option>
-            <option value="newest">{t.newest}</option>
-            <option value="oldest">{t.oldest}</option>
-          </select>
+            {t.clearFilters}
+          </button>
+          <button
+            type="button"
+            disabled={query.isFetching}
+            className="text-brand underline disabled:opacity-50"
+            onClick={() => void query.refetch()}
+          >
+            {t.refresh}
+          </button>
         </div>
+        <p role="status" className="mt-5 text-sm text-muted">
+          {deleted ? `${t.deleted} ` : ''}
+          {query.isPending
+            ? t.loading
+            : query.isFetching
+              ? t.refreshing
+              : query.data
+                ? `${t.results}: ${items.length} / ${query.data.length}`
+                : ''}
+        </p>
       </div>
-      <div className="mt-4 flex flex-wrap gap-4">
-        <button
-          type="button"
-          className="text-brand underline"
-          onClick={() =>
-            setParams((previous) => {
-              const next = new URLSearchParams(previous)
-              next.delete('q')
-              next.delete('sort')
-              return next
-            })
-          }
-        >
-          {t.clearFilters}
-        </button>
-        <button
-          type="button"
-          disabled={query.isFetching}
-          className="text-brand underline disabled:opacity-50"
-          onClick={() => void query.refetch()}
-        >
-          {t.refresh}
-        </button>
-      </div>
-      <p role="status" className="mt-5 text-sm text-muted">
-        {deleted ? `${t.deleted} ` : ''}
-        {query.isPending
-          ? t.loading
-          : query.isFetching
-            ? t.refreshing
-            : query.data
-              ? `${t.results}: ${items.length} / ${query.data.length}`
-              : ''}
-      </p>
       {query.isError && (
         <div
           role="alert"
-          className="mt-4 rounded border border-red-300 bg-red-50 p-4 text-red-900"
+          className="rounded-2xl border border-red-300 bg-red-50 px-5 py-4 text-red-900"
         >
           <p>
             {query.data
@@ -167,19 +172,15 @@ export default function ElementListPage() {
       )}
       {query.data &&
         (query.data.length === 0 ? (
-          <p className="mt-6 rounded border border-line bg-surface p-6">
-            {t.empty}
-          </p>
+          <p className={cardClass}>{t.empty}</p>
         ) : items.length === 0 ? (
-          <p className="mt-6 rounded border border-line bg-surface p-6">
-            {t.noMatches}
-          </p>
+          <p className={cardClass}>{t.noMatches}</p>
         ) : (
           <div
             role="region"
             aria-label={t.definitions}
             tabIndex={0}
-            className="mt-6 overflow-x-auto rounded-xl border border-line bg-surface"
+            className="overflow-x-auto rounded-2xl border border-line bg-surface shadow-sm"
           >
             <table className="w-full min-w-[640px] text-left">
               <caption className="sr-only">{t.definitions}</caption>
@@ -271,6 +272,6 @@ export default function ElementListPage() {
           }}
         />
       )}
-    </>
+    </div>
   )
 }

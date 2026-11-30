@@ -107,3 +107,58 @@ test('RichTextEditor saves a code block without trailing blank lines', async () 
     expect(screen.getByTestId('markdown').textContent).toBe('```\nx\n```'),
   )
 })
+
+test('RichTextEditor offers plain text and five heading levels', () => {
+  render(<Harness initial="x" />)
+  const style = screen.getByRole('combobox', { name: 'Text style' })
+  expect(
+    [...style.querySelectorAll('option')].map((option) => option.textContent),
+  ).toEqual([
+    'Text',
+    'Heading 1',
+    'Heading 2',
+    'Heading 3',
+    'Heading 4',
+    'Heading 5',
+  ])
+  expect(style).toHaveValue('0')
+})
+
+test('RichTextEditor saves the chosen heading level and shows it on the heading', async () => {
+  render(<Harness initial="x" />)
+  const user = userEvent.setup()
+  const style = screen.getByRole('combobox', { name: 'Text style' })
+  await user.selectOptions(style, 'Heading 4')
+  await waitFor(() =>
+    expect(screen.getByTestId('markdown').textContent).toBe('#### x'),
+  )
+  const heading = screen
+    .getByRole('textbox', { name: 'Body' })
+    .querySelector('h2')
+  expect(heading).toHaveAttribute('data-level', '4')
+  expect(style).toHaveValue('4')
+  await user.selectOptions(style, 'Text')
+  await waitFor(() =>
+    expect(screen.getByTestId('markdown').textContent).toBe('x'),
+  )
+})
+
+test('RichTextEditor turns the selected text into a link and removes it again', async () => {
+  render(<Harness initial="docs" />)
+  const user = userEvent.setup()
+  await user.click(screen.getByRole('textbox', { name: 'Body' }))
+  await user.keyboard('{Control>}a{/Control}')
+  await user.click(screen.getByRole('button', { name: 'Link' }))
+  await user.type(screen.getByLabelText('Link address'), 'https://example.com')
+  await user.click(screen.getByRole('button', { name: 'Apply' }))
+  await waitFor(() =>
+    expect(screen.getByTestId('markdown').textContent).toBe(
+      '[docs](https://example.com)',
+    ),
+  )
+  await user.click(screen.getByRole('button', { name: 'Link' }))
+  await user.click(screen.getByRole('button', { name: 'Remove link' }))
+  await waitFor(() =>
+    expect(screen.getByTestId('markdown').textContent).toBe('docs'),
+  )
+})

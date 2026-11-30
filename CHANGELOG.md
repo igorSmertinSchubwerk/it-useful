@@ -12,6 +12,11 @@ release.
   two-button dock for Cancel and Save.
 - The definition form and its text editor load only when a definition is
   created or edited, which shrinks the first page load.
+- The definitions list is laid out as cards, like the form.
+- Cancel and Save stay at the bottom of the window while the form scrolls.
+- The text editor has a style menu with five heading levels, regrouped buttons,
+  and a labelled link button that can also remove a link.
+- An import file can be up to 5 MiB.
 - The slug field is gone. The slug comes from the English title, and a title
   that another definition already uses blocks the save with a warning.
 
