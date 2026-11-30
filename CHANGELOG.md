@@ -34,8 +34,15 @@ release.
 - The definition title sits on a coloured band at the top of its card.
 - The Actions column of the list is only as wide as its two buttons.
 
+- The definitions list no longer shows the slug.
+- The dashboard has no Settings card. Open IT definitions is a button, and the
+  recently changed definitions are plain links.
+- The footer stays at the bottom of the window on short pages.
+
 ### Added
 
+- Upload several definitions: one txt, md, xml or json file creates many
+  definitions. Existing titles are skipped and reported.
 - A favicon.
 - Import of a definition in all three languages from a txt, md, xml or json
   file.

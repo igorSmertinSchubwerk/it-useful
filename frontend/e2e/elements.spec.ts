@@ -40,7 +40,7 @@ test('table, language independence, search, sorting, history, and links', async 
   await page.getByLabel('Sort by', { exact: true }).selectOption('newest')
   await expect(rows.first()).toContainText('Missing German')
   await page.getByRole('radio', { name: 'DE', exact: true }).click()
-  await page.getByLabel('Search title or slug', { exact: true }).fill(' APF ')
+  await page.getByLabel('Search title', { exact: true }).fill(' APF ')
   await expect(rows).toHaveCount(1)
   await expect(rows.first()).toContainText('Apfel')
   await page.getByRole('button', { name: 'Clear search and sorting' }).click()
@@ -55,7 +55,7 @@ test('table, language independence, search, sorting, history, and links', async 
   ).toBeChecked()
   await expect(rows.first()).toContainText('Apfel')
   await expect(page.getByRole('status')).toContainText('Показано: 3 / 3')
-  await rows.first().getByRole('cell', { name: 'beta', exact: true }).click()
+  await rows.first().getByRole('cell').nth(1).click()
   await expect(page).toHaveURL(/\/it-definitions\/beta-id\?language=DE$/)
   await page.goBack()
   await expect(
@@ -99,9 +99,7 @@ test('loading, failed request, retry, empty, and no search matches', async ({
   )
   await page.getByRole('button', { name: 'Refresh', exact: true }).click()
   await expect(page.locator('tbody tr')).toHaveCount(3)
-  await page
-    .getByLabel('Search title or slug', { exact: true })
-    .fill('not found')
+  await page.getByLabel('Search title', { exact: true }).fill('not found')
   await expect(
     page.getByText('No matching definitions.', { exact: true }),
   ).toBeVisible()
@@ -291,21 +289,19 @@ test('toolbar and column headings stay in view while a long table scrolls', asyn
     page.getByRole('columnheader', { name: 'Title' }),
   ).toBeInViewport()
   await expect(
-    page.getByRole('searchbox', { name: 'Search title or slug' }),
+    page.getByRole('searchbox', { name: 'Search title' }),
   ).toBeInViewport()
   // Below the desktop width the table scrolls inside its card instead.
   await page.setViewportSize({ width: 375, height: 812 })
-  await page
-    .getByRole('link', { name: 'Term 59', exact: true })
-    .scrollIntoViewIfNeeded()
+  const region = page.getByRole('region', { name: 'Definitions' })
+  await region.evaluate((node) => node.scrollTo(0, node.scrollHeight))
+  await region.scrollIntoViewIfNeeded()
+  await expect(
+    page.getByRole('link', { name: 'Term 59', exact: true }),
+  ).toBeInViewport()
   await expect(
     page.getByRole('columnheader', { name: 'Title' }),
   ).toBeInViewport()
-  expect(
-    await page
-      .getByRole('region', { name: 'Definitions' })
-      .evaluate((node) => node.scrollTop),
-  ).toBeGreaterThan(0)
   await expect(page.getByRole('status')).toContainText('Shown: 60 / 60')
   await expect(page.getByText('Shown:')).toHaveCSS('width', '1px')
   await expect(page.getByRole('status').locator('span').nth(1)).toBeHidden()

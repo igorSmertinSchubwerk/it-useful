@@ -22,7 +22,7 @@ export function AppLayout() {
   return (
     <div
       data-section={sectionOf(pathname)}
-      className="min-h-screen bg-canvas text-ink"
+      className="flex min-h-screen flex-col bg-canvas text-ink"
     >
       <a
         href="#main-content"
@@ -98,11 +98,11 @@ export function AppLayout() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="mx-auto min-h-[70vh] max-w-5xl px-6 py-12 sm:py-16"
+        className="mx-auto w-full max-w-5xl flex-1 px-6 py-12 sm:py-16"
       >
         <Outlet />
       </main>
-      <footer className="mx-auto flex max-w-5xl flex-wrap gap-x-6 gap-y-2 px-6 py-6 text-sm text-muted">
+      <footer className="mx-auto flex w-full max-w-5xl flex-wrap gap-x-6 gap-y-2 px-6 py-6 text-sm text-muted">
         <span>{t.footer}</span>
         <NavLink to="/legal-notice" className="text-brand">
           {t.legalNotice}

@@ -18,6 +18,11 @@ import {
   dockPrimaryClass,
   iconButtonClass,
 } from '../features/elements/formStyles'
+import {
+  BulkImportButton,
+  BulkImportResult,
+} from '../features/elements/BulkImport'
+import type { BulkImportOutcome } from '../features/elements/BulkImport'
 import { ContentLanguageSwitch } from '../features/elements/ContentLanguageSwitch'
 import {
   ClearIcon,
@@ -38,6 +43,7 @@ export default function ElementListPage() {
   const query = useElements()
   const [selected, setSelected] = useState<ElementListItem | null>(null)
   const [deleted, setDeleted] = useState(false)
+  const [imported, setImported] = useState<BulkImportOutcome>()
   const heading = useRef<HTMLHeadingElement>(null)
   const items = selectElements(query.data ?? [], contentLanguage, search, sort)
   function updateParam(key: string, value: string, replace = false) {
@@ -66,6 +72,7 @@ export default function ElementListPage() {
         </div>
         <p className="mt-4 text-muted">{t.editorNotice}</p>
       </div>
+      {imported && <BulkImportResult outcome={imported} />}
       {query.isError && (
         <div
           role="alert"
@@ -175,20 +182,17 @@ export default function ElementListPage() {
                 <caption className="sr-only">{t.definitions}</caption>
                 <thead>
                   <tr>
-                    {[
-                      t.title,
-                      t.slug,
-                      t.updated,
-                      ...(canEdit ? [t.actions] : []),
-                    ].map((label) => (
-                      <th
-                        key={label}
-                        scope="col"
-                        className={`sticky top-0 z-10 bg-canvas px-4 py-3 lg:top-40 shadow-[inset_0_-1px_0_var(--color-line)] ${label === t.actions ? 'w-px' : ''}`}
-                      >
-                        {label}
-                      </th>
-                    ))}
+                    {[t.title, t.updated, ...(canEdit ? [t.actions] : [])].map(
+                      (label) => (
+                        <th
+                          key={label}
+                          scope="col"
+                          className={`sticky top-0 z-10 bg-canvas px-4 py-3 lg:top-40 shadow-[inset_0_-1px_0_var(--color-line)] ${label === t.actions ? 'w-px' : ''}`}
+                        >
+                          {label}
+                        </th>
+                      ),
+                    )}
                   </tr>
                 </thead>
                 <tbody>
@@ -214,9 +218,6 @@ export default function ElementListPage() {
                           {item.titles[contentLanguage]?.trim() ||
                             `${t.missingTitle} (${item.slug})`}
                         </Link>
-                      </td>
-                      <td className="max-w-xs break-all px-4 py-4">
-                        {item.slug}
                       </td>
                       <td className="px-4 py-4">
                         {Number.isNaN(Date.parse(item.updatedAt)) ? (
@@ -262,6 +263,7 @@ export default function ElementListPage() {
       </div>
       {canEdit && (
         <div data-dock className={dockClass}>
+          <BulkImportButton existing={query.data ?? []} onDone={setImported} />
           <Link
             to={`${definitionsPath}/new${suffix}`}
             className={dockPrimaryClass}

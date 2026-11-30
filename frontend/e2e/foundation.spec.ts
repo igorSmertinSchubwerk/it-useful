@@ -32,3 +32,15 @@ test('renders the foundation without console errors or detected accessibility vi
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
   expect(errors).toEqual([])
 })
+
+for (const path of ['/', '/it-definitions']) {
+  test(`footer sits at the bottom of the window on ${path} with little content`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 1400 })
+    await page.goto(path)
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    const box = (await page.getByRole('contentinfo').boundingBox())!
+    expect(Math.round(box.y + box.height)).toBe(1400)
+  })
+}

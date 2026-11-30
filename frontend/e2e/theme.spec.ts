@@ -123,7 +123,7 @@ for (const theme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: theme })
     await page.goto('/')
     await page.keyboard.press('Tab')
-    for (const name of ['Open IT definitions', 'Open settings', 'HTTP'])
+    for (const name of ['Open IT definitions', 'HTTP'])
       expect(
         await focusContrast(page.getByRole('link', { name, exact: true })),
         name,

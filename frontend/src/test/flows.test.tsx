@@ -47,7 +47,7 @@ test('list handles loaded records, content language, search and no matches', asy
     'lang',
     'de',
   )
-  await user.type(screen.getByLabelText('Search title or slug'), 'absent')
+  await user.type(screen.getByLabelText('Search title'), 'absent')
   expect(screen.queryByRole('table')).not.toBeInTheDocument()
   await user.click(
     screen.getByRole('button', { name: 'Clear search and sorting' }),
@@ -79,13 +79,54 @@ test('list row opens the definition, icon actions name themselves on hover', asy
   expect(
     screen.getByRole('link', { name: 'New definition' }).closest('[data-dock]'),
   ).not.toBeNull()
-  await user.click(screen.getByRole('cell', { name: 'http' }))
+  expect(
+    screen.queryByRole('columnheader', { name: 'Slug' }),
+  ).not.toBeInTheDocument()
+  await user.click(screen.getAllByRole('cell')[1])
   expect(router.state.location.pathname).toBe('/it-definitions/example-id')
   expect(
     (await screen.findByRole('link', { name: 'Back to definitions' })).closest(
       '[data-dock]',
     ),
   ).not.toBeNull()
+})
+
+test('a file with several definitions creates the new ones and reports the rest', async () => {
+  const created: ElementWriteRequest[] = []
+  server.use(
+    http.get('http://localhost/api/elements', () => HttpResponse.json(list)),
+    http.post('http://localhost/api/elements', async ({ request }) => {
+      created.push((await request.json()) as ElementWriteRequest)
+      return HttpResponse.json(elementFixture, { status: 201 })
+    }),
+  )
+  mount()
+  const user = userEvent.setup()
+  await screen.findByRole('link', { name: 'HTTP' })
+  const entry = (title: string) => ({
+    en: { title, explanation: 'Text.' },
+    de: { title: `${title} DE`, explanation: 'Text.' },
+    ru: { title: `${title} RU`, explanation: 'Текст.' },
+  })
+  await user.upload(
+    screen.getByLabelText('Upload several definitions'),
+    new File(
+      [
+        JSON.stringify([
+          entry('HTTP'),
+          entry('Load Balancer'),
+          { en: { title: 'Half' } },
+        ]),
+      ],
+      'many.json',
+      { type: 'application/json' },
+    ),
+  )
+  const result = await screen.findByTestId('bulk-import-result')
+  expect(result).toHaveTextContent('Imported: 1')
+  expect(result).toHaveTextContent('Skipped because the title exists: HTTP')
+  expect(result).toHaveTextContent('Incomplete and not imported: 1')
+  expect(created.map((item) => item.slug)).toEqual(['load-balancer'])
 })
 
 test('list recovers from a failed read to an empty catalogue', async () => {
