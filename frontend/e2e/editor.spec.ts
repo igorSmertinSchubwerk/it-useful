@@ -458,3 +458,29 @@ test('the language switch and the button dock keep their shape', async ({
     fullPage: true,
   })
 })
+
+test('Cancel and Save stay at the bottom of the window on a long form', async ({
+  page,
+}) => {
+  await mockApi(page)
+  await page.setViewportSize({ width: 1280, height: 600 })
+  await page.goto('/it-definitions/example-id/edit')
+  const dock = page.locator('[data-dock]')
+  await expect(dock).toBeVisible()
+  expect(
+    await page.evaluate(() => document.documentElement.scrollHeight),
+  ).toBeGreaterThan(1200)
+  const atTop = await dock.boundingBox()
+  expect(atTop!.y + atTop!.height).toBeLessThanOrEqual(600)
+  expect(atTop!.y).toBeGreaterThan(450)
+  await page.mouse.wheel(0, 400)
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(400)
+  expect((await dock.boundingBox())!.y).toBe(atTop!.y)
+  expect(await dock.evaluate((node) => getComputedStyle(node).boxShadow)).toBe(
+    await page
+      .getByRole('banner')
+      .locator('div')
+      .first()
+      .evaluate((node) => getComputedStyle(node).boxShadow),
+  )
+})

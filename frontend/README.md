@@ -143,13 +143,16 @@ represented by empty editor text.
 
 Explanation and examples use a visual editor (Tiptap) that reads and saves
 Markdown, so the API and the stored texts are unchanged. A text is rewritten
-only when you edit it. The toolbar offers what Markdown can store: bold, italic,
-strikethrough, inline code, heading, lists, quote, code block and link.
+only when you edit it. The toolbar offers what Markdown can store: a text
+style menu with five heading levels, bold, italic, strikethrough, inline code,
+lists, quote, code block, and a link that can be added and removed. A heading
+keeps one tag for the page outline, and its level only sets the size, both while
+editing and reading.
 
 ### Importing a definition from a file
 
 **Import from file** fills the form from one `.txt`, `.md`, `.xml` or `.json`
-file of at most 1 MiB. One file can carry all three languages. Languages are
+file of at most 5 MiB. One file can carry all three languages. Languages are
 `en`, `de`, `ru`. Fields are `title`, `explanation`, `examples`. Explanation and
 examples are Markdown. Keys the file leaves out keep what the form holds.
 

@@ -56,7 +56,7 @@ const knownMessages = new Set([
   'errorField',
   'errorSlug',
 ])
-const maxImportBytes = 1024 * 1024
+const maxImportBytes = 5 * 1024 * 1024
 const alertClass =
   'rounded-2xl border border-red-300 bg-red-50 px-5 py-3 text-red-900'
 
@@ -483,7 +483,7 @@ export function ElementForm({
         </p>
         <div
           data-dock
-          className="mx-auto flex w-fit max-w-full flex-wrap items-center justify-center gap-1 rounded-3xl bg-dock p-2 text-dock-ink shadow-lg shadow-black/10 sm:rounded-full"
+          className="sticky bottom-4 z-20 mx-auto flex w-fit max-w-full flex-wrap items-center justify-center gap-1 rounded-3xl bg-dock p-2 text-dock-ink shadow-[0_22px_48px_-14px_rgb(15_23_42/0.45),0_6px_16px_-6px_rgb(15_23_42/0.25)] ring-1 ring-black/5 sm:rounded-full"
         >
           <Link
             to={

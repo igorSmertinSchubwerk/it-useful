@@ -229,6 +229,26 @@ test('an imported file fills every language and saves with a slug from the Engli
   })
 })
 
+test.each([
+  [4, 'Big'],
+  [6, ''],
+])('an import file of %i MiB leaves the title as %j', async (size, title) => {
+  mount('/it-definitions/new')
+  const user = userEvent.setup()
+  const body = JSON.stringify({
+    en: { title: 'Big' },
+    padding: 'x'.repeat(size * 1024 * 1024),
+  })
+  await user.upload(
+    await screen.findByLabelText('Import from file'),
+    new File([body], 'big.json', { type: 'application/json' }),
+  )
+  await screen.findByText(
+    title ? /File imported/ : /This file could not be read/,
+  )
+  expect(screen.getByRole('textbox', { name: 'Title' })).toHaveValue(title)
+})
+
 test('an unreadable import file reports an error and changes nothing', async () => {
   mount('/it-definitions/new')
   const user = userEvent.setup()

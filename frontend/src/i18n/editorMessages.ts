@@ -23,7 +23,7 @@ const en = {
   importFile: 'Import from file',
   importDone: 'File imported. Check every language before saving.',
   importInvalid:
-    'This file could not be read. Use a txt, md, xml or json file with the documented keys.',
+    'This file could not be read. Use a txt, md, xml or json file of at most 5 MiB with the documented keys.',
   imageAdd: 'Add images',
   imageLimit: 'Up to 5 images. JPEG, PNG or WebP, 10 MiB each.',
   imageLimitReached: 'Only 5 images fit. The others were not added.',
@@ -35,6 +35,8 @@ const en = {
   formatItalic: 'Italic',
   formatStrike: 'Strikethrough',
   formatCode: 'Inline code',
+  formatStyle: 'Text style',
+  formatParagraph: 'Text',
   formatHeading: 'Heading',
   formatBullet: 'Bullet list',
   formatNumbered: 'Numbered list',
@@ -43,6 +45,7 @@ const en = {
   formatLink: 'Link',
   linkAddress: 'Link address',
   linkApply: 'Apply',
+  linkRemove: 'Remove link',
 }
 const de = {
   save: 'Definition speichern',
@@ -70,7 +73,7 @@ const de = {
   importFile: 'Aus Datei importieren',
   importDone: 'Datei importiert. Prüfe vor dem Speichern jede Sprache.',
   importInvalid:
-    'Diese Datei konnte nicht gelesen werden. Verwende eine txt-, md-, xml- oder json-Datei mit den dokumentierten Schlüsseln.',
+    'Diese Datei konnte nicht gelesen werden. Verwende eine txt-, md-, xml- oder json-Datei bis 5 MiB mit den dokumentierten Schlüsseln.',
   imageAdd: 'Bilder hinzufügen',
   imageLimit: 'Bis zu 5 Bilder. JPEG, PNG oder WebP, je 10 MiB.',
   imageLimitReached:
@@ -83,6 +86,8 @@ const de = {
   formatItalic: 'Kursiv',
   formatStrike: 'Durchgestrichen',
   formatCode: 'Code im Text',
+  formatStyle: 'Textstil',
+  formatParagraph: 'Text',
   formatHeading: 'Überschrift',
   formatBullet: 'Aufzählung',
   formatNumbered: 'Nummerierte Liste',
@@ -91,6 +96,7 @@ const de = {
   formatLink: 'Link',
   linkAddress: 'Linkadresse',
   linkApply: 'Übernehmen',
+  linkRemove: 'Link entfernen',
 } satisfies Record<keyof typeof en, string>
 const ru = {
   save: 'Сохранить определение',
@@ -118,7 +124,7 @@ const ru = {
   importFile: 'Импорт из файла',
   importDone: 'Файл импортирован. Перед сохранением проверьте каждый язык.',
   importInvalid:
-    'Не удалось прочитать файл. Используйте файл txt, md, xml или json с описанными ключами.',
+    'Не удалось прочитать файл. Используйте файл txt, md, xml или json размером до 5 МиБ с описанными ключами.',
   imageAdd: 'Добавить изображения',
   imageLimit: 'До 5 изображений. JPEG, PNG или WebP, до 10 МиБ каждое.',
   imageLimitReached: 'Помещается только 5 изображений. Остальные не добавлены.',
@@ -130,6 +136,8 @@ const ru = {
   formatItalic: 'Курсив',
   formatStrike: 'Зачёркнутый',
   formatCode: 'Код в строке',
+  formatStyle: 'Стиль текста',
+  formatParagraph: 'Текст',
   formatHeading: 'Заголовок',
   formatBullet: 'Маркированный список',
   formatNumbered: 'Нумерованный список',
@@ -138,5 +146,6 @@ const ru = {
   formatLink: 'Ссылка',
   linkAddress: 'Адрес ссылки',
   linkApply: 'Применить',
+  linkRemove: 'Убрать ссылку',
 } satisfies Record<keyof typeof en, string>
 export const editorMessages = { en, de, ru }

@@ -24,7 +24,7 @@ export function ElementDetailPage() {
   )
   const suffix = params.size ? `?${params.toString()}` : ''
   return (
-    <article className="min-w-0 space-y-6 rounded-xl border border-line bg-surface p-6 sm:p-8">
+    <article className="min-w-0 space-y-6 rounded-2xl border border-line bg-surface p-6 shadow-sm sm:p-8">
       <h1 className="text-3xl font-bold">{t.detail}</h1>
       <div className="flex flex-wrap items-end gap-5">
         <div>
