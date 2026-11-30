@@ -82,9 +82,11 @@ avoid one entry per keystroke. Interface preference remains separate in localSto
 TanStack Query owns the server list (`elementKeys.list`), with a 30-second stale
 time and explicit Retry on errors. Search/sort/language changes reuse the same
 list rather than fetching separate translations. Refresh errors retain the cached
-table with a warning. The toolbar and the table share one card. The table
-scrolls inside its labelled, keyboard-focusable region, at most 70 % of the
-window height, so the toolbar and the column headings stay in view.
+table with a warning. The toolbar and the table share one card. From 1024 px
+width the toolbar and the column headings stick below the header dock while the
+page scrolls. On narrower screens the table scrolls inside its labelled,
+keyboard-focusable region, at most 70 % of the window height. New definition
+sits in a dock that sticks to the bottom of the window.
 
 Filtering and sorting are deliberately client-side while the catalogue is small.
 Before lists grow to thousands of records, or measured payload/render times make

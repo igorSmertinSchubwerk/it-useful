@@ -71,7 +71,7 @@ export function AppLayout() {
                       <button
                         type="button"
                         disabled={loggingOut}
-                        className="mt-3 text-brand underline disabled:opacity-50"
+                        className="mt-3 text-brand disabled:opacity-50"
                         onClick={() => {
                           setLogoutFailed(false)
                           void logout().catch(() => setLogoutFailed(true))
@@ -104,10 +104,10 @@ export function AppLayout() {
       </main>
       <footer className="mx-auto flex max-w-5xl flex-wrap gap-x-6 gap-y-2 px-6 py-6 text-sm text-muted">
         <span>{t.footer}</span>
-        <NavLink to="/legal-notice" className="underline">
+        <NavLink to="/legal-notice" className="text-brand">
           {t.legalNotice}
         </NavLink>
-        <NavLink to="/privacy" className="underline">
+        <NavLink to="/privacy" className="text-brand">
           {t.privacyPolicy}
         </NavLink>
       </footer>

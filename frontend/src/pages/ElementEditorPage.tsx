@@ -41,11 +41,11 @@ function EditLoader({
         <button
           type="button"
           onClick={() => void query.refetch()}
-          className="text-brand underline"
+          className="text-brand"
         >
           {t.retry}
         </button>
-        <Link to={definitionsPath} className="ml-4 text-brand underline">
+        <Link to={definitionsPath} className="ml-4 text-brand">
           {t.back}
         </Link>
       </div>

@@ -12,7 +12,12 @@ import {
 } from '../features/elements/list'
 import { DeleteElementDialog } from '../features/elements/DeleteElementDialog'
 import { useCanEdit } from '../features/auth/context'
-import { cardClass, iconButtonClass } from '../features/elements/formStyles'
+import {
+  cardClass,
+  dockClass,
+  dockPrimaryClass,
+  iconButtonClass,
+} from '../features/elements/formStyles'
 import { ContentLanguageSwitch } from '../features/elements/ContentLanguageSwitch'
 import {
   ClearIcon,
@@ -58,14 +63,6 @@ export default function ElementListPage() {
           >
             {t.homeTitle}
           </h1>
-          {canEdit && (
-            <Link
-              to={`${definitionsPath}/new${suffix}`}
-              className="rounded-full bg-brand px-5 py-2 font-semibold text-on-brand hover:opacity-90"
-            >
-              {t.create}
-            </Link>
-          )}
         </div>
         <p className="mt-4 text-muted">{t.editorNotice}</p>
       </div>
@@ -83,14 +80,14 @@ export default function ElementListPage() {
             type="button"
             disabled={query.isFetching}
             onClick={() => void query.refetch()}
-            className="mt-2 underline"
+            className="mt-2 text-brand"
           >
             {t.retry}
           </button>
         </div>
       )}
       <div className="min-w-0 rounded-2xl border border-line bg-surface shadow-sm">
-        <div className="flex flex-wrap items-center gap-2 p-3 sm:px-5">
+        <div className="flex flex-wrap items-center gap-2 rounded-t-2xl bg-surface p-3 sm:px-5 lg:sticky lg:top-24 lg:z-10 lg:h-16">
           <ContentLanguageSwitch
             value={contentLanguage}
             onChange={(code) => updateParam('language', code)}
@@ -172,9 +169,9 @@ export default function ElementListPage() {
               role="region"
               aria-label={t.definitions}
               tabIndex={0}
-              className="max-h-[70dvh] overflow-auto rounded-b-2xl border-t border-line"
+              className="overflow-auto rounded-b-2xl border-t border-line max-lg:max-h-[70dvh] lg:overflow-visible"
             >
-              <table className="w-full min-w-[640px] text-left">
+              <table className="w-full text-left max-lg:min-w-[640px]">
                 <caption className="sr-only">{t.definitions}</caption>
                 <thead>
                   <tr>
@@ -187,7 +184,7 @@ export default function ElementListPage() {
                       <th
                         key={label}
                         scope="col"
-                        className="sticky top-0 z-10 bg-canvas px-4 py-3 shadow-[inset_0_-1px_0_var(--color-line)]"
+                        className={`sticky top-0 z-10 bg-canvas px-4 py-3 lg:top-40 shadow-[inset_0_-1px_0_var(--color-line)] ${label === t.actions ? 'w-px' : ''}`}
                       >
                         {label}
                       </th>
@@ -207,7 +204,7 @@ export default function ElementListPage() {
                       <td className="max-w-xs break-words px-4 py-4">
                         <Link
                           to={`${elementPath(item.id)}${suffix}`}
-                          className="font-semibold text-brand underline"
+                          className="font-semibold text-brand"
                           lang={
                             item.titles[contentLanguage]?.trim()
                               ? contentLanguage.toLowerCase()
@@ -231,7 +228,7 @@ export default function ElementListPage() {
                         )}
                       </td>
                       {canEdit && (
-                        <td className="px-4 py-4">
+                        <td className="w-px px-4 py-4">
                           <div className="flex gap-2">
                             <Link
                               to={`${elementPath(item.id, true)}${suffix}`}
@@ -263,6 +260,16 @@ export default function ElementListPage() {
             </div>
           ))}
       </div>
+      {canEdit && (
+        <div data-dock className={dockClass}>
+          <Link
+            to={`${definitionsPath}/new${suffix}`}
+            className={dockPrimaryClass}
+          >
+            {t.create}
+          </Link>
+        </div>
+      )}
       {selected && (
         <DeleteElementDialog
           element={selected}

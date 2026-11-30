@@ -8,10 +8,7 @@ export function NotFoundPage() {
     <section className="rounded-xl border border-line bg-surface p-8">
       <h1 className="text-3xl font-bold">{t.notFound}</h1>
       <p className="mt-4 text-muted">{t.notFoundText}</p>
-      <Link
-        to={definitionsPath}
-        className="mt-6 inline-block text-brand underline"
-      >
+      <Link to={definitionsPath} className="mt-6 inline-block text-brand">
         {t.back}
       </Link>
     </section>

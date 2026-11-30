@@ -38,7 +38,13 @@ import { PendingImages } from './PendingImages'
 import { RichTextEditor } from './RichTextEditor'
 import { parseDefinitionFile } from './importFile'
 import { duplicateTitles } from './titles'
-import { cardClass, cardLabelClass, pillButtonClass } from './formStyles'
+import {
+  cardClass,
+  cardLabelClass,
+  dockClass,
+  dockPrimaryClass,
+  pillButtonClass,
+} from './formStyles'
 
 const names = ['English', 'Deutsch', 'Русский']
 const fieldNames = ['title', 'content', 'examples'] as const
@@ -481,10 +487,7 @@ export function ElementForm({
                   ? t.unsavedStatus
                   : ''}
         </p>
-        <div
-          data-dock
-          className="sticky bottom-4 z-20 mx-auto flex w-fit max-w-full flex-wrap items-center justify-center gap-1 rounded-3xl bg-dock p-2 text-dock-ink shadow-[0_22px_48px_-14px_rgb(15_23_42/0.45),0_6px_16px_-6px_rgb(15_23_42/0.25)] ring-1 ring-black/5 sm:rounded-full"
-        >
+        <div data-dock className={dockClass}>
           <Link
             to={
               element
@@ -498,7 +501,7 @@ export function ElementForm({
           <button
             type="submit"
             disabled={locked || imageState.dirty}
-            className="rounded-full bg-dock-active px-5 py-2 font-semibold text-dock-active-ink disabled:opacity-50"
+            className={dockPrimaryClass}
           >
             {isSubmitting ? t.saving : t.save}
           </button>
