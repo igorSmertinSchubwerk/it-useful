@@ -17,9 +17,18 @@ export type Section =
   | 'settings'
   | 'neutral'
 
-/** The section whose colors a page uses. Sign-in and legal pages stay neutral. */
+const entryPaths = ['/sign-in', '/accept-invitation', '/reset-password']
+
+/**
+ * The section whose colors a page uses. The pages that lead into the app look
+ * like the dashboard they open. The legal pages stay neutral.
+ */
 export function sectionOf(pathname: string): Section {
-  if (matchPath({ path: '/', end: true }, pathname)) return 'dashboard'
+  if (
+    matchPath({ path: '/', end: true }, pathname) ||
+    entryPaths.some((path) => matchPath({ path, end: true }, pathname))
+  )
+    return 'dashboard'
   if (matchPath({ path: definitionsPath, end: false }, pathname))
     return 'definitions'
   if (matchPath({ path: mdRunnerPath, end: false }, pathname))
