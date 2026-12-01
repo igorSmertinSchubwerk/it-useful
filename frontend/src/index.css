@@ -265,13 +265,21 @@
   --color-dock-active-ink: #111827;
 }
 
+/* A dashboard tile is a pale tint of its section. In the dark theme the canvas is too close to the page, so the tile takes the surface. */
+[data-tile] {
+  background-color: var(--color-canvas);
+}
+
+:root[data-theme='dark'] [data-tile] {
+  background-color: var(--color-surface);
+}
+
 /*
  * Focus rings need 3:1 against the surface they sit on. The dock and the
  * dashboard tiles use their own ink, and the panels that open from the dock sit
  * on the plain surface again.
  */
 header :focus-visible,
-[data-tile] :focus-visible,
 [data-dock] :focus-visible {
   outline-color: var(--color-dock-ink);
 }

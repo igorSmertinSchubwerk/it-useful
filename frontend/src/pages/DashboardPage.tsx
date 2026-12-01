@@ -29,8 +29,8 @@ const alertChip =
 
 /**
  * One tile per section of the main menu: its size, its latest entries and a
- * way in. The tile carries the section's name, so it takes that section's dock
- * colours in both themes.
+ * way in. The tile carries the section's name, so it takes a pale tint of that
+ * section and puts the section's dock colour on its button.
  */
 function SectionCard({
   id,
@@ -62,9 +62,9 @@ function SectionCard({
       aria-labelledby={id}
       data-tile
       data-section={section}
-      className="flex flex-col rounded-[28px] bg-dock p-7 text-dock-ink shadow-lg sm:p-8"
+      className="flex flex-col rounded-[28px] border border-line p-7 text-ink shadow-sm sm:p-8"
     >
-      <h2 id={id} className="text-2xl font-extrabold tracking-tight">
+      <h2 id={id} className="text-2xl font-extrabold tracking-tight text-brand">
         {title}
       </h2>
       <div className="mt-4 grid flex-1 content-start gap-3">
@@ -98,7 +98,7 @@ function SectionCard({
       </div>
       <Link
         to={to}
-        className="mt-6 self-start rounded-full bg-dock-active px-5 py-2 font-bold text-dock-active-ink hover:opacity-85 active:opacity-70"
+        className="mt-6 self-start rounded-full bg-dock px-5 py-2 font-bold text-dock-ink hover:opacity-85 active:opacity-70"
       >
         {linkLabel}
       </Link>
