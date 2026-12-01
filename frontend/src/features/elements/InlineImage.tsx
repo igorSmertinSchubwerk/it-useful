@@ -3,7 +3,16 @@ import { createPortal } from 'react-dom'
 import { useI18n } from '../../i18n/context'
 
 /** An image inside a text. A click shows it on the whole screen. */
-export function InlineImage({ src, alt }: { src: string; alt: string }) {
+export function InlineImage({
+  src,
+  alt,
+  className = 'mx-[2%] inline-block w-[45%] align-top',
+}: {
+  src: string
+  alt: string
+  /** The size and place of the image where it is not part of a text. */
+  className?: string
+}) {
   const { t } = useI18n()
   const [open, setOpen] = useState(false)
   const close = () => setOpen(false)
@@ -13,7 +22,7 @@ export function InlineImage({ src, alt }: { src: string; alt: string }) {
         type="button"
         aria-label={alt ? undefined : t.imageEnlarge}
         title={t.imageEnlarge}
-        className="mx-[2%] inline-block w-[45%] cursor-zoom-in align-top"
+        className={`cursor-zoom-in ${className}`}
         onClick={() => setOpen(true)}
       >
         <img src={src} alt={alt} loading="lazy" className="w-full rounded" />

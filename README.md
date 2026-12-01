@@ -6,8 +6,8 @@ images in English, German, and Russian. Definitions and images can be created,
 changed, and deleted from the browser.
 
 The app is organized in sections. After sign-in, the dashboard shows one card
-per section with its key figures. The header has four tabs: Dashboard, IT
-definitions, MD runner and History. Admins create entries with the button in
+per section with its key figures. The header has five tabs: Dashboard, IT
+definitions, MD runner, History and Art. Admins create entries with the button in
 the dock at the bottom of each list. Settings shows its parts as cards on one
 page: Accounts for admins on the server variant, and Change password on the
 server variant.

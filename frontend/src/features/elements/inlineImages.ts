@@ -6,6 +6,11 @@ const storedName =
   /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\.(?:jpg|png|webp)$/
 const prefix = '/api/inline-images/'
 
+/** The address of a stored image, as a text or a picture refers to it. */
+export function inlineImagePath(name: string) {
+  return prefix + name
+}
+
 /** Only images from the upload store load. Any other address stays text. */
 export function isInlineImagePath(source: unknown): source is string {
   return (

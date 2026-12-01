@@ -122,7 +122,7 @@ test('dashboard shows a card per section with definition count and latest change
   expect(document.title).toBe('Dashboard | IT Useful')
 })
 
-test('main menu has four tabs and the settings icon opens Settings', async () => {
+test('main menu has five tabs and the settings icon opens Settings', async () => {
   renderApp('/it-definitions')
   const main = await screen.findByRole('navigation', {
     name: 'Main navigation',
@@ -131,7 +131,7 @@ test('main menu has four tabs and the settings icon opens Settings', async () =>
     within(main)
       .getAllByRole('link')
       .map((link) => link.textContent),
-  ).toEqual(['Dashboard', 'IT definitions', 'MD runner', 'History'])
+  ).toEqual(['Dashboard', 'IT definitions', 'MD runner', 'History', 'Art'])
   expect(
     within(main).getByRole('link', { name: 'IT definitions' }),
   ).toHaveAttribute('aria-current', 'page')
@@ -387,6 +387,19 @@ test('dashboard has a History card and every card takes the colours of its secti
       ]),
     ),
   )
+  server.use(
+    http.get('http://localhost/api/art-pictures', () =>
+      HttpResponse.json([
+        {
+          id: 'g',
+          names: { EN: 'Guernica' },
+          artists: { EN: 'Picasso' },
+          year: '1937',
+          updatedAt: '2026-01-01T00:00:00Z',
+        },
+      ]),
+    ),
+  )
   renderApp('/')
 
   const history = await screen.findByRole('region', { name: 'History' })
@@ -400,8 +413,18 @@ test('dashboard has a History card and every card takes the colours of its secti
     within(history).getByRole('link', { name: 'Open History' }),
   ).toHaveAttribute('href', '/history')
   expect(
-    ['IT definitions', 'MD runner', 'History'].map(
+    ['IT definitions', 'MD runner', 'History', 'Art'].map(
       (name) => card(name).dataset.section,
     ),
-  ).toEqual(['definitions', 'md-runner', 'history'])
+  ).toEqual(['definitions', 'md-runner', 'history', 'art'])
+  const art = card('Art')
+  expect(await within(art).findByText('1 picture')).toBeVisible()
+  expect(within(art).getByRole('link', { name: 'Guernica' })).toHaveAttribute(
+    'href',
+    '/art/g',
+  )
+  expect(within(art).getByRole('link', { name: 'Open Art' })).toHaveAttribute(
+    'href',
+    '/art',
+  )
 })

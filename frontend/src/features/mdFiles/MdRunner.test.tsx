@@ -25,14 +25,14 @@ function mount(path = '/md-runner') {
   return router
 }
 
-test('MD runner is the third tab and lists the stored files', async () => {
+test('MD runner is a tab and lists the stored files', async () => {
   server.use(http.get(api, () => HttpResponse.json(files)))
   mount()
   expect(
     within(await screen.findByRole('navigation', { name: 'Main navigation' }))
       .getAllByRole('link')
       .map((link) => link.textContent),
-  ).toEqual(['Dashboard', 'IT definitions', 'MD runner', 'History'])
+  ).toEqual(['Dashboard', 'IT definitions', 'MD runner', 'History', 'Art'])
   expect(
     await screen.findByRole('link', { name: 'Deploy notes' }),
   ).toBeVisible()

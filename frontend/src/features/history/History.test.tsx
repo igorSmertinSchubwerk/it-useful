@@ -56,7 +56,7 @@ function mount(path = '/history') {
   return router
 }
 
-test('History is the fourth tab and lists the articles by title in the chosen language', async () => {
+test('History is a tab and lists the articles by title in the chosen language', async () => {
   server.use(http.get(api, () => HttpResponse.json(articles)))
   mount()
   const user = userEvent.setup()
@@ -64,7 +64,7 @@ test('History is the fourth tab and lists the articles by title in the chosen la
     within(await screen.findByRole('navigation', { name: 'Main navigation' }))
       .getAllByRole('link')
       .map((link) => link.textContent),
-  ).toEqual(['Dashboard', 'IT definitions', 'MD runner', 'History'])
+  ).toEqual(['Dashboard', 'IT definitions', 'MD runner', 'History', 'Art'])
   await screen.findByRole('link', { name: 'ENIAC' })
   const table = screen.getByRole('table')
   expect(

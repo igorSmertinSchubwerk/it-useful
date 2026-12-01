@@ -45,12 +45,15 @@ release.
 - An MD runner file can hold 300,000 characters instead of 50,000.
 - The dashboard background is a stronger orange, and every card has the colour
   of the top menu of its section.
-- The editor toolbar is a centred panel with rounded corners.
+- The editor toolbar is a centred panel, rounded like the top menu.
 - Settings has no General card. The interface language is chosen in the top
   menu.
 
 ### Added
 
+- Art: a fifth tab with pictures in English, German and Russian. A picture has
+  a name, an artist, a year, one image and additional info. The table shows
+  name, artist and year and sorts by each of them.
 - History: a fourth tab with articles in English, German and Russian. An
   article has a title, an info text and a description, with a list, a reading
   view and an editor.
