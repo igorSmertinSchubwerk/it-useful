@@ -203,6 +203,18 @@ class BeerControllerIntegrationTests {
 				.andExpect(header().string("Content-Type", "image/jpeg"));
 	}
 
+	@Test
+	void servesTheCoverOfEveryImportedBeerThatHasOne() throws Exception {
+		String list = mockMvc.perform(get("/api/beers")).andReturn().getResponse().getContentAsString();
+		List<String> covers = JsonPath.read(list, "$[*].imageName");
+
+		org.assertj.core.api.Assertions.assertThat(covers).hasSize(44).doesNotHaveDuplicates();
+		for (String cover : covers) {
+			mockMvc.perform(get("/api/inline-images/{name}", cover))
+					.andExpect(status().isOk());
+		}
+	}
+
 	private String storedImage() throws Exception {
 		String body = mockMvc.perform(multipart("/api/inline-images")
 					.file(new MockMultipartFile("file", "bottle.png", "image/png", PNG)))

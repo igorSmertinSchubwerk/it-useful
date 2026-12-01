@@ -49,6 +49,9 @@ release.
 - Settings has no General card. The interface language is chosen in the top
   menu.
 - The editor toolbar shows the inline code and code block buttons side by side.
+- A beer card is one image, three wide and four high, with name, rating and
+  buttons on it. The beer view shows each value in bold under a coloured label.
+- The imported beers have new photos, fitted to the card shape.
 - The edit and delete buttons of a table fill with colour on hover.
 - The action buttons of the bottom panel are outlined, so they no longer look
   like the selected tab of the top menu.

@@ -128,35 +128,36 @@ export function BeerListPage() {
             {items.map((item) => (
               <li
                 key={item.id}
-                className="relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm transition-shadow focus-within:shadow-lg hover:shadow-lg"
+                className="relative aspect-[3/4] min-w-0 overflow-hidden rounded-2xl bg-dock text-white shadow-sm transition-shadow focus-within:shadow-lg hover:shadow-lg"
               >
                 {item.imageName ? (
                   <img
                     src={inlineImagePath(item.imageName)}
                     alt={titleOf(item)}
                     loading="lazy"
-                    className="aspect-[3/4] w-full bg-canvas object-contain"
+                    className="absolute inset-0 size-full object-cover"
                   />
                 ) : (
-                  <div className="grid aspect-[3/4] w-full place-items-center bg-canvas text-sm text-muted">
+                  <p className="absolute inset-x-0 top-1/3 text-center text-sm">
                     {t.beerNoImage}
-                  </div>
+                  </p>
                 )}
-                <div className="flex flex-1 flex-col gap-2 p-4">
+                {/* Darkens the lower part of the image, so the name stays readable on any photo. */}
+                <div className="absolute inset-x-0 bottom-0 flex flex-col gap-2 bg-linear-to-t from-black/90 via-black/75 to-transparent p-3 pt-12 sm:p-4 sm:pt-14">
                   <h2
-                    className="break-words text-lg font-bold leading-snug"
+                    className="break-words text-base font-bold leading-snug sm:text-lg"
                     lang={contentLanguage.toLowerCase()}
                   >
-                    {/* The link covers the whole card. */}
+                    {/* The link reaches above its dark band, so it covers the whole card. */}
                     <Link
                       to={`${beerPath(item.id)}${suffix}`}
-                      className="text-brand after:absolute after:inset-0"
+                      className="after:absolute after:inset-0 after:-top-[100vh]"
                     >
                       {titleOf(item)}
                     </Link>
                   </h2>
-                  <div className="mt-auto flex items-center justify-between gap-2">
-                    <p className="rounded-full bg-brand px-3 py-1 text-sm font-bold text-on-brand">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="rounded-full bg-white px-3 py-1 text-sm font-bold text-black">
                       <span className="sr-only">
                         {t.beerRating}: {item.rating}
                       </span>
@@ -168,7 +169,7 @@ export function BeerListPage() {
                           to={`${beerPath(item.id, true)}${suffix}`}
                           aria-label={`${t.beerEdit}: ${titleOf(item)}`}
                           title={t.beerEdit}
-                          className={editIconButtonClass}
+                          className={`${editIconButtonClass} bg-surface`}
                         >
                           <EditIcon />
                         </Link>
@@ -176,7 +177,7 @@ export function BeerListPage() {
                           type="button"
                           aria-label={`${t.delete}: ${titleOf(item)}`}
                           title={t.delete}
-                          className={deleteIconButtonClass}
+                          className={`${deleteIconButtonClass} bg-surface`}
                           onClick={() => {
                             setDeleted(false)
                             setSelected(item)

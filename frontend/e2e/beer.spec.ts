@@ -167,8 +167,25 @@ test('the overview shows upright cards with image, name and rating, and a card o
   await expect(card).toContainText('9')
   const cover = card.getByRole('img')
   await expect(cover).toHaveJSProperty('naturalWidth', 900)
+  // The image is the whole card, three wide and four high, and carries the
+  // name, the rating and the buttons.
+  const frame = (await card.boundingBox())!
+  expect(frame.height / frame.width).toBeCloseTo(4 / 3, 1)
   const box = (await cover.boundingBox())!
-  expect(box.height).toBeGreaterThan(box.width)
+  for (const side of ['x', 'y', 'width', 'height'] as const)
+    expect(Math.abs(box[side] - frame[side])).toBeLessThan(3)
+  for (const part of [
+    card.getByRole('heading'),
+    card.getByText('★ 9'),
+    card.getByRole('link', { name: /^Edit beer/ }),
+    card.getByRole('button', { name: /^Delete/ }),
+  ]) {
+    const inner = (await part.boundingBox())!
+    expect(inner.y).toBeGreaterThan(box.y)
+    expect(inner.y + inner.height).toBeLessThan(box.y + box.height)
+  }
+  const empty = (await cards.nth(0).boundingBox())!
+  expect(empty.height / empty.width).toBeCloseTo(4 / 3, 1)
 
   // The whole card is the link, not only its name.
   await card.click({ position: { x: 24, y: 24 } })
@@ -176,6 +193,21 @@ test('the overview shows upright cards with image, name and rating, and a card o
   const images = page.getByRole('region', { name: 'Images' }).getByRole('img')
   await expect(images).toHaveCount(2)
   await expect(page.getByText('9 / 10')).toBeVisible()
+  // A value must not look like its label.
+  const label = page.getByRole('term').filter({ hasText: 'Sort' })
+  const value = page
+    .getByRole('definition')
+    .filter({ hasText: 'Trappist dubbel' })
+  await expect(value).toHaveCSS('font-weight', '700')
+  await expect(label).not.toHaveCSS('font-weight', '700')
+  const colour = (node: typeof label) =>
+    node.evaluate((element) => getComputedStyle(element).color)
+  expect(await colour(label)).not.toBe(await colour(value))
+  expect(
+    await label.evaluate(
+      (element) => getComputedStyle(element.parentElement!).backgroundColor,
+    ),
+  ).not.toBe('rgba(0, 0, 0, 0)')
   await images.first().click()
   const dialog = page.getByRole('dialog')
   await expect(dialog).toBeVisible()
