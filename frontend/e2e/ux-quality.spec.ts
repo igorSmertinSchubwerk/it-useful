@@ -238,3 +238,32 @@ test('form boundaries have contrast and reduced-motion suppresses transitions', 
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(320)
 })
+
+test('dashboard stacks one card per row with a small count', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto('/')
+  const tiles = page.locator('[data-tile]')
+  await expect(tiles).toHaveCount(5)
+  const boxes = await Promise.all(
+    [0, 1, 2, 3, 4].map(
+      async (index) => (await tiles.nth(index).boundingBox())!,
+    ),
+  )
+  for (const [index, box] of boxes.slice(1).entries()) {
+    expect(box.x).toBe(boxes[0].x)
+    expect(box.y).toBeGreaterThan(boxes[index].y + boxes[index].height)
+  }
+  await expect(
+    page
+      .getByRole('region', { name: 'IT definitions', exact: true })
+      .getByText('1 definition', { exact: true }),
+  ).toHaveCSS('font-size', '18px')
+  await expect(
+    page
+      .getByRole('region', { name: 'IT definitions', exact: true })
+      .getByRole('listitem')
+      .getByRole('link'),
+  ).toHaveCSS('font-size', '14px')
+})

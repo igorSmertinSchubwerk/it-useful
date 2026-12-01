@@ -4,8 +4,17 @@ test('create, read, edit and delete a history article through the real API', asy
   page,
   request,
 }) => {
-  // An empty store guards against accidentally targeting development data.
-  expect(await (await request.get('/api/history-articles')).json()).toEqual([])
+  // Only the imported articles guard against accidentally targeting development data.
+  const imported = (await (
+    await request.get('/api/history-articles')
+  ).json()) as {
+    titles: { EN: string }
+  }[]
+  expect(imported.map((entry) => entry.titles.EN).sort()).toEqual([
+    'Ancient Egypt',
+    'Ancient Greece',
+    'Ancient Rome',
+  ])
   await page.goto('/history/new')
   for (const [label, code] of [
     ['English', 'EN'],
@@ -79,6 +88,10 @@ test('create, read, edit and delete a history article through the real API', asy
     .getByRole('dialog')
     .getByRole('button', { name: 'Delete', exact: true })
     .click()
-  await expect(page.getByText('No articles yet.')).toBeVisible()
-  expect(await (await request.get('/api/history-articles')).json()).toEqual([])
+  await expect(
+    page.getByRole('button', { name: 'Delete: DE Zuse Z3 neu' }),
+  ).toHaveCount(0)
+  expect(
+    await (await request.get('/api/history-articles')).json(),
+  ).toHaveLength(3)
 })

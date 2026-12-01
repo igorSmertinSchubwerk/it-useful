@@ -29,8 +29,8 @@ const alertChip =
 
 /**
  * One tile per section of the main menu: its size, its latest entries and a
- * way in. The tile carries the section's name, so it takes a pale tint of that
- * section and puts the section's dock colour on its button.
+ * way in. The tile keeps the dashboard colours, and only its button takes the
+ * dock colour of the section it opens.
  */
 function SectionCard({
   id,
@@ -61,10 +61,9 @@ function SectionCard({
     <section
       aria-labelledby={id}
       data-tile
-      data-section={section}
-      className="flex flex-col rounded-[28px] border border-line p-7 text-ink shadow-sm sm:p-8"
+      className="flex flex-col rounded-3xl border border-line p-5 text-ink shadow-sm"
     >
-      <h2 id={id} className="text-2xl font-extrabold tracking-tight text-brand">
+      <h2 id={id} className="text-xl font-extrabold tracking-tight text-brand">
         {title}
       </h2>
       <div className="mt-4 grid flex-1 content-start gap-3">
@@ -76,13 +75,13 @@ function SectionCard({
         )}
         {count !== undefined && (
           <>
-            <p className="text-5xl font-extrabold tracking-tight">{count}</p>
+            <p className="text-lg font-extrabold">{count}</p>
             {latest.length === 0 ? (
               <p>{empty}</p>
             ) : (
               <>
                 <h3 className="font-semibold">{t.recentlyChanged}</h3>
-                <ul className="grid gap-1">
+                <ul className="grid gap-1 text-sm">
                   {latest.map((item) => (
                     <li key={item.to}>
                       <Link to={item.to} className="font-bold hover:opacity-70">
@@ -98,7 +97,8 @@ function SectionCard({
       </div>
       <Link
         to={to}
-        className="mt-6 self-start rounded-full bg-dock px-5 py-2 font-bold text-dock-ink hover:opacity-85 active:opacity-70"
+        data-section={section}
+        className="mt-5 self-start rounded-full bg-dock px-4 py-2 font-bold text-dock-ink hover:opacity-85 active:opacity-70"
       >
         {linkLabel}
       </Link>
@@ -276,7 +276,7 @@ export function DashboardPage() {
       <h1 className="text-5xl font-extrabold tracking-tight sm:text-6xl">
         {t.dashboard}
       </h1>
-      <div className="mt-8 grid gap-6 md:grid-cols-2">
+      <div className="mt-8 grid gap-4">
         <DefinitionsCard />
         <MdRunnerCard />
         <HistoryCard />

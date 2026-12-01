@@ -9,8 +9,22 @@ test('create, read, edit and delete an art picture through the real API', async 
   page,
   request,
 }) => {
-  // An empty store guards against accidentally targeting development data.
-  expect(await (await request.get('/api/art-pictures')).json()).toEqual([])
+  // Only the imported pictures guard against accidentally targeting development data.
+  const imported = (await (await request.get('/api/art-pictures')).json()) as {
+    names: { EN: string }
+  }[]
+  expect(imported.map((entry) => entry.names.EN).sort()).toEqual([
+    'Girl with a Pearl Earring',
+    'Las Meninas',
+    'Liberty Leading the People',
+    'Mona Lisa',
+    'The Birth of Venus',
+    'The Great Wave off Kanagawa',
+    'The Kiss',
+    'The Night Watch',
+    'The Scream',
+    'The Starry Night',
+  ])
   await page.goto('/art/new')
   for (const [label, code] of [
     ['English', 'EN'],
@@ -73,12 +87,16 @@ test('create, read, edit and delete an art picture through the real API', async 
   ])
 
   await page.getByRole('link', { name: 'Back to pictures' }).click()
-  await expect(page.getByRole('row').nth(1)).toContainText('RU Munch')
+  await expect(
+    page.getByRole('row').filter({ hasText: 'RU Scream' }),
+  ).toContainText('RU Munch')
   await page.getByRole('button', { name: 'Delete: RU Scream' }).click()
   await page
     .getByRole('dialog')
     .getByRole('button', { name: 'Delete', exact: true })
     .click()
-  await expect(page.getByText('No pictures yet.')).toBeVisible()
-  expect(await (await request.get('/api/art-pictures')).json()).toEqual([])
+  await expect(
+    page.getByRole('button', { name: 'Delete: RU Scream' }),
+  ).toHaveCount(0)
+  expect(await (await request.get('/api/art-pictures')).json()).toHaveLength(10)
 })

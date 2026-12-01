@@ -265,12 +265,8 @@
   --color-dock-active-ink: #111827;
 }
 
-/* A dashboard tile is a pale tint of its section. In the dark theme the canvas is too close to the page, so the tile takes the surface. */
+/* A dashboard tile sits on the dashboard surface. Only its button carries the section colour. */
 [data-tile] {
-  background-color: var(--color-canvas);
-}
-
-:root[data-theme='dark'] [data-tile] {
   background-color: var(--color-surface);
 }
 

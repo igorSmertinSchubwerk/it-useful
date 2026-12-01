@@ -47,8 +47,9 @@ release.
   browser title, the texts and the emails. Technical names such as the
   database and the session cookie keep their old form.
 - The sign-in, invitation and password reset pages use the dashboard colours.
-- A dashboard card is a pale tint of its section colour with dark text. The
-  section colour stays on the title and the button.
+- The dashboard shows one card per row. Every card has the dashboard colour,
+  only its button carries the colour of its section, and the entry count is
+  in small type.
 - New section colours: graphite for the dashboard, blue for IT definitions,
   dark red for History, a lighter purple for Art and gold for BeerJoy. The MD
   runner keeps its teal.
@@ -65,6 +66,8 @@ release.
 
 ### Added
 
+- History starts with three articles, about ancient Rome, Greece and Egypt,
+  and Art with ten famous pictures, each in English, German and Russian.
 - Every image upload first asks which part of the image to show. Without a
   mark the whole image is used. A beer image starts with a mark in the shape
   of its card.

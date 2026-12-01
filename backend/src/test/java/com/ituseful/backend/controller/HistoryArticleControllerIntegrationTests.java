@@ -12,6 +12,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.UUID;
 
 import static org.hamcrest.Matchers.matchesPattern;
@@ -114,6 +115,25 @@ class HistoryArticleControllerIntegrationTests {
 				.andExpect(jsonPath("$.code").value("history_article_not_found"));
 		mockMvc.perform(delete("/api/history-articles/{id}", unknown))
 				.andExpect(status().isNotFound());
+	}
+
+	@Test
+	void startsWithTheImportedArticlesAboutRomeGreeceAndEgypt() throws Exception {
+		String list = mockMvc.perform(get("/api/history-articles"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.length()").value(3))
+				.andExpect(jsonPath("$[?(@.titles.EN == 'Ancient Greece')].titles.DE").value("Antikes Griechenland"))
+				.andExpect(jsonPath("$[?(@.titles.EN == 'Ancient Egypt')].titles.RU").value("Древний Египет"))
+				.andReturn().getResponse().getContentAsString();
+		List<String> ids = JsonPath.read(list, "$[?(@.titles.EN == 'Ancient Rome')].id");
+
+		mockMvc.perform(get("/api/history-articles/{id}", ids.getFirst()))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.translations[0].info").value(org.hamcrest.Matchers.containsString("753 BC")))
+				.andExpect(jsonPath("$.translations[1].title").value("Antikes Rom"))
+				.andExpect(jsonPath("$.translations[1].description").isNotEmpty())
+				.andExpect(jsonPath("$.translations[2].title").value("Древний Рим"))
+				.andExpect(jsonPath("$.translations[2].info").value(org.hamcrest.Matchers.containsString("753 до н. э.")));
 	}
 
 	private static String article(String title, String info, String description) {
