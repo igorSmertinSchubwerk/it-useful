@@ -280,8 +280,8 @@ reading and `RichTextEditor` for writing.
   image address on another server stays text, in the reader and in the editor.
 - An image takes 45 % of the text width, so two fit on a line. A click shows it
   on the whole screen.
-- The editor toolbar is a centred, rounded panel that sticks 10 px below the
-  header dock. `AppLayout` measures the dock and publishes its lower edge as
+- The editor toolbar is a centred pill, rounded like the header dock, that
+  sticks 10 px below it. `AppLayout` measures the dock and publishes its lower edge as
   `--dock-bottom`.
 - Every heading gets an anchor from its text, in the GitHub form
   (`## 2. All spells` becomes `#2-all-spells`), so a table of contents inside a
@@ -315,6 +315,24 @@ title is required in every language.
   description in its own card when it has one.
 - **Editor** (`/history/new`, `/history/:id/edit`): language tabs and three
   cards, built from the same parts as the definition form.
+
+Reading needs a signed-in account. Creating, editing and deleting need the
+admin role.
+
+## Art
+
+The fifth tab stores pictures through `/api/art-pictures`. A picture has a
+name, an artist and additional info in English, German and Russian, plus a
+year and one image shared by all languages.
+
+- **Pictures** (`/art`): a table with name, artist and year. A click on a
+  column heading sorts by it, a second click reverses the order. The year is
+  free text and sorts by its first number.
+- **Picture** (`/art/:id`): main info, the image, which opens on the whole
+  screen, and the additional info when there is one.
+- **Editor** (`/art/new`, `/art/:id/edit`): three cards for main info, picture
+  and additional info. The image uploads to `/api/inline-images` as soon as it
+  is chosen, and the picture stores its name.
 
 Reading needs a signed-in account. Creating, editing and deleting need the
 admin role.

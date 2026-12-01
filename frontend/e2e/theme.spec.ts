@@ -16,6 +16,9 @@ test.beforeEach(async ({ page }) => {
   await page.route('**/api/history-articles', (route) =>
     route.fulfill({ json: [] }),
   )
+  await page.route('**/api/art-pictures', (route) =>
+    route.fulfill({ json: [] }),
+  )
   await page.route('**/api/elements', (route) =>
     route.fulfill({
       json: [
@@ -152,6 +155,7 @@ test('dashboard cards take the dock colour of their own section', async ({
     ['IT definitions', 'rgb(49, 46, 129)'],
     ['MD runner', 'rgb(17, 94, 89)'],
     ['History', 'rgb(136, 19, 55)'],
+    ['Art', 'rgb(112, 26, 117)'],
   ]) {
     const card = page.getByRole('region', { name, exact: true })
     await expect(card).toHaveCSS('background-color', colour)

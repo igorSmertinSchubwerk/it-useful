@@ -9,6 +9,7 @@ const errorKeys: Record<string, MessageKey> = {
   image_not_found: 'errorImageMissing',
   md_file_not_found: 'errorMdFileMissing',
   history_article_not_found: 'errorHistoryArticleMissing',
+  art_picture_not_found: 'errorArtPictureMissing',
   invalid_image: 'errorImage',
   duplicate_slug: 'errorSlug',
   duplicate_image_order: 'errorOrder',

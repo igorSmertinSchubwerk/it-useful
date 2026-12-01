@@ -5,10 +5,13 @@ import { selectElements } from '../features/elements/list'
 import { useElements } from '../features/elements/queries'
 import { useI18n } from '../i18n/context'
 import { localizeApiError } from '../i18n/errors'
+import { useArtPictures } from '../features/art/queries'
 import { useHistoryArticles } from '../features/history/queries'
 import { useMdFiles } from '../features/mdFiles/queries'
 import type { Section } from '../utils/sections'
 import {
+  artPath,
+  artPicturePath,
   definitionsPath,
   elementPath,
   historyArticlePath,
@@ -69,9 +72,7 @@ function SectionCard({
         )}
         {count !== undefined && (
           <>
-            <p className="text-4xl font-extrabold tracking-tight lg:text-3xl">
-              {count}
-            </p>
+            <p className="text-5xl font-extrabold tracking-tight">{count}</p>
             {latest.length === 0 ? (
               <p>{empty}</p>
             ) : (
@@ -198,6 +199,39 @@ function HistoryCard() {
   )
 }
 
+function ArtCard() {
+  const { t, language } = useI18n()
+  const query = useArtPictures()
+  return (
+    <SectionCard
+      id="dashboard-art"
+      section="art"
+      title={t.art}
+      linkLabel={t.openArt}
+      to={artPath}
+      query={query}
+      loading={t.artLoading}
+      count={
+        query.data &&
+        formatCount(language, query.data.length, {
+          one: t.artOne,
+          few: t.artFew,
+          many: t.artMany,
+          other: t.artOther,
+        })
+      }
+      empty={t.artEmpty}
+      latest={[...(query.data ?? [])]
+        .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+        .slice(0, 3)
+        .map((item) => ({
+          to: artPicturePath(item.id),
+          label: item.names.EN ?? '',
+        }))}
+    />
+  )
+}
+
 export function DashboardPage() {
   const { t } = useI18n()
   return (
@@ -205,10 +239,11 @@ export function DashboardPage() {
       <h1 className="text-5xl font-extrabold tracking-tight sm:text-6xl">
         {t.dashboard}
       </h1>
-      <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-8 grid gap-6 md:grid-cols-2">
         <DefinitionsCard />
         <MdRunnerCard />
         <HistoryCard />
+        <ArtCard />
       </div>
     </>
   )

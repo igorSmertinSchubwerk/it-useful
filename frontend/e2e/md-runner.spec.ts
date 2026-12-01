@@ -279,12 +279,14 @@ test('editor toolbar sticks 10 px below the header dock and inserts an uploaded 
     .evaluate((node) => node.getBoundingClientRect().bottom)
   const toolbarTop = (await toolbar.boundingBox())!.y
   expect(Math.abs(toolbarTop - dockBottom - 10)).toBeLessThanOrEqual(1)
-  // The stuck toolbar is a rounded panel in the middle of the editor.
+  // The stuck toolbar is a pill in the middle of the editor, like the top menu.
   const panel = toolbar.locator('xpath=..')
-  for (const corner of ['top-left', 'top-right', 'bottom-left', 'bottom-right'])
-    await expect(panel).toHaveCSS(`border-${corner}-radius`, '16px')
   const panelBox = (await panel.boundingBox())!
   const frameBox = (await panel.locator('xpath=..').boundingBox())!
+  const radius = await panel.evaluate((node) =>
+    parseFloat(getComputedStyle(node).borderTopLeftRadius),
+  )
+  expect(radius).toBeGreaterThanOrEqual(panelBox.height / 2)
   expect(panelBox.width).toBeLessThan(frameBox.width - 40)
   expect(
     Math.abs(

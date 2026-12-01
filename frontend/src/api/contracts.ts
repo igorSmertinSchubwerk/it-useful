@@ -98,3 +98,38 @@ export interface HistoryArticleWriteRequest {
     description: string
   }[]
 }
+
+export const artPictureListSchema = z.object({
+  id: z.string(),
+  names: z.partialRecord(languageCodeSchema, z.string()),
+  artists: z.partialRecord(languageCodeSchema, z.string()),
+  year: z.string(),
+  updatedAt: z.string(),
+})
+export const artPictureDetailSchema = z.object({
+  id: z.string(),
+  year: z.string(),
+  imageName: z.string(),
+  translations: z.array(
+    z.object({
+      languageCode: languageCodeSchema,
+      name: z.string(),
+      artist: z.string(),
+      info: z.string().nullable(),
+    }),
+  ),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+})
+export type ArtPictureListItem = z.infer<typeof artPictureListSchema>
+export type ArtPictureDetail = z.infer<typeof artPictureDetailSchema>
+export interface ArtPictureWriteRequest {
+  year: string
+  imageName: string
+  translations: {
+    languageCode: LanguageCode
+    name: string
+    artist: string
+    info: string
+  }[]
+}

@@ -222,12 +222,14 @@ export function RichTextEditor({
     <div
       className={`mt-2 rounded-xl border bg-surface focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-brand ${invalid ? 'border-red-800' : 'border-control'} ${disabled ? 'opacity-70' : ''}`}
     >
-      <div className="sticky top-[calc(var(--dock-bottom,0px)+10px)] z-10 mx-auto mt-2 w-fit max-w-[calc(100%-1rem)] rounded-2xl border border-line bg-canvas shadow-md">
+      <div
+        className={`sticky top-[calc(var(--dock-bottom,0px)+10px)] z-10 mx-auto mt-2 w-fit max-w-[calc(100%-1rem)] rounded-3xl border border-line bg-canvas shadow-md ${link === null && image.error === undefined ? 'sm:rounded-full' : ''}`}
+      >
         <div
           role="toolbar"
           aria-label={t.formatToolbar}
           aria-controls={id}
-          className="flex flex-wrap items-center justify-center gap-1 p-1.5"
+          className="flex flex-wrap items-center justify-center gap-1 p-1.5 sm:px-3"
         >
           <select
             disabled={disabled}

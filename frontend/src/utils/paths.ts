@@ -15,3 +15,9 @@ export const historyPath = '/history'
 export function historyArticlePath(id: string, edit = false) {
   return `${historyPath}/${encodeURIComponent(id)}${edit ? '/edit' : ''}`
 }
+
+export const artPath = '/art'
+
+export function artPicturePath(id: string, edit = false) {
+  return `${artPath}/${encodeURIComponent(id)}${edit ? '/edit' : ''}`
+}

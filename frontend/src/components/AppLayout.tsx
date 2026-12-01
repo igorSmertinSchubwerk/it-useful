@@ -5,7 +5,12 @@ import { LanguageMenu } from './LanguageSelector'
 import { ThemeToggle } from './ThemeToggle'
 import { useAuthentication } from '../features/auth/context'
 import { useEffect, useRef, useState } from 'react'
-import { definitionsPath, historyPath, mdRunnerPath } from '../utils/paths'
+import {
+  artPath,
+  definitionsPath,
+  historyPath,
+  mdRunnerPath,
+} from '../utils/paths'
 import { sectionOf } from '../utils/sections'
 import { HeaderMenu, iconButtonClass } from './HeaderMenu'
 import { AccountIcon, SettingsIcon } from './icons'
@@ -73,6 +78,9 @@ export function AppLayout() {
               </NavLink>
               <NavLink to={historyPath} className={dockLinkClass}>
                 {t.history}
+              </NavLink>
+              <NavLink to={artPath} className={dockLinkClass}>
+                {t.art}
               </NavLink>
             </nav>
           )}

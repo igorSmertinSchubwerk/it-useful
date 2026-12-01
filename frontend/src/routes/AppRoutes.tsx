@@ -11,6 +11,9 @@ import { MdFileEditorPage } from '../pages/MdFileEditorPage'
 import { HistoryListPage } from '../pages/HistoryListPage'
 import { HistoryArticlePage } from '../pages/HistoryArticlePage'
 import { HistoryEditorPage } from '../pages/HistoryEditorPage'
+import { ArtListPage } from '../pages/ArtListPage'
+import { ArtPicturePage } from '../pages/ArtPicturePage'
+import { ArtEditorPage } from '../pages/ArtEditorPage'
 import { NotFoundPage } from '../pages/NotFoundPage'
 import { SignInPage } from '../pages/SignInPage'
 import { AcceptInvitationPage } from '../pages/AcceptInvitationPage'
@@ -104,6 +107,24 @@ export function AppRoutes() {
             element={
               <AdminOnly>
                 <HistoryEditorPage mode="edit" />
+              </AdminOnly>
+            }
+          />
+          <Route path="art" element={<ArtListPage />} />
+          <Route
+            path="art/new"
+            element={
+              <AdminOnly>
+                <ArtEditorPage mode="create" />
+              </AdminOnly>
+            }
+          />
+          <Route path="art/:id" element={<ArtPicturePage />} />
+          <Route
+            path="art/:id/edit"
+            element={
+              <AdminOnly>
+                <ArtEditorPage mode="edit" />
               </AdminOnly>
             }
           />
