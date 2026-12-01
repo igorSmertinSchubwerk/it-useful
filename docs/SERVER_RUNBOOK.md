@@ -291,11 +291,18 @@ To serve the application under another name, for example
    ```
 
 3. Set `APP_PUBLIC_BASE_URL=https://magpie.schubwerk.tech` in
-   `/etc/it-useful/server.env` and restart the stack:
+   `/etc/it-useful/server.env` and restart the stack from the checkout
+   directory. The auto-deploy service names that directory in its `ExecStart`
+   line:
 
    ```bash
+   systemctl cat it-useful-auto-deploy.service | grep ExecStart
+   cd /path/from/the/line/above
    sudo ./scripts/project.sh server-start /etc/it-useful/server.env
    ```
+
+   Until the restart, the new address shows the sign-in page but refuses the
+   sign-in with "The session could not be checked".
 
 The backend accepts writes only from the address in `APP_PUBLIC_BASE_URL`.
 After step 3 the old address still opens the pages, but sign-in and saving work

@@ -135,6 +135,9 @@ test.each([
   ['/it-definitions/new', 'definitions'],
   ['/settings', 'settings'],
   ['/legal-notice', 'neutral'],
+  ['/sign-in', 'dashboard'],
+  ['/accept-invitation', 'dashboard'],
+  ['/reset-password', 'dashboard'],
 ])('%s uses the %s colors for the page and the dock', async (path, section) => {
   renderApp(path)
   await screen.findByRole('heading', { level: 1 })

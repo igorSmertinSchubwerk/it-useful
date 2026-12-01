@@ -46,6 +46,7 @@ release.
 - The application is called Magpie instead of IT Useful, in the menu, the
   browser title, the texts and the emails. Technical names such as the
   database and the session cookie keep their old form.
+- The sign-in, invitation and password reset pages use the dashboard colours.
 - A dashboard card is a pale tint of its section colour with dark text. The
   section colour stays on the title and the button.
 - New section colours: graphite for the dashboard, blue for IT definitions,
