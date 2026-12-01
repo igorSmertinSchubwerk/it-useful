@@ -269,19 +269,33 @@ Drafts are not persisted and are lost if navigation is confirmed or the browser
 is terminated. A successful save bypasses the warning. Clean forms navigate
 normally. Editor tests must use a data router such as `createMemoryRouter`.
 
+## Markdown texts
+
+Definitions and MD runner files share `SafeMarkdown` for reading and
+`RichTextEditor` for writing.
+
+- Pipe tables render as tables and survive editing.
+- The editor's **Image** button uploads a JPEG, PNG or WebP to
+  `/api/inline-images` and inserts it. Only images from that store load. An
+  image address on another server stays text, in the reader and in the editor.
+- An image takes 45 % of the text width, so two fit on a line. A click shows it
+  on the whole screen.
+- The editor toolbar sticks 10 px below the header dock. `AppLayout` measures
+  the dock and publishes its lower edge as `--dock-bottom`.
+
 ## MD runner
 
 The third tab stores Markdown files in the database through `/api/md-files`.
 
 - **Files** (`/md-runner`): a searchable table. **Upload files** stores several
   `.md`, `.markdown` or `.txt` files at once, each under its file name without
-  the extension. A file longer than 50,000 characters is refused and named in
+  the extension. A file longer than 300,000 characters is refused and named in
   the result.
 - **Reader** (`/md-runner/:id`): renders the file with the same `SafeMarkdown`
   component as a definition.
 - **Editor** (`/md-runner/new`, `/md-runner/:id/edit`): a name and the visual
-  editor of the definition form. The editor rewrites Markdown it does not
-  support, such as tables and raw HTML, when the file is saved.
+  editor of the definition form. The editor keeps tables and drops raw HTML
+  when the file is saved.
 
 Reading needs a signed-in account. Uploading, editing and deleting need the
 `ADMIN` role, as for definitions.

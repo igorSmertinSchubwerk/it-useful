@@ -12,6 +12,7 @@ test.beforeEach(async ({ page }) => {
   await page.route('**/api/elements/example-id', (route) =>
     route.fulfill({ json: elementFixture }),
   )
+  await page.route('**/api/md-files', (route) => route.fulfill({ json: [] }))
   await page.route('**/api/elements', (route) =>
     route.fulfill({
       json: [

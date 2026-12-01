@@ -27,11 +27,11 @@ spring:
     factory:
       constraints:
         read:
-          max-document-length: 400000
+          max-document-length: 1500000
           max-name-length: 100
           max-nesting-depth: 20
           max-number-length: 20
-          max-string-length: 60000
+          max-string-length: 310000
           max-token-count: 200
 
 server:

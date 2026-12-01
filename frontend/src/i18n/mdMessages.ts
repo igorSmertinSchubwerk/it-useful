@@ -21,7 +21,7 @@ const en = {
   mdDeleted: 'File deleted.',
   mdUploaded: 'Uploaded',
   mdRejected:
-    'Not uploaded, because the file is empty or longer than 50,000 characters',
+    'Not uploaded, because the file is empty or longer than 300,000 characters',
   mdUploadFailed:
     'The upload stopped after an error. Upload the remaining files again.',
   mdMissing: 'This file does not exist or has been deleted.',
@@ -29,6 +29,7 @@ const en = {
   mdStale:
     'The file could not be refreshed. Previously loaded content is shown.',
   mdFormErrors: 'Check the marked fields.',
+  mdTextLimit: 'Use at most 300,000 characters.',
 }
 export const mdMessages = {
   en,
@@ -55,7 +56,7 @@ export const mdMessages = {
     mdDeleted: 'Datei gelöscht.',
     mdUploaded: 'Hochgeladen',
     mdRejected:
-      'Nicht hochgeladen, weil die Datei leer oder länger als 50.000 Zeichen ist',
+      'Nicht hochgeladen, weil die Datei leer oder länger als 300.000 Zeichen ist',
     mdUploadFailed:
       'Der Upload wurde nach einem Fehler beendet. Lade die übrigen Dateien erneut hoch.',
     mdMissing: 'Diese Datei existiert nicht oder wurde gelöscht.',
@@ -63,6 +64,7 @@ export const mdMessages = {
     mdStale:
       'Die Datei konnte nicht aktualisiert werden. Zuvor geladene Inhalte werden angezeigt.',
     mdFormErrors: 'Prüfe die markierten Felder.',
+    mdTextLimit: 'Verwende höchstens 300.000 Zeichen.',
   } satisfies Record<keyof typeof en, string>,
   ru: {
     mdRunner: 'MD-раннер',
@@ -86,12 +88,13 @@ export const mdMessages = {
     mdDeleteWarning: 'Файл будет удалён навсегда.',
     mdDeleted: 'Файл удалён.',
     mdUploaded: 'Загружено',
-    mdRejected: 'Не загружено, файл пуст или длиннее 50 000 символов',
+    mdRejected: 'Не загружено, файл пуст или длиннее 300 000 символов',
     mdUploadFailed:
       'Загрузка остановлена из-за ошибки. Загрузите оставшиеся файлы ещё раз.',
     mdMissing: 'Этот файл не существует или был удалён.',
     mdContentMissing: 'Этот файл пуст.',
     mdStale: 'Не удалось обновить файл. Показано ранее загруженное содержимое.',
     mdFormErrors: 'Проверьте отмеченные поля.',
+    mdTextLimit: 'Используйте не более 300 000 символов.',
   } satisfies Record<keyof typeof en, string>,
 }

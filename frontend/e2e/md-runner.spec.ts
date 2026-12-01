@@ -186,3 +186,113 @@ test('uploads several files at once and leaves an unsaved draft only after a war
   await expect(page.getByRole('dialog')).toBeVisible()
   await expect(page).toHaveURL(/\/md-runner\/new$/)
 })
+
+const pixel = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==',
+  'base64',
+)
+const imageA = '/api/inline-images/11111111-2222-3333-4444-555555555555.png'
+const imageB = '/api/inline-images/66666666-7777-8888-9999-000000000000.png'
+
+test('reader shows tables as tables and images side by side, enlarged on click', async ({
+  page,
+}) => {
+  await serve(page, [
+    {
+      id: 'net-id',
+      name: 'Network',
+      content: `| Device | Address |\n| --- | --- |\n| Router | 192.168.2.1 |\n\n![Rack](${imageA}) ![Switch](${imageB})`,
+    },
+  ])
+  await page.route('**/api/inline-images/*', (route) =>
+    route.fulfill({
+      contentType: 'image/svg+xml',
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="800"><rect width="1600" height="800" fill="#0f766e"/></svg>',
+    }),
+  )
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto('/md-runner/net-id')
+  await expect(page.getByRole('columnheader', { name: 'Device' })).toBeVisible()
+  await expect(page.getByRole('cell', { name: '192.168.2.1' })).toBeVisible()
+
+  const rack = page.getByRole('button', { name: 'Rack' })
+  const paragraph = (await rack.locator('..').boundingBox())!
+  const first = (await rack.boundingBox())!
+  const second = (await page
+    .getByRole('button', { name: 'Switch' })
+    .boundingBox())!
+  expect(first.width / paragraph.width).toBeCloseTo(0.45, 2)
+  expect(second.y).toBe(first.y)
+  expect(first.x + first.width / 2).toBeLessThan(
+    paragraph.x + paragraph.width / 2,
+  )
+  expect(second.x + second.width / 2).toBeGreaterThan(
+    paragraph.x + paragraph.width / 2,
+  )
+  await expectAccessible(page)
+
+  await rack.click()
+  const dialog = page.getByRole('dialog', { name: 'Rack' })
+  const large = (await dialog.locator('img').boundingBox())!
+  expect(large.width).toBeGreaterThan(first.width)
+  await expectAccessible(page)
+  await page.keyboard.press('Escape')
+  await expect(dialog).toHaveCount(0)
+
+  const dock = page.locator('[data-dock]')
+  await expect(dock.getByRole('link', { name: 'Back to files' })).toBeVisible()
+  await expect(
+    dock.getByRole('link', { name: 'Edit MD file', exact: true }),
+  ).toBeVisible()
+})
+
+test('editor toolbar sticks 10 px below the header dock and inserts an uploaded image', async ({
+  page,
+}) => {
+  const writes = await serve(page, [
+    {
+      id: 'long-id',
+      name: 'Long',
+      content: Array.from({ length: 80 }, (_, index) => `Line ${index}`).join(
+        '\n\n',
+      ),
+    },
+  ])
+  await page.route('**/api/inline-images', (route) =>
+    route.fulfill({
+      status: 201,
+      json: { name: imageA.split('/').pop() },
+    }),
+  )
+  await page.route('**/api/inline-images/*', (route) =>
+    route.fulfill({ contentType: 'image/png', body: pixel }),
+  )
+  await page.setViewportSize({ width: 1280, height: 720 })
+  await page.goto('/md-runner/long-id/edit')
+  const editor = page.getByRole('textbox', { name: 'Content' })
+  await editor.getByText('Line 60', { exact: true }).scrollIntoViewIfNeeded()
+  const toolbar = page.getByRole('toolbar', { name: 'Text formatting' })
+  await expect(toolbar).toBeInViewport()
+  const dockBottom = await page
+    .locator('header > div')
+    .first()
+    .evaluate((node) => node.getBoundingClientRect().bottom)
+  const toolbarTop = (await toolbar.boundingBox())!.y
+  expect(Math.abs(toolbarTop - dockBottom - 10)).toBeLessThanOrEqual(1)
+  await expect(page.getByRole('button', { name: 'Quote' })).toHaveText('Quote')
+
+  await editor.getByText('Line 60', { exact: true }).click()
+  await page.keyboard.press('End')
+  await page.getByLabel('Image', { exact: true }).setInputFiles({
+    name: 'rack photo.png',
+    mimeType: 'image/png',
+    buffer: pixel,
+  })
+  await expect(editor.locator('img[alt="rack photo"]')).toBeVisible()
+  await page.getByRole('button', { name: 'Save file' }).click()
+  await expect(page).toHaveURL(/\/md-runner\/long-id$/)
+  expect((writes[0].body as { content: string }).content).toContain(
+    `Line 60![rack photo](${imageA})`,
+  )
+  await expect(page.getByRole('img', { name: 'rack photo' })).toBeVisible()
+})

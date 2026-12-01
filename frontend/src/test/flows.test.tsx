@@ -89,6 +89,10 @@ test('list row opens the definition, icon actions name themselves on hover', asy
       '[data-dock]',
     ),
   ).not.toBeNull()
+  expect(
+    (await screen.findByRole('link', { name: 'Edit definition' }))
+      .parentElement,
+  ).toHaveAttribute('data-dock')
 })
 
 test('a file with several definitions creates the new ones and reports the rest', async () => {

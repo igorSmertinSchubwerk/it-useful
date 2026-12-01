@@ -258,7 +258,7 @@ both the metadata and stored file.
 ## Markdown file endpoints
 
 The MD runner stores plain Markdown files. A file has an `id`, a `name` of 1–255
-characters, a `content` of at most 50,000 characters that may be empty, and
+characters, a `content` of at most 300,000 characters that may be empty, and
 `createdAt` and `updatedAt`. Names are not unique.
 
 | Method and path | Body | Success |
@@ -270,6 +270,20 @@ characters, a `content` of at most 50,000 characters that may be empty, and
 | `DELETE /api/md-files/{id}` | – | `204` |
 
 An unknown `id` answers `404` with code `md_file_not_found`.
+
+## Inline image endpoints
+
+Images placed inside a Markdown text, in a definition or an MD runner file. The
+text refers to an image as `![alt](/api/inline-images/{name})`. No database
+record links the two, so deleting a text leaves its images in the upload store.
+
+| Method and path | Body | Success |
+| --- | --- | --- |
+| `POST /api/inline-images` | multipart field `file`: JPEG, PNG or WebP, up to 10 MiB | `201` with `{ "name" }`, a UUID with the file extension |
+| `GET /api/inline-images/{name}` | – | `200` with the image bytes |
+
+An invalid file answers `400 invalid_image`, an unknown name `404
+image_not_found`.
 
 ## Error format
 

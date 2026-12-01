@@ -6,7 +6,6 @@ import {
   cardClass,
   dockClass,
   dockPrimaryClass,
-  iconButtonClass,
 } from '../features/elements/formStyles'
 import { SafeMarkdown } from '../features/elements/SafeMarkdown'
 import { useMdFile } from '../features/mdFiles/queries'
@@ -27,16 +26,6 @@ export function MdFileReaderPage() {
       <div className={cardClass}>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-3xl font-bold">{t.mdFile}</h1>
-          {file && canEdit && (
-            <Link
-              to={mdFilePath(id, true)}
-              aria-label={t.mdEdit}
-              title={t.mdEdit}
-              className={`${iconButtonClass} text-brand`}
-            >
-              <EditIcon />
-            </Link>
-          )}
         </div>
         <p role="status" className="text-sm text-muted">
           {query.isPending
@@ -84,10 +73,19 @@ export function MdFileReaderPage() {
         </section>
       )}
       <div data-dock className={dockClass}>
-        <Link to={mdRunnerPath} className={dockPrimaryClass}>
+        <Link
+          to={mdRunnerPath}
+          className="inline-flex items-center gap-2 rounded-full px-5 py-2 font-semibold hover:bg-dock-ink/15"
+        >
           <BackIcon />
           {t.mdBack}
         </Link>
+        {file && canEdit && (
+          <Link to={mdFilePath(id, true)} className={dockPrimaryClass}>
+            <EditIcon />
+            {t.mdEdit}
+          </Link>
+        )}
       </div>
     </div>
   )

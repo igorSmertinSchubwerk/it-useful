@@ -49,3 +49,51 @@ test('upload, read, edit and delete a Markdown file through the real API', async
   await expect(page.getByText('No files yet.')).toBeVisible()
   expect(await (await request.get('/api/md-files')).json()).toEqual([])
 })
+
+test('stores a file above 50,000 characters and an image placed in its text', async ({
+  page,
+  request,
+}) => {
+  const paragraph = 'Привет, мир. '.repeat(20)
+  const body = Array.from({ length: 300 }, () => paragraph).join('\n\n')
+  expect(body.length).toBeGreaterThan(70_000)
+  await page.goto('/md-runner')
+  await page.getByLabel('Upload files').setInputFiles({
+    name: 'Guide.md',
+    mimeType: 'text/markdown',
+    buffer: Buffer.from(`| A | B |\n| --- | --- |\n| 1 | 2 |\n\n${body}`),
+  })
+  await expect(page.getByTestId('md-upload-result')).toContainText(
+    'Uploaded: 1',
+  )
+  await page.getByRole('link', { name: 'Guide', exact: true }).click()
+  await expect(page.getByRole('columnheader', { name: 'A' })).toBeVisible()
+
+  await page
+    .locator('[data-dock]')
+    .getByRole('link', { name: 'Edit MD file', exact: true })
+    .click()
+  await page.getByRole('textbox', { name: 'Content' }).click()
+  await page.getByLabel('Image', { exact: true }).setInputFiles({
+    name: 'dot.png',
+    mimeType: 'image/png',
+    buffer: Buffer.from(
+      'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==',
+      'base64',
+    ),
+  })
+  await expect(
+    page.getByRole('textbox', { name: 'Content' }).locator('img[alt="dot"]'),
+  ).toBeVisible()
+  await page.getByRole('button', { name: 'Save file' }).click()
+  await expect(page.getByRole('img', { name: 'dot' })).toHaveJSProperty(
+    'naturalWidth',
+    1,
+  )
+  await expect(page.getByRole('columnheader', { name: 'A' })).toBeVisible()
+
+  const [stored] = (await (await request.get('/api/md-files')).json()) as {
+    id: string
+  }[]
+  await request.delete(`/api/md-files/${stored.id}`)
+})

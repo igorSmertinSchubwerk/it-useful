@@ -58,6 +58,15 @@ function renderApp(path: string, authenticationEnabled = false) {
 
 function serveDefinitions() {
   server.use(
+    http.get('http://localhost/api/md-files', () =>
+      HttpResponse.json([
+        { id: 'o', name: 'Oldest', updatedAt: '2026-01-01T00:00:00Z' },
+        { id: 'n', name: 'Newest', updatedAt: '2026-03-01T00:00:00Z' },
+        { id: 'm', name: 'Middle', updatedAt: '2026-02-01T00:00:00Z' },
+      ]),
+    ),
+  )
+  server.use(
     http.get('http://localhost/api/elements', () =>
       HttpResponse.json(definitions),
     ),
@@ -96,6 +105,20 @@ test('dashboard shows a card per section with definition count and latest change
   expect(
     screen.queryByRole('region', { name: 'Settings' }),
   ).not.toBeInTheDocument()
+
+  const filesCard = card('MD runner')
+  expect(await within(filesCard).findByText('3 files')).toBeVisible()
+  expect(
+    within(filesCard)
+      .getAllByRole('listitem')
+      .map((item) => item.textContent),
+  ).toEqual(['Newest', 'Middle', 'Oldest'])
+  expect(
+    within(filesCard).getByRole('link', { name: 'Newest' }),
+  ).toHaveAttribute('href', '/md-runner/n')
+  expect(
+    within(filesCard).getByRole('link', { name: 'Open MD runner' }),
+  ).toHaveAttribute('href', '/md-runner')
   expect(document.title).toBe('Dashboard | IT Useful')
 })
 

@@ -27,10 +27,10 @@ const mdFileSchema = z.object({
     .refine((value) => value.length <= 255, 'titleLimit'),
   content: z
     .string()
-    .refine((value) => value.length <= maxMdCharacters, 'textLimit'),
+    .refine((value) => value.length <= maxMdCharacters, 'mdTextLimit'),
 })
 type MdFileValues = z.infer<typeof mdFileSchema>
-type FieldMessage = 'requiredField' | 'titleLimit' | 'textLimit'
+type FieldMessage = 'requiredField' | 'titleLimit' | 'mdTextLimit'
 
 export function MdFileForm({ file }: { file?: MdFileDetail }) {
   const { t, language } = useI18n()

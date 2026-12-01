@@ -104,8 +104,19 @@ class MdFileControllerIntegrationTests {
 	}
 
 	@Test
+	void storesAFileOfThreeHundredThousandCyrillicCharacters() throws Exception {
+		String content = "я".repeat(300_000);
+
+		mockMvc.perform(post("/api/md-files")
+					.contentType(MediaType.APPLICATION_JSON)
+					.content("{\"name\": \"long\", \"content\": \"%s\"}".formatted(content)))
+				.andExpect(status().isCreated())
+				.andExpect(jsonPath("$.content").value(content));
+	}
+
+	@Test
 	void rejectsContentAboveTheLimit() throws Exception {
-		String content = "a".repeat(50_001);
+		String content = "a".repeat(300_001);
 
 		mockMvc.perform(post("/api/md-files")
 					.contentType(MediaType.APPLICATION_JSON)
