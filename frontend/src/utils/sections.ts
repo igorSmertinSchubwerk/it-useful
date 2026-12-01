@@ -1,5 +1,11 @@
 import { matchPath } from 'react-router-dom'
-import { artPath, definitionsPath, historyPath, mdRunnerPath } from './paths'
+import {
+  artPath,
+  beerJoyPath,
+  definitionsPath,
+  historyPath,
+  mdRunnerPath,
+} from './paths'
 
 export type Section =
   | 'dashboard'
@@ -7,6 +13,7 @@ export type Section =
   | 'md-runner'
   | 'history'
   | 'art'
+  | 'beerjoy'
   | 'settings'
   | 'neutral'
 
@@ -19,6 +26,7 @@ export function sectionOf(pathname: string): Section {
     return 'md-runner'
   if (matchPath({ path: historyPath, end: false }, pathname)) return 'history'
   if (matchPath({ path: artPath, end: false }, pathname)) return 'art'
+  if (matchPath({ path: beerJoyPath, end: false }, pathname)) return 'beerjoy'
   if (matchPath({ path: '/settings', end: false }, pathname)) return 'settings'
   return 'neutral'
 }

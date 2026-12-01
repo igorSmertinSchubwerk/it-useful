@@ -14,6 +14,9 @@ import { HistoryEditorPage } from '../pages/HistoryEditorPage'
 import { ArtListPage } from '../pages/ArtListPage'
 import { ArtPicturePage } from '../pages/ArtPicturePage'
 import { ArtEditorPage } from '../pages/ArtEditorPage'
+import { BeerListPage } from '../pages/BeerListPage'
+import { BeerPage } from '../pages/BeerPage'
+import { BeerEditorPage } from '../pages/BeerEditorPage'
 import { NotFoundPage } from '../pages/NotFoundPage'
 import { SignInPage } from '../pages/SignInPage'
 import { AcceptInvitationPage } from '../pages/AcceptInvitationPage'
@@ -125,6 +128,24 @@ export function AppRoutes() {
             element={
               <AdminOnly>
                 <ArtEditorPage mode="edit" />
+              </AdminOnly>
+            }
+          />
+          <Route path="beerjoy" element={<BeerListPage />} />
+          <Route
+            path="beerjoy/new"
+            element={
+              <AdminOnly>
+                <BeerEditorPage mode="create" />
+              </AdminOnly>
+            }
+          />
+          <Route path="beerjoy/:id" element={<BeerPage />} />
+          <Route
+            path="beerjoy/:id/edit"
+            element={
+              <AdminOnly>
+                <BeerEditorPage mode="edit" />
               </AdminOnly>
             }
           />

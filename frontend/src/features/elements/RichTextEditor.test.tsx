@@ -241,3 +241,11 @@ test('RichTextEditor loads no image from another server', () => {
   expect(editor.querySelector('img')).toBeNull()
   expect(editor).toHaveTextContent('Remote')
 })
+
+test('RichTextEditor keeps the two code buttons side by side in one group', () => {
+  render(<Harness />)
+  const inline = screen.getByRole('button', { name: 'Inline code' })
+  const block = screen.getByRole('button', { name: 'Code block' })
+  expect(inline.nextElementSibling).toBe(block)
+  expect(inline.parentElement?.children).toHaveLength(2)
+})

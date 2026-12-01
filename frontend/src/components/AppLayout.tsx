@@ -7,6 +7,7 @@ import { useAuthentication } from '../features/auth/context'
 import { useEffect, useRef, useState } from 'react'
 import {
   artPath,
+  beerJoyPath,
   definitionsPath,
   historyPath,
   mdRunnerPath,
@@ -81,6 +82,9 @@ export function AppLayout() {
               </NavLink>
               <NavLink to={artPath} className={dockLinkClass}>
                 {t.art}
+              </NavLink>
+              <NavLink to={beerJoyPath} className={dockLinkClass}>
+                {t.beerJoy}
               </NavLink>
             </nav>
           )}

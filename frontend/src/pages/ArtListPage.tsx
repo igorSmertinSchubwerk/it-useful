@@ -7,6 +7,8 @@ import {
   cardClass,
   dockClass,
   dockPrimaryClass,
+  deleteIconButtonClass,
+  editIconButtonClass,
   iconButtonClass,
 } from '../features/elements/formStyles'
 import { ContentLanguageSwitch } from '../features/elements/ContentLanguageSwitch'
@@ -213,7 +215,7 @@ export function ArtListPage() {
                               to={`${artPicturePath(item.id, true)}${suffix}`}
                               aria-label={`${t.artEdit}: ${nameOf(item)}`}
                               title={t.artEdit}
-                              className={`${iconButtonClass} text-brand`}
+                              className={editIconButtonClass}
                             >
                               <EditIcon />
                             </Link>
@@ -221,7 +223,7 @@ export function ArtListPage() {
                               type="button"
                               aria-label={`${t.delete}: ${nameOf(item)}`}
                               title={t.delete}
-                              className={`${iconButtonClass} text-red-800`}
+                              className={deleteIconButtonClass}
                               onClick={() => {
                                 setDeleted(false)
                                 setSelected(item)

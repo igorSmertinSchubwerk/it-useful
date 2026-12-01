@@ -122,7 +122,7 @@ test('dashboard shows a card per section with definition count and latest change
   expect(document.title).toBe('Dashboard | IT Useful')
 })
 
-test('main menu has five tabs and the settings icon opens Settings', async () => {
+test('main menu has six tabs and the settings icon opens Settings', async () => {
   renderApp('/it-definitions')
   const main = await screen.findByRole('navigation', {
     name: 'Main navigation',
@@ -131,7 +131,14 @@ test('main menu has five tabs and the settings icon opens Settings', async () =>
     within(main)
       .getAllByRole('link')
       .map((link) => link.textContent),
-  ).toEqual(['Dashboard', 'IT definitions', 'MD runner', 'History', 'Art'])
+  ).toEqual([
+    'Dashboard',
+    'IT definitions',
+    'MD runner',
+    'History',
+    'Art',
+    'BeerJoy',
+  ])
   expect(
     within(main).getByRole('link', { name: 'IT definitions' }),
   ).toHaveAttribute('aria-current', 'page')
@@ -427,4 +434,42 @@ test('dashboard has a History card and every card takes the colours of its secti
     'href',
     '/art',
   )
+})
+
+test('the BeerJoy card counts the beers and links the ones changed last', async () => {
+  server.use(
+    http.get('http://localhost/api/beers', () =>
+      HttpResponse.json([
+        {
+          id: 'old',
+          brand: 'Sol',
+          names: {},
+          rating: 6.5,
+          updatedAt: '2026-11-01T10:00:00Z',
+        },
+        {
+          id: 'new',
+          brand: 'Westmalle',
+          names: { EN: 'Dubbel' },
+          rating: 9,
+          updatedAt: '2026-11-02T10:00:00Z',
+        },
+      ]),
+    ),
+  )
+  renderApp('/')
+  const card = await screen.findByRole('region', { name: 'BeerJoy' })
+  expect(card.dataset.section).toBe('beerjoy')
+  expect(await within(card).findByText('2 beers')).toBeVisible()
+  expect(
+    within(card)
+      .getAllByRole('listitem')
+      .map((item) => item.textContent),
+  ).toEqual(['Westmalle Dubbel', 'Sol'])
+  expect(
+    within(card).getByRole('link', { name: 'Westmalle Dubbel' }),
+  ).toHaveAttribute('href', '/beerjoy/new')
+  expect(
+    within(card).getByRole('link', { name: 'Open BeerJoy' }),
+  ).toHaveAttribute('href', '/beerjoy')
 })

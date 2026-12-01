@@ -7,6 +7,8 @@ import {
   cardClass,
   dockClass,
   dockPrimaryClass,
+  deleteIconButtonClass,
+  editIconButtonClass,
   iconButtonClass,
 } from '../features/elements/formStyles'
 import { ContentLanguageSwitch } from '../features/elements/ContentLanguageSwitch'
@@ -188,7 +190,7 @@ export function HistoryListPage() {
                               to={`${historyArticlePath(item.id, true)}${suffix}`}
                               aria-label={`${t.historyEdit}: ${titleOf(item)}`}
                               title={t.historyEdit}
-                              className={`${iconButtonClass} text-brand`}
+                              className={editIconButtonClass}
                             >
                               <EditIcon />
                             </Link>
@@ -196,7 +198,7 @@ export function HistoryListPage() {
                               type="button"
                               aria-label={`${t.delete}: ${titleOf(item)}`}
                               title={t.delete}
-                              className={`${iconButtonClass} text-red-800`}
+                              className={deleteIconButtonClass}
                               onClick={() => {
                                 setDeleted(false)
                                 setSelected(item)

@@ -6,12 +6,16 @@ import { useElements } from '../features/elements/queries'
 import { useI18n } from '../i18n/context'
 import { localizeApiError } from '../i18n/errors'
 import { useArtPictures } from '../features/art/queries'
+import { useBeers } from '../features/beer/queries'
+import { beerTitle } from '../features/beer/list'
 import { useHistoryArticles } from '../features/history/queries'
 import { useMdFiles } from '../features/mdFiles/queries'
 import type { Section } from '../utils/sections'
 import {
   artPath,
   artPicturePath,
+  beerJoyPath,
+  beerPath,
   definitionsPath,
   elementPath,
   historyArticlePath,
@@ -232,6 +236,39 @@ function ArtCard() {
   )
 }
 
+function BeerJoyCard() {
+  const { t, language } = useI18n()
+  const query = useBeers()
+  return (
+    <SectionCard
+      id="dashboard-beerjoy"
+      section="beerjoy"
+      title={t.beerJoy}
+      linkLabel={t.openBeerJoy}
+      to={beerJoyPath}
+      query={query}
+      loading={t.beersLoading}
+      count={
+        query.data &&
+        formatCount(language, query.data.length, {
+          one: t.beersOne,
+          few: t.beersFew,
+          many: t.beersMany,
+          other: t.beersOther,
+        })
+      }
+      empty={t.beersEmpty}
+      latest={[...(query.data ?? [])]
+        .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+        .slice(0, 3)
+        .map((item) => ({
+          to: beerPath(item.id),
+          label: beerTitle(item, 'EN'),
+        }))}
+    />
+  )
+}
+
 export function DashboardPage() {
   const { t } = useI18n()
   return (
@@ -244,6 +281,7 @@ export function DashboardPage() {
         <MdRunnerCard />
         <HistoryCard />
         <ArtCard />
+        <BeerJoyCard />
       </div>
     </>
   )

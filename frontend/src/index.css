@@ -139,6 +139,20 @@
   --color-dock-active-ink: #701a75;
 }
 
+[data-section='beerjoy'] {
+  --color-canvas: #fffbeb;
+  --color-surface: #ffffff;
+  --color-ink: #451a03;
+  --color-muted: #6f5132;
+  --color-brand: #b45309;
+  --color-line: #fde68a;
+  --color-on-brand: #ffffff;
+  --color-dock: #78350f;
+  --color-dock-ink: #ffffff;
+  --color-dock-active: #ffffff;
+  --color-dock-active-ink: #78350f;
+}
+
 [data-section='settings'] {
   --color-canvas: #f3f4f6;
   --color-surface: #ffffff;
@@ -221,6 +235,20 @@
   --color-dock-ink: #ffffff;
   --color-dock-active: #ffffff;
   --color-dock-active-ink: #701a75;
+}
+
+:root[data-theme='dark'] [data-section='beerjoy'] {
+  --color-canvas: #1c1206;
+  --color-surface: #2b1d0b;
+  --color-ink: #fef3c7;
+  --color-muted: #d6b88a;
+  --color-brand: #fcd34d;
+  --color-line: #5f3f12;
+  --color-on-brand: #451a03;
+  --color-dock: #b45309;
+  --color-dock-ink: #ffffff;
+  --color-dock-active: #ffffff;
+  --color-dock-active-ink: #78350f;
 }
 
 :root[data-theme='dark'] [data-section='settings'] {

@@ -32,7 +32,14 @@ test('MD runner is a tab and lists the stored files', async () => {
     within(await screen.findByRole('navigation', { name: 'Main navigation' }))
       .getAllByRole('link')
       .map((link) => link.textContent),
-  ).toEqual(['Dashboard', 'IT definitions', 'MD runner', 'History', 'Art'])
+  ).toEqual([
+    'Dashboard',
+    'IT definitions',
+    'MD runner',
+    'History',
+    'Art',
+    'BeerJoy',
+  ])
   expect(
     await screen.findByRole('link', { name: 'Deploy notes' }),
   ).toBeVisible()

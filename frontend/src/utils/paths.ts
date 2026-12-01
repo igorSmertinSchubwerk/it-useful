@@ -21,3 +21,9 @@ export const artPath = '/art'
 export function artPicturePath(id: string, edit = false) {
   return `${artPath}/${encodeURIComponent(id)}${edit ? '/edit' : ''}`
 }
+
+export const beerJoyPath = '/beerjoy'
+
+export function beerPath(id: string, edit = false) {
+  return `${beerJoyPath}/${encodeURIComponent(id)}${edit ? '/edit' : ''}`
+}
