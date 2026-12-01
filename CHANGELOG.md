@@ -39,8 +39,16 @@ release.
   recently changed definitions are plain links.
 - The footer stays at the bottom of the window on short pages.
 
+- Edit on the definition view and the MD reader moved into the bottom dock.
+- The editor toolbar stays in view below the header dock. Quote shows its name.
+- The dashboard shows one card per menu section, now also for the MD runner.
+- An MD runner file can hold 300,000 characters instead of 50,000.
+
 ### Added
 
+- Tables in Markdown texts render as tables and survive editing.
+- Images inside Markdown texts: the editor uploads them, two fit on a line, and
+  a click shows one on the whole screen.
 - MD runner: a third tab that stores Markdown files, with a file list, upload
   of several files, a reader and an editor.
 - Upload several definitions: one txt, md, xml or json file creates many

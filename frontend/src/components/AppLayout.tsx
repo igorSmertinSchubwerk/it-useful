@@ -4,7 +4,7 @@ import { useI18n } from '../i18n/context'
 import { LanguageMenu } from './LanguageSelector'
 import { ThemeToggle } from './ThemeToggle'
 import { useAuthentication } from '../features/auth/context'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { definitionsPath, mdRunnerPath } from '../utils/paths'
 import { sectionOf } from '../utils/sections'
 import { HeaderMenu, iconButtonClass } from './HeaderMenu'
@@ -19,8 +19,27 @@ export function AppLayout() {
   const { pathname } = useLocation()
   const { state, logout, loggingOut } = useAuthentication()
   const [logoutFailed, setLogoutFailed] = useState(false)
+  const root = useRef<HTMLDivElement>(null)
+  const header = useRef<HTMLElement>(null)
+  // Sticky toolbars sit below the header dock. Its height changes when it
+  // wraps, and on phones it scrolls away, so the page measures it.
+  useEffect(() => {
+    const node = header.current!
+    const measure = () => {
+      const style = getComputedStyle(node)
+      const bottom =
+        style.position === 'sticky'
+          ? node.offsetHeight + parseFloat(style.top)
+          : 0
+      root.current!.style.setProperty('--dock-bottom', `${bottom}px`)
+    }
+    const observer = new ResizeObserver(measure)
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
   return (
     <div
+      ref={root}
       data-section={sectionOf(pathname)}
       className="flex min-h-screen flex-col bg-canvas text-ink"
     >
@@ -30,7 +49,10 @@ export function AppLayout() {
       >
         {t.skip}
       </a>
-      <header className="relative z-30 px-3 pt-4 sm:sticky sm:top-5 sm:px-6">
+      <header
+        ref={header}
+        className="relative z-30 px-3 pt-4 sm:sticky sm:top-5 sm:px-6"
+      >
         <div className="mx-auto flex w-fit max-w-full flex-wrap items-center justify-center gap-1 rounded-3xl bg-dock p-2 text-dock-ink shadow-[0_22px_48px_-14px_rgb(15_23_42/0.45),0_6px_16px_-6px_rgb(15_23_42/0.25)] ring-1 ring-black/5 sm:rounded-full">
           <NavLink
             to="/"

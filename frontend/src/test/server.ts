@@ -6,6 +6,7 @@ import { elementFixture } from './elementFixture'
 // All other unexpected requests still fail the test.
 export const server = setupServer(
   http.get('http://localhost/api/elements', () => HttpResponse.json([])),
+  http.get('http://localhost/api/md-files', () => HttpResponse.json([])),
   http.get('http://localhost/api/elements/:id', ({ params }) =>
     HttpResponse.json({ ...elementFixture, id: params.id }),
   ),

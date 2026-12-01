@@ -61,10 +61,9 @@ test('a row opens the reader with rendered Markdown, an edit button and a back d
   ).toBeVisible()
   expect(screen.getByRole('heading', { name: 'Steps' })).toBeVisible()
   expect(screen.getByText('script')).toHaveProperty('tagName', 'STRONG')
-  expect(screen.getByRole('link', { name: 'Edit MD file' })).toHaveAttribute(
-    'href',
-    '/md-runner/deploy-id/edit',
-  )
+  const edit = screen.getByRole('link', { name: 'Edit MD file' })
+  expect(edit).toHaveAttribute('href', '/md-runner/deploy-id/edit')
+  expect(edit.parentElement).toHaveAttribute('data-dock')
   const back = screen.getByRole('link', { name: 'Back to files' })
   expect(back.parentElement).toHaveAttribute('data-dock')
   expect(back).toHaveAttribute('href', '/md-runner')
@@ -89,7 +88,7 @@ test('uploading files stores each one under its file name and reports the result
   await user.upload(screen.getByLabelText('Upload files'), [
     new File(['# One'], 'first note.md', { type: 'text/markdown' }),
     new File(['Two'], 'second.markdown', { type: 'text/markdown' }),
-    new File(['x'.repeat(50_001)], 'huge.md', { type: 'text/markdown' }),
+    new File(['x'.repeat(300_001)], 'huge.md', { type: 'text/markdown' }),
   ])
   const result = await screen.findByTestId('md-upload-result')
   expect(result).toHaveTextContent('Uploaded: 2')

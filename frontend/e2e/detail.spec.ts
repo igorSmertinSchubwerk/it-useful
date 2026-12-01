@@ -31,9 +31,6 @@ test('list opens selected translation and preserves search through detail, edit,
   await expect(page.getByText('Eine Anfrage und eine Antwort.')).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Examples' })).toHaveCount(0)
   await expect(page.getByText('http', { exact: true })).toHaveCount(0)
-  await expect(
-    page.getByRole('link', { name: 'Edit definition', exact: true }),
-  ).toHaveAttribute('title', 'Edit definition')
   await page.getByRole('link', { name: 'Edit definition', exact: true }).click()
   await page.getByRole('link', { name: 'Cancel', exact: true }).click()
   await expect(
@@ -274,4 +271,9 @@ test('title band uses the brand colour and the back dock sticks', async ({
       has: page.getByRole('link', { name: 'Back to definitions' }),
     }),
   ).toHaveCSS('position', 'sticky')
+  await expect(
+    page
+      .locator('[data-dock]')
+      .getByRole('link', { name: 'Edit definition', exact: true }),
+  ).toBeVisible()
 })

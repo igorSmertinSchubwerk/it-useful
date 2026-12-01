@@ -1,6 +1,6 @@
 import { mdFilesApi } from './queries'
 
-export const maxMdCharacters = 50_000
+export const maxMdCharacters = 300_000
 
 export type MdUploadOutcome = {
   uploaded: number

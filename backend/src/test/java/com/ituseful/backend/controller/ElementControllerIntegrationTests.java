@@ -196,7 +196,7 @@ class ElementControllerIntegrationTests {
 				.andExpect(jsonPath("$.trace").doesNotExist());
 
 		String oversized = validRequest("oversized-json", "Oversized")
-				.replace("English content", "x".repeat(60_001));
+				.replace("English content", "x".repeat(310_001));
 		mockMvc.perform(post("/api/elements")
 					.contentType(MediaType.APPLICATION_JSON)
 					.content(oversized))

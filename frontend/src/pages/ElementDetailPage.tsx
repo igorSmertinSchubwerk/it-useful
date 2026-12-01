@@ -12,7 +12,6 @@ import {
   cardClass,
   dockClass,
   dockPrimaryClass,
-  iconButtonClass,
 } from '../features/elements/formStyles'
 import { ContentLanguageSwitch } from '../features/elements/ContentLanguageSwitch'
 import { BackIcon, EditIcon } from '../components/icons'
@@ -52,16 +51,6 @@ export function ElementDetailPage() {
                 })
               }
             />
-            {element && canEdit && (
-              <Link
-                to={`${elementPath(id, true)}${suffix}`}
-                aria-label={t.edit}
-                title={t.edit}
-                className={`${iconButtonClass} text-brand`}
-              >
-                <EditIcon />
-              </Link>
-            )}
           </div>
         </div>
         <p role="status" className="text-sm text-muted">
@@ -142,10 +131,22 @@ export function ElementDetailPage() {
         </>
       )}
       <div data-dock className={dockClass}>
-        <Link to={`${definitionsPath}${suffix}`} className={dockPrimaryClass}>
+        <Link
+          to={`${definitionsPath}${suffix}`}
+          className="inline-flex items-center gap-2 rounded-full px-5 py-2 font-semibold hover:bg-dock-ink/15"
+        >
           <BackIcon />
           {t.back}
         </Link>
+        {element && canEdit && (
+          <Link
+            to={`${elementPath(id, true)}${suffix}`}
+            className={dockPrimaryClass}
+          >
+            <EditIcon />
+            {t.edit}
+          </Link>
+        )}
       </div>
     </div>
   )

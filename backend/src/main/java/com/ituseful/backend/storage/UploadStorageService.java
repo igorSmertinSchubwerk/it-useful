@@ -78,6 +78,19 @@ public class UploadStorageService {
 		return new FileSystemResource(path);
 	}
 
+	public boolean exists(String storageName) {
+		return Files.isRegularFile(resolveStorageName(storageName));
+	}
+
+	/** The media type a stored file was saved as, read from its extension. */
+	public String contentTypeOf(String storageName) {
+		return EXTENSIONS.entrySet().stream()
+				.filter(entry -> storageName.endsWith(entry.getValue()))
+				.map(Map.Entry::getKey)
+				.findFirst()
+				.orElseThrow(() -> new StorageException("Invalid stored image path"));
+	}
+
 	public void delete(String storageName) {
 		try {
 			Files.deleteIfExists(resolveStorageName(storageName));

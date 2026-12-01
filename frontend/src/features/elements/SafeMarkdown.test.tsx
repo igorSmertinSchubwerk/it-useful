@@ -1,4 +1,6 @@
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { I18nProvider } from '../../i18n/I18nProvider'
 import { expect, test } from 'vitest'
 import { SafeMarkdown } from './SafeMarkdown'
 
@@ -53,4 +55,43 @@ test('SafeMarkdown keeps five heading sizes apart while every heading stays h3',
       .getAllByRole('heading', { level: 3 })
       .map((heading) => `${heading.textContent}:${heading.dataset.level}`),
   ).toEqual(['One:1', 'Two:2', 'Three:3', 'Four:4', 'Five:5'])
+})
+
+const stored = '/api/inline-images/11111111-2222-3333-4444-555555555555.png'
+
+test('renders a pipe table as a table with header cells', () => {
+  render(
+    <SafeMarkdown>
+      {'| Device | Address |\n| --- | --- |\n| Router | 192.168.2.1 |'}
+    </SafeMarkdown>,
+  )
+  expect(screen.getByRole('table')).toBeVisible()
+  expect(screen.getByRole('columnheader', { name: 'Device' })).toBeVisible()
+  expect(screen.getByRole('cell', { name: '192.168.2.1' })).toBeVisible()
+})
+
+test('shows an uploaded image and opens it on the whole screen on click', async () => {
+  const user = userEvent.setup()
+  render(
+    <I18nProvider>
+      <SafeMarkdown>{`![Rack](${stored})`}</SafeMarkdown>
+    </I18nProvider>,
+  )
+  const image = screen.getByRole('img', { name: 'Rack' })
+  expect(image).toHaveAttribute('src', stored)
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  await user.click(screen.getByRole('button', { name: 'Rack' }))
+  const dialog = screen.getByRole('dialog', { name: 'Rack' })
+  expect(dialog.querySelector('img')).toHaveAttribute('src', stored)
+  await user.keyboard('{Escape}')
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+})
+
+test('an image path outside the upload store stays text', () => {
+  const { container } = render(
+    <SafeMarkdown>
+      {'![One](/api/inline-images/../session) ![Two](/api/images/x.png)'}
+    </SafeMarkdown>,
+  )
+  expect(container.querySelector('img')).toBeNull()
 })

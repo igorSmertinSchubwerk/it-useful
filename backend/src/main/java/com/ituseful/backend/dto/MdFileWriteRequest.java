@@ -6,6 +6,6 @@ import jakarta.validation.constraints.Size;
 
 public record MdFileWriteRequest(
 		@NotBlank @Size(max = 255) String name,
-		@NotNull @Size(max = 50_000) String content
+		@NotNull @Size(max = 300_000) String content
 ) {
 }

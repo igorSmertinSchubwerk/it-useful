@@ -70,6 +70,7 @@ test('signed-in user can sign out and the CSRF token never enters browser storag
   await page.route('**/api/session', (route) =>
     route.fulfill({ json: session }),
   )
+  await page.route('**/api/md-files', (route) => route.fulfill({ json: [] }))
   await page.route('**/api/elements', (route) => route.fulfill({ json: [] }))
   await page.route('**/logout', (route) => {
     csrf = route.request().headers()['x-csrf-token'] ?? null
@@ -104,6 +105,7 @@ test('denied and expired sessions have different recovery screens', async ({
   await page.route('**/api/session', (route) =>
     route.fulfill({ json: session }),
   )
+  await page.route('**/api/md-files', (route) => route.fulfill({ json: [] }))
   await page.route('**/api/elements', (route) =>
     route.fulfill({ status: 401, json: { code: 'authentication_required' } }),
   )

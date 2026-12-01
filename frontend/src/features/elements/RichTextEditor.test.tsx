@@ -1,7 +1,9 @@
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
+import { http, HttpResponse } from 'msw'
 import { expect, test } from 'vitest'
+import { server } from '../../test/server'
 import { I18nProvider } from '../../i18n/I18nProvider'
 import { RichTextEditor } from './RichTextEditor'
 
@@ -161,4 +163,81 @@ test('RichTextEditor turns the selected text into a link and removes it again', 
   await waitFor(() =>
     expect(screen.getByTestId('markdown').textContent).toBe('docs'),
   )
+})
+
+const table = '| Device | Address |\n| --- | --- |\n| Router | 192.168.2.1 |'
+
+test('RichTextEditor shows a Markdown table and keeps it when the text changes', async () => {
+  render(<Harness initial={`Intro\n\n${table}`} />)
+  const user = userEvent.setup()
+  const editor = screen.getByRole('textbox', { name: 'Body' })
+  expect(editor.querySelectorAll('th')).toHaveLength(2)
+  await user.click(screen.getByRole('button', { name: 'Bold' }))
+  await waitFor(() => {
+    const markdown = screen.getByTestId('markdown').textContent
+    expect(markdown).toMatch(/\|\s*Device\s*\|\s*Address\s*\|/)
+    expect(markdown).toMatch(/\|\s*Router\s*\|\s*192\.168\.2\.1\s*\|/)
+  })
+})
+
+test('RichTextEditor uploads a chosen image and saves it as a Markdown image', async () => {
+  const name = '11111111-2222-3333-4444-555555555555.png'
+  server.use(
+    http.post('http://localhost/api/inline-images', () =>
+      HttpResponse.json({ name }, { status: 201 }),
+    ),
+  )
+  render(<Harness initial="Text" />)
+  const user = userEvent.setup()
+  await user.upload(
+    screen.getByLabelText('Image'),
+    new File(['png'], 'rack photo.png', { type: 'image/png' }),
+  )
+  await waitFor(() =>
+    expect(screen.getByTestId('markdown')).toHaveTextContent(
+      `![rack photo](/api/inline-images/${name})`,
+    ),
+  )
+  expect(
+    screen
+      .getByRole('textbox', { name: 'Body' })
+      .querySelector('img[alt="rack photo"]'),
+  ).toHaveAttribute('src', `/api/inline-images/${name}`)
+})
+
+test('RichTextEditor reports a refused image and leaves the text unchanged', async () => {
+  server.use(
+    http.post('http://localhost/api/inline-images', () =>
+      HttpResponse.json({ code: 'invalid_image' }, { status: 400 }),
+    ),
+  )
+  render(<Harness initial="Text" />)
+  await userEvent.upload(
+    screen.getByLabelText('Image'),
+    new File(['x'], 'note.png', { type: 'image/png' }),
+  )
+  expect(await screen.findByRole('alert')).toHaveTextContent(
+    'Choose a valid JPEG, PNG, or WebP image.',
+  )
+  expect(screen.getByTestId('markdown')).toHaveTextContent('Text')
+})
+
+test('RichTextEditor names the quote button in words', () => {
+  render(<Harness />)
+  expect(screen.getByRole('button', { name: 'Quote' })).toHaveTextContent(
+    'Quote',
+  )
+})
+
+test('RichTextEditor loads no image from another server', () => {
+  render(
+    <Harness
+      initial={
+        'Text ![Remote](https://tracking.invalid/a.png)\n\n<img src="https://tracking.invalid/b.png">'
+      }
+    />,
+  )
+  const editor = screen.getByRole('textbox', { name: 'Body' })
+  expect(editor.querySelector('img')).toBeNull()
+  expect(editor).toHaveTextContent('Remote')
 })
