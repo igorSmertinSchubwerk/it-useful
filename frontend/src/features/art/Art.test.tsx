@@ -79,7 +79,7 @@ function rows() {
     )
 }
 
-test('Art is the fifth tab and its table shows name, artist and year and sorts by each', async () => {
+test('Art is a tab and its table shows name, artist and year and sorts by each', async () => {
   server.use(http.get(api, () => HttpResponse.json(pictures)))
   mount()
   const user = userEvent.setup()
@@ -87,7 +87,14 @@ test('Art is the fifth tab and its table shows name, artist and year and sorts b
     within(await screen.findByRole('navigation', { name: 'Main navigation' }))
       .getAllByRole('link')
       .map((link) => link.textContent),
-  ).toEqual(['Dashboard', 'IT definitions', 'MD runner', 'History', 'Art'])
+  ).toEqual([
+    'Dashboard',
+    'IT definitions',
+    'MD runner',
+    'History',
+    'Art',
+    'BeerJoy',
+  ])
   await screen.findByRole('link', { name: 'Mona Lisa' })
   expect(rows()).toEqual([
     ['Mona Lisa', 'Leonardo da Vinci', 'c. 1503'],

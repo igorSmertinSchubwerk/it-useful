@@ -16,6 +16,8 @@ import {
   cardClass,
   dockClass,
   dockPrimaryClass,
+  deleteIconButtonClass,
+  editIconButtonClass,
   iconButtonClass,
 } from '../features/elements/formStyles'
 import {
@@ -235,7 +237,7 @@ export default function ElementListPage() {
                               to={`${elementPath(item.id, true)}${suffix}`}
                               aria-label={`${t.edit}: ${item.titles[contentLanguage] || item.slug}`}
                               title={t.edit}
-                              className={`${iconButtonClass} text-brand`}
+                              className={editIconButtonClass}
                             >
                               <EditIcon />
                             </Link>
@@ -243,7 +245,7 @@ export default function ElementListPage() {
                               type="button"
                               aria-label={`${t.delete}: ${item.titles[contentLanguage] || item.slug}`}
                               title={t.delete}
-                              className={`${iconButtonClass} text-red-800`}
+                              className={deleteIconButtonClass}
                               onClick={() => {
                                 setDeleted(false)
                                 setSelected(item)

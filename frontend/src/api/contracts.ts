@@ -133,3 +133,50 @@ export interface ArtPictureWriteRequest {
     info: string
   }[]
 }
+
+export const beerListSchema = z.object({
+  id: z.string(),
+  brand: z.string(),
+  names: z.partialRecord(languageCodeSchema, z.string()),
+  /** The cover. A beer without images has none. */
+  imageName: z.string().optional(),
+  rating: z.number(),
+  updatedAt: z.string(),
+})
+export const beerDetailSchema = z.object({
+  id: z.string(),
+  brand: z.string(),
+  strength: z.number(),
+  sugarFree: z.boolean(),
+  rating: z.number(),
+  imageNames: z.array(z.string()),
+  translations: z.array(
+    z.object({
+      languageCode: languageCodeSchema,
+      name: z.string().nullable(),
+      sort: z.string(),
+      kind: z.string(),
+      origin: z.string(),
+      brewed: z.string(),
+    }),
+  ),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+})
+export type BeerListItem = z.infer<typeof beerListSchema>
+export type BeerDetail = z.infer<typeof beerDetailSchema>
+export interface BeerWriteRequest {
+  brand: string
+  strength: number
+  sugarFree: boolean
+  rating: number
+  imageNames: string[]
+  translations: {
+    languageCode: LanguageCode
+    name: string
+    sort: string
+    kind: string
+    origin: string
+    brewed: string
+  }[]
+}

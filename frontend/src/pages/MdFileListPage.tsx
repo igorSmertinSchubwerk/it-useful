@@ -13,6 +13,8 @@ import {
   cardClass,
   dockClass,
   dockPrimaryClass,
+  deleteIconButtonClass,
+  editIconButtonClass,
   iconButtonClass,
 } from '../features/elements/formStyles'
 import { DeleteMdFileDialog } from '../features/mdFiles/DeleteMdFileDialog'
@@ -201,7 +203,7 @@ export function MdFileListPage() {
                               to={mdFilePath(item.id, true)}
                               aria-label={`${t.mdEdit}: ${item.name}`}
                               title={t.mdEdit}
-                              className={`${iconButtonClass} text-brand`}
+                              className={editIconButtonClass}
                             >
                               <EditIcon />
                             </Link>
@@ -209,7 +211,7 @@ export function MdFileListPage() {
                               type="button"
                               aria-label={`${t.delete}: ${item.name}`}
                               title={t.delete}
-                              className={`${iconButtonClass} text-red-800`}
+                              className={deleteIconButtonClass}
                               onClick={() => {
                                 setDeleted(false)
                                 setSelected(item)

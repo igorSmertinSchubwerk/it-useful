@@ -48,9 +48,17 @@ release.
 - The editor toolbar is a centred panel, rounded like the top menu.
 - Settings has no General card. The interface language is chosen in the top
   menu.
+- The editor toolbar shows the inline code and code block buttons side by side.
+- The edit and delete buttons of a table fill with colour on hover.
+- The action buttons of the bottom panel are outlined, so they no longer look
+  like the selected tab of the top menu.
 
 ### Added
 
+- BeerJoy: a sixth tab with beer cards in English, German and Russian. A beer
+  has up to five images, a brand, name, sort, kind, countries, strength,
+  sugar-free flag and rating. 48 beers are imported, most of them with a
+  freely licensed photo.
 - Art: a fifth tab with pictures in English, German and Russian. A picture has
   a name, an artist, a year, one image and additional info. The table shows
   name, artist and year and sorts by each of them.

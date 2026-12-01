@@ -150,8 +150,8 @@ represented by empty editor text.
 Explanation and examples use a visual editor (Tiptap) that reads and saves
 Markdown, so the API and the stored texts are unchanged. A text is rewritten
 only when you edit it. The toolbar offers what Markdown can store: a text
-style menu with five heading levels, bold, italic, strikethrough, inline code,
-lists, quote, code block, and a link that can be added and removed. A heading
+style menu with five heading levels, bold, italic, strikethrough, inline code
+and code block side by side, lists, quote, and a link that can be added and removed. A heading
 keeps one tag for the page outline, and its level only sets the size, both while
 editing and reading.
 
@@ -333,6 +333,24 @@ year and one image shared by all languages.
 - **Editor** (`/art/new`, `/art/:id/edit`): three cards for main info, picture
   and additional info. The image uploads to `/api/inline-images` as soon as it
   is chosen, and the picture stores its name.
+
+Reading needs a signed-in account. Creating, editing and deleting need the
+admin role.
+
+## BeerJoy
+
+The sixth tab stores beers through `/api/beers`. A beer has a brand, a
+strength, a sugar-free flag, a rating from 0 to 10 and up to five images shared
+by all languages, plus a name, sort, kind, country of origin and brewing
+country in English, German and Russian.
+
+- **Beers** (`/beerjoy`): upright cards with the cover image, brand and name,
+  and the rating, in alphabetical order. The whole card opens the beer.
+- **Beer** (`/beerjoy/:id`): all images, each of which opens on the whole
+  screen, and the data.
+- **Editor** (`/beerjoy/new`, `/beerjoy/:id/edit`): one card for the images and
+  one for the data. An image uploads to `/api/inline-images` as soon as it is
+  chosen. The first image is the cover, and any other image can take its place.
 
 Reading needs a signed-in account. Creating, editing and deleting need the
 admin role.

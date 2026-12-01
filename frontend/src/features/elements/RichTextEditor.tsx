@@ -44,11 +44,20 @@ const tools: Tool[][] = [
       active: (editor) => editor.isActive('strike'),
       run: (editor) => editor.chain().focus().toggleStrike().run(),
     },
+  ],
+  // Code inside a line and code as its own block, side by side.
+  [
     {
       label: 'formatCode',
       glyph: <span className="font-mono text-xs">{'</>'}</span>,
       active: (editor) => editor.isActive('code'),
       run: (editor) => editor.chain().focus().toggleCode().run(),
+    },
+    {
+      label: 'formatCodeBlock',
+      glyph: <span className="font-mono text-xs">{'{ }'}</span>,
+      active: (editor) => editor.isActive('codeBlock'),
+      run: (editor) => editor.chain().focus().toggleCodeBlock().run(),
     },
   ],
   [
@@ -74,12 +83,6 @@ const tools: Tool[][] = [
       glyph: <span className="before:content-['❝']" />,
       active: (editor) => editor.isActive('blockquote'),
       run: (editor) => editor.chain().focus().toggleBlockquote().run(),
-    },
-    {
-      label: 'formatCodeBlock',
-      glyph: <span className="font-mono text-xs">{'{ }'}</span>,
-      active: (editor) => editor.isActive('codeBlock'),
-      run: (editor) => editor.chain().focus().toggleCodeBlock().run(),
     },
   ],
 ]

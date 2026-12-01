@@ -8,6 +8,7 @@ import { dashboardMessages } from './dashboardMessages'
 import { mdMessages } from './mdMessages'
 import { historyMessages } from './historyMessages'
 import { artMessages } from './artMessages'
+import { beerMessages } from './beerMessages'
 export type UiLanguage = 'en' | 'de' | 'ru'
 
 const en = {
@@ -21,6 +22,7 @@ const en = {
   ...mdMessages.en,
   ...historyMessages.en,
   ...artMessages.en,
+  ...beerMessages.en,
   skip: 'Skip to content',
   nav: 'Main navigation',
   definitions: 'Definitions',
@@ -57,6 +59,7 @@ const en = {
   errorMdFileMissing: 'This file was not found.',
   errorHistoryArticleMissing: 'This article was not found.',
   errorArtPictureMissing: 'This picture was not found.',
+  errorBeerMissing: 'This beer was not found.',
   errorImage: 'Choose a valid JPEG, PNG, or WebP image.',
   errorSlug: 'Another definition already uses this title.',
   errorOrder: 'This image position is already in use.',
@@ -86,6 +89,7 @@ export const messages: Record<UiLanguage, Messages> = {
     ...mdMessages.de,
     ...historyMessages.de,
     ...artMessages.de,
+    ...beerMessages.de,
     skip: 'Zum Inhalt springen',
     nav: 'Hauptnavigation',
     definitions: 'Begriffe',
@@ -123,6 +127,7 @@ export const messages: Record<UiLanguage, Messages> = {
     errorMdFileMissing: 'Diese Datei wurde nicht gefunden.',
     errorHistoryArticleMissing: 'Dieser Artikel wurde nicht gefunden.',
     errorArtPictureMissing: 'Dieses Bild wurde nicht gefunden.',
+    errorBeerMissing: 'Dieses Bier wurde nicht gefunden.',
     errorImage: 'Wähle ein gültiges JPEG-, PNG- oder WebP-Bild.',
     errorSlug: 'Eine andere Definition verwendet diesen Titel bereits.',
     errorOrder: 'Diese Bildposition wird bereits verwendet.',
@@ -150,6 +155,7 @@ export const messages: Record<UiLanguage, Messages> = {
     ...mdMessages.ru,
     ...historyMessages.ru,
     ...artMessages.ru,
+    ...beerMessages.ru,
     skip: 'Перейти к содержимому',
     nav: 'Основная навигация',
     definitions: 'Термины',
@@ -186,6 +192,7 @@ export const messages: Record<UiLanguage, Messages> = {
     errorMdFileMissing: 'Этот файл не найден.',
     errorHistoryArticleMissing: 'Эта статья не найдена.',
     errorArtPictureMissing: 'Эта картина не найдена.',
+    errorBeerMissing: 'Это пиво не найдено.',
     errorImage: 'Выбери корректное изображение JPEG, PNG или WebP.',
     errorSlug: 'Этот заголовок уже используется другим определением.',
     errorOrder: 'Эта позиция изображения уже занята.',
