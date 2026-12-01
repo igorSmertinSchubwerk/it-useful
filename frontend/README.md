@@ -344,10 +344,11 @@ strength, a sugar-free flag, a rating from 0 to 10 and up to five images shared
 by all languages, plus a name, sort, kind, country of origin and brewing
 country in English, German and Russian.
 
-- **Beers** (`/beerjoy`): upright cards with the cover image, brand and name,
-  and the rating, in alphabetical order. The whole card opens the beer.
+- **Beers** (`/beerjoy`): cards three wide and four high, in alphabetical
+  order. The cover image fills the card and carries the brand and name, the
+  rating and the edit and delete buttons. The whole card opens the beer.
 - **Beer** (`/beerjoy/:id`): all images, each of which opens on the whole
-  screen, and the data.
+  screen, and the data as tiles with a coloured label and a bold value.
 - **Editor** (`/beerjoy/new`, `/beerjoy/:id/edit`): one card for the images and
   one for the data. An image uploads to `/api/inline-images` as soon as it is
   chosen. The first image is the cover, and any other image can take its place.

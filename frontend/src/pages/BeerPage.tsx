@@ -6,7 +6,6 @@ import { useBeer } from '../features/beer/queries'
 import { ContentLanguageSwitch } from '../features/elements/ContentLanguageSwitch'
 import {
   cardClass,
-  cardLabelClass,
   dockPrimaryClass,
   dockClass,
 } from '../features/elements/formStyles'
@@ -35,12 +34,18 @@ export function BeerPage() {
   const title = beer
     ? [beer.brand, translation?.name].filter(Boolean).join(' ')
     : ''
-  const translated: [string, string | undefined][] = [
-    [t.beerSort, translation?.sort],
-    [t.beerKind, translation?.kind],
-    [t.beerOrigin, translation?.origin],
-    [t.beerBrewed, translation?.brewed],
-  ]
+  /** Label, value, and whether the value is text in the content language. */
+  const facts: [string, string | undefined, boolean?][] = beer
+    ? [
+        [t.beerSort, translation?.sort, true],
+        [t.beerKind, translation?.kind, true],
+        [t.beerOrigin, translation?.origin, true],
+        [t.beerBrewed, translation?.brewed, true],
+        [t.beerStrength, `${beer.strength} %`],
+        [t.beerSugarFree, beer.sugarFree ? t.beerYes : t.beerNo],
+        [t.beerRating, `${beer.rating} / 10`],
+      ]
+    : []
   return (
     <div className="min-w-0 space-y-5">
       <div className={cardClass}>
@@ -110,29 +115,18 @@ export function BeerPage() {
             >
               {title}
             </h2>
-            <dl className="grid gap-4 p-5 sm:grid-cols-2 sm:p-6">
-              {translated.map(([label, value]) => (
-                <div key={label}>
-                  <dt className={cardLabelClass}>{label}</dt>
-                  <dd className="mt-1 text-lg" lang={lang}>
+            <dl className="grid gap-3 p-5 sm:grid-cols-2 sm:p-6">
+              {facts.map(([label, value, translatedValue]) => (
+                <div key={label} className="rounded-xl bg-canvas px-4 py-3">
+                  <dt className="text-sm font-medium text-brand">{label}</dt>
+                  <dd
+                    className="mt-0.5 text-xl font-bold"
+                    lang={translatedValue ? lang : undefined}
+                  >
                     {value}
                   </dd>
                 </div>
               ))}
-              <div>
-                <dt className={cardLabelClass}>{t.beerStrength}</dt>
-                <dd className="mt-1 text-lg">{beer.strength} %</dd>
-              </div>
-              <div>
-                <dt className={cardLabelClass}>{t.beerSugarFree}</dt>
-                <dd className="mt-1 text-lg">
-                  {beer.sugarFree ? t.beerYes : t.beerNo}
-                </dd>
-              </div>
-              <div>
-                <dt className={cardLabelClass}>{t.beerRating}</dt>
-                <dd className="mt-1 text-lg font-bold">{beer.rating} / 10</dd>
-              </div>
             </dl>
           </section>
         </>
