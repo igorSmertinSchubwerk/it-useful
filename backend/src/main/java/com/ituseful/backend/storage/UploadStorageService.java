@@ -2,6 +2,7 @@ package com.ituseful.backend.storage;
 
 import com.ituseful.backend.exception.InvalidImageException;
 import com.ituseful.backend.exception.StorageException;
+import org.springframework.core.io.InputStreamSource;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
@@ -65,6 +66,26 @@ public class UploadStorageService {
 			return new StoredFile(safeOriginalName(file.getOriginalFilename()), storageName, detectedContentType, file.getSize());
 		} catch (IOException exception) {
 			throw new StorageException("Could not store the uploaded image", exception);
+		} finally {
+			deleteTemporaryFile(temporary);
+		}
+	}
+
+	/** Puts a file that ships with the application into the store, unless it is already there. */
+	public void restore(String storageName, InputStreamSource content) {
+		Path target = resolveStorageName(storageName);
+		if (Files.isRegularFile(target)) {
+			return;
+		}
+		Path temporary = null;
+		try {
+			temporary = Files.createTempFile(root, ".upload-", ".tmp");
+			try (InputStream inputStream = content.getInputStream()) {
+				Files.copy(inputStream, temporary, StandardCopyOption.REPLACE_EXISTING);
+			}
+			moveIntoPlace(temporary, target);
+		} catch (IOException exception) {
+			throw new StorageException("Could not restore a bundled image", exception);
 		} finally {
 			deleteTemporaryFile(temporary);
 		}

@@ -311,6 +311,37 @@ and exactly one translation for each of `EN`, `DE` and `RU`.
 An unknown `id` answers `404` with code `art_picture_not_found`. An `imageName`
 that was never uploaded answers `404` with code `image_not_found`.
 
+## Beer endpoints
+
+A beer has an `id`, `createdAt`, `updatedAt`, a `brand`, a `strength`, a
+`sugarFree` flag, a `rating`, up to five `imageNames` and exactly one
+translation for each of `EN`, `DE` and `RU`.
+
+- `brand` is text of 1–100 characters.
+- `strength` is the alcohol content in percent, from 0 to 100, and `rating`
+  goes from 0 to 10. Both take one decimal place.
+- `imageNames` holds names that `POST /api/inline-images` returned. The first
+  one is the cover. The list may be empty.
+- A translation has a `sort`, a `kind`, an `origin` and a `brewed` country of
+  1–100 characters each and an optional `name` of at most 255 characters. A
+  blank `name` is stored and returned as `null`.
+
+| Method and path | Body | Success |
+| --- | --- | --- |
+| `GET /api/beers` | – | `200` with `id`, `brand`, `names` by language, `rating`, `updatedAt` and the cover as `imageName` per beer. A beer without images has no `imageName`. |
+| `GET /api/beers/{id}` | – | `200` with the complete beer, translations ordered `EN`, `DE`, `RU` |
+| `POST /api/beers` | `{ "brand", "strength", "sugarFree", "rating", "imageNames", "translations": [{ "languageCode", "name", "sort", "kind", "origin", "brewed" }] }` | `201` with the beer and a `Location` header |
+| `PUT /api/beers/{id}` | as `POST` | `200` with the beer |
+| `DELETE /api/beers/{id}` | – | `204`. The image files stay in the upload store. |
+
+An unknown `id` answers `404` with code `beer_not_found`. An image name that
+was never uploaded answers `404` with code `image_not_found`.
+
+Migration `V12` imports 48 beers. Their photos ship inside the application
+under `beer-catalog/images`, and every start copies the ones the upload store
+does not hold yet. `beer-catalog/CREDITS.md` names the author and licence of
+each photo.
+
 ## Inline image endpoints
 
 Images placed inside a Markdown text, in a definition or an MD runner file. The
@@ -375,6 +406,7 @@ Stable codes currently include:
 | 404 | `md_file_not_found` | The Markdown file UUID does not exist |
 | 404 | `history_article_not_found` | The history article UUID does not exist |
 | 404 | `art_picture_not_found` | The art picture UUID does not exist |
+| 404 | `beer_not_found` | The beer UUID does not exist |
 | 404 | `image_not_found` | The image UUID does not exist |
 | 409 | `duplicate_slug` | Another element has the slug |
 | 409 | `duplicate_image_order` | The element already has an image at that order |
