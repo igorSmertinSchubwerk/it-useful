@@ -28,6 +28,7 @@ test('the imported beers show with their photos, and a beer is created, edited a
     mimeType: 'image/png',
     buffer: pixel,
   })
+  await page.getByRole('button', { name: 'Use image' }).click()
   await expect(page.getByRole('img', { name: 'can' })).toHaveJSProperty(
     'naturalWidth',
     1,

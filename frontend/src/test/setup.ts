@@ -14,6 +14,14 @@ if (typeof document !== 'undefined') {
   // jsdom cannot hold object URLs. Image previews only need a value to assign.
   URL.createObjectURL = () => 'blob:preview'
   URL.revokeObjectURL = () => undefined
+  // jsdom cannot open a modal dialog. Showing it as open is enough to find
+  // and use what is inside.
+  HTMLDialogElement.prototype.showModal ??= function (this: HTMLDialogElement) {
+    this.setAttribute('open', '')
+  }
+  HTMLDialogElement.prototype.close ??= function (this: HTMLDialogElement) {
+    this.removeAttribute('open')
+  }
 }
 
 // One second is too short for the editor form on a busy machine or CI runner.

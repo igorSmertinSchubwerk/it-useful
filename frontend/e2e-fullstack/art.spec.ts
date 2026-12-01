@@ -27,6 +27,7 @@ test('create, read, edit and delete an art picture through the real API', async 
     mimeType: 'image/png',
     buffer: pixel,
   })
+  await page.getByRole('button', { name: 'Use image' }).click()
   await expect(page.getByRole('img', { name: 'scream' })).toHaveJSProperty(
     'naturalWidth',
     1,

@@ -68,6 +68,7 @@ async function choose(page: Page) {
   await page
     .locator('#image-file')
     .setInputFiles({ name: 'upload.png', mimeType: 'image/png', buffer: png })
+  await page.getByRole('button', { name: 'Use image' }).click()
   await expect(
     page.getByRole('button', { name: 'Upload image', exact: true }),
   ).toBeEnabled()
@@ -90,6 +91,11 @@ test('a new definition shows chosen images as a gallery and uploads them in orde
       buffer: png,
     })),
   )
+  // Each image that still fits asks once which part to show.
+  for (const name of ['a', 'b', 'c', 'd', 'e']) {
+    await expect(page.getByRole('img', { name: `${name}.png` })).toBeVisible()
+    await page.getByRole('button', { name: 'Use image' }).click()
+  }
   const gallery = page.getByRole('region', { name: 'Images' })
   await expect(gallery.getByRole('img')).toHaveCount(5)
   await expect(gallery.getByRole('alert')).toHaveText(

@@ -206,6 +206,7 @@ test('a new picture needs main info and an image, then saves all of it', async (
     screen.getByLabelText('Choose picture'),
     new File(['x'], 'scream.png', { type: 'image/png' }),
   )
+  await user.click(await screen.findByRole('button', { name: 'Use image' }))
   expect(await screen.findByRole('img', { name: 'scream' })).toHaveAttribute(
     'src',
     `/api/inline-images/${image}`,

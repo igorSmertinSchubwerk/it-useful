@@ -84,6 +84,7 @@ test('stores a file above 50,000 characters and an image placed in its text', as
       'base64',
     ),
   })
+  await page.getByRole('button', { name: 'Use image' }).click()
   await expect(
     page.getByRole('textbox', { name: 'Content' }).locator('img[alt="dot"]'),
   ).toBeVisible()

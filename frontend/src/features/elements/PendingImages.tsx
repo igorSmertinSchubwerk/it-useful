@@ -3,6 +3,7 @@ import { useI18n } from '../../i18n/context'
 import type { MessageKey } from '../../i18n/messages'
 import { ImageIcon } from '../../components/icons'
 import { validateImageFile } from './imageValidation'
+import { useCropImage } from '../images/cropContext'
 import { cardClass, cardLabelClass, pillButtonClass } from './formStyles'
 
 export const maxImages = 5
@@ -35,17 +36,21 @@ export function PendingImages({
 }) {
   const { t } = useI18n()
   const [problem, setProblem] = useState<MessageKey | null>(null)
+  const cropImage = useCropImage()
 
-  function add(chosen: File[]) {
+  async function add(chosen: File[]) {
     const invalid = chosen.map(validateImageFile).find(Boolean)
-    const next = [
-      ...files,
-      ...chosen.filter((file) => !validateImageFile(file)),
-    ]
-    setProblem(
-      next.length > maxImages ? 'imageLimitReached' : (invalid ?? null),
-    )
-    onChange(next.slice(0, maxImages))
+    const valid = chosen.filter((file) => !validateImageFile(file))
+    const room = maxImages - files.length
+    const picked: File[] = []
+    // One image after the other, each with its own crop step. Images that no
+    // longer fit are not asked about.
+    for (const file of valid.slice(0, room)) {
+      const part = await cropImage(file)
+      if (part) picked.push(part)
+    }
+    setProblem(valid.length > room ? 'imageLimitReached' : (invalid ?? null))
+    onChange([...files, ...picked])
   }
   return (
     <section
@@ -70,7 +75,7 @@ export function PendingImages({
             aria-describedby="image-files-hint"
             className="sr-only"
             onChange={(event) => {
-              add([...(event.target.files ?? [])])
+              void add([...(event.target.files ?? [])])
               event.target.value = ''
             }}
           />

@@ -302,6 +302,7 @@ test('editor toolbar sticks 10 px below the header dock and inserts an uploaded 
     mimeType: 'image/png',
     buffer: pixel,
   })
+  await page.getByRole('button', { name: 'Use image' }).click()
   await expect(editor.locator('img[alt="rack photo"]')).toBeVisible()
   await page.getByRole('button', { name: 'Save file' }).click()
   await expect(page).toHaveURL(/\/md-runner\/long-id$/)

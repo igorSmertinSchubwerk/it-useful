@@ -103,6 +103,7 @@ test('seed the complete workflow and validate rejected input', async ({
       'base64',
     ),
   })
+  await page.getByRole('button', { name: 'Use image' }).click()
   await page.locator('#upload-alt').fill('Acceptance diagram')
   await page.getByRole('button', { name: 'Upload image', exact: true }).click()
   await expect(

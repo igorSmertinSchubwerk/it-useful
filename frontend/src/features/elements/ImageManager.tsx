@@ -7,6 +7,7 @@ import type { MessageKey } from '../../i18n/messages'
 import { localizeApiError } from '../../i18n/errors'
 import { elementsApi, elementKeys } from './queries'
 import { DetailImage } from './DetailImage'
+import { useCropImage } from '../images/cropContext'
 import {
   imageMetadataError,
   nextImageOrder,
@@ -145,6 +146,7 @@ export function ImageManager({
   onStateChange: (state: ImageEditorState) => void
 }) {
   const { t, language } = useI18n()
+  const cropImage = useCropImage()
   const client = useQueryClient()
   const [images, setImages] = useState(element.images)
   const [drafts, setDrafts] = useState<Record<string, Draft>>({})
@@ -392,7 +394,12 @@ export function ImageManager({
                 event.target.value = ''
                 return
               }
-              setFile(selected)
+              if (!selected) return setFile(null)
+              const input = event.target
+              void cropImage(selected).then((picked) => {
+                setFile(picked)
+                if (!picked) input.value = ''
+              })
             }}
           />
           {file && (

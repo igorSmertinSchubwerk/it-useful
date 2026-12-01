@@ -200,6 +200,7 @@ test('a new beer has an images card and a data card and saves all of it', async 
       screen.getByLabelText('Add image'),
       new File(['x'], name, { type: 'image/png' }),
     )
+    await user.click(await screen.findByRole('button', { name: 'Use image' }))
     await screen.findByRole('img', { name: name.replace(/\..*/, '') })
   }
   await user.click(screen.getByRole('button', { name: 'Make cover: second' }))
@@ -308,4 +309,39 @@ test('a missing beer shows a clear message instead of content', async () => {
   expect(await screen.findByRole('alert')).toHaveTextContent(
     'This beer does not exist or has been deleted.',
   )
+})
+
+test('a chosen image first asks which part to show, and Cancel uploads nothing', async () => {
+  let uploads = 0
+  server.use(
+    http.post('http://localhost/api/inline-images', () => {
+      uploads++
+      return HttpResponse.json({ name: cover }, { status: 201 })
+    }),
+  )
+  mount('/beerjoy/new')
+  const user = userEvent.setup()
+  const choose = () =>
+    user.upload(
+      screen.getByLabelText('Add image'),
+      new File(['x'], 'bottle.png', { type: 'image/png' }),
+    )
+  await screen.findByRole('button', { name: 'Save beer' })
+  await choose()
+  const dialog = await screen.findByRole('dialog', {
+    name: 'Choose the part to show',
+  })
+  await user.click(within(dialog).getByRole('button', { name: 'Cancel' }))
+  expect(screen.queryByRole('dialog')).toBeNull()
+  expect(uploads).toBe(0)
+  expect(screen.queryByRole('img', { name: 'bottle' })).toBeNull()
+
+  await choose()
+  await user.click(
+    within(await screen.findByRole('dialog')).getByRole('button', {
+      name: 'Use image',
+    }),
+  )
+  expect(await screen.findByRole('img', { name: 'bottle' })).toBeVisible()
+  expect(uploads).toBe(1)
 })
