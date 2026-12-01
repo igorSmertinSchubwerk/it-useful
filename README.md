@@ -1,9 +1,9 @@
-# IT Useful
+# Magpie
 
-IT Useful is a local multilingual knowledge base for IT definitions. It provides
-a searchable table and detail cards with Markdown explanations, examples, and
-images in English, German, and Russian. Definitions and images can be created,
-changed, and deleted from the browser.
+Magpie is a multilingual collection of useful things: IT definitions, Markdown
+files, history articles, art pictures and beers, in English, German, and
+Russian. Entries and their images can be created, changed, and deleted from the
+browser.
 
 The app is organized in sections. After sign-in, the dashboard shows one card
 per section with its key figures. The header has six tabs: Dashboard, IT

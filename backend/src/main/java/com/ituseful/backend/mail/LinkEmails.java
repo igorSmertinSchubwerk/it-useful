@@ -19,10 +19,10 @@ public final class LinkEmails {
 	}
 
 	public static LinkEmail invitation(String to, String link, Instant expiresAt) {
-		return new LinkEmail(to, "Einladung zu IT Useful / Invitation to IT Useful", """
+		return new LinkEmail(to, "Einladung zu Magpie / Invitation to Magpie", """
 				Hallo,
 
-				Sie wurden zu IT Useful eingeladen. Öffnen Sie diesen Link, um Ihr Passwort festzulegen:
+				Sie wurden zu Magpie eingeladen. Öffnen Sie diesen Link, um Ihr Passwort festzulegen:
 				%1$s
 
 				Der Link gilt einmal bis %2$s. Danach bestätigt ein Admin Ihr Konto.
@@ -32,7 +32,7 @@ public final class LinkEmails {
 
 				Hello,
 
-				You have been invited to IT Useful. Open this link to choose your password:
+				You have been invited to Magpie. Open this link to choose your password:
 				%1$s
 
 				The link works once until %3$s. An admin then confirms your account.
@@ -41,10 +41,10 @@ public final class LinkEmails {
 	}
 
 	public static LinkEmail passwordReset(String to, String link, Instant expiresAt) {
-		return new LinkEmail(to, "Neues Passwort für IT Useful / New password for IT Useful", """
+		return new LinkEmail(to, "Neues Passwort für Magpie / New password for Magpie", """
 				Hallo,
 
-				ein Admin hat für Ihr Konto bei IT Useful einen Link zum Zurücksetzen des Passworts erstellt:
+				ein Admin hat für Ihr Konto bei Magpie einen Link zum Zurücksetzen des Passworts erstellt:
 				%1$s
 
 				Der Link gilt einmal bis %2$s. Danach werden alle Ihre Sitzungen abgemeldet.
@@ -54,7 +54,7 @@ public final class LinkEmails {
 
 				Hello,
 
-				An admin created a password reset link for your IT Useful account:
+				An admin created a password reset link for your Magpie account:
 				%1$s
 
 				The link works once until %3$s. Afterwards, all your sessions are signed out.

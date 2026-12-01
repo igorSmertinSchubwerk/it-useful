@@ -14,7 +14,7 @@ project_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 cat >/etc/systemd/system/it-useful-auto-deploy.service <<EOF
 [Unit]
-Description=Deploy each new IT Useful main commit
+Description=Deploy each new Magpie main commit
 Wants=network-online.target
 After=network-online.target docker.service
 
@@ -27,7 +27,7 @@ EOF
 
 cat >/etc/systemd/system/it-useful-auto-deploy.timer <<'EOF'
 [Unit]
-Description=Check IT Useful main for a new deployable commit every two minutes
+Description=Check Magpie main for a new deployable commit every two minutes
 
 [Timer]
 OnBootSec=2min

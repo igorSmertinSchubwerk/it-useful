@@ -119,7 +119,7 @@ test('dashboard shows a card per section with definition count and latest change
   expect(
     within(filesCard).getByRole('link', { name: 'Open MD runner' }),
   ).toHaveAttribute('href', '/md-runner')
-  expect(document.title).toBe('Dashboard | IT Useful')
+  expect(document.title).toBe('Dashboard | Magpie')
 })
 
 test('main menu has six tabs and the settings icon opens Settings', async () => {

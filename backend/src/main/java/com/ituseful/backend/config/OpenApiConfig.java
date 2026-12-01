@@ -11,7 +11,7 @@ public class OpenApiConfig {
 	@Bean
 	OpenAPI itUsefulOpenApi() {
 		return new OpenAPI().info(new Info()
-				.title("IT Useful API")
+				.title("Magpie API")
 				.version("0.1.0")
 				.description("REST API for multilingual IT definitions and their images."));
 	}

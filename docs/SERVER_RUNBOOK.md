@@ -273,6 +273,36 @@ The timer runs the checkout's scripts as root. Anyone who can merge into `main`
 or write to the checkout therefore controls the host. Back up manually before
 merging a database migration, because the timer does not back up.
 
+## 6a. Change the public address
+
+To serve the application under another name, for example
+`magpie.schubwerk.tech` instead of `it-useful.schubwerk.tech`:
+
+1. Create a DNS `A` record for the new name with the same IPv4 address as the
+   old one, and wait until `dig +short magpie.schubwerk.tech` shows it.
+2. Add the new name to the nginx site and request its certificate. Keep the old
+   name in the same `server_name` line, so it stays reachable during the move:
+
+   ```bash
+   sudo sed -i 's/server_name it-useful.schubwerk.tech;/server_name magpie.schubwerk.tech it-useful.schubwerk.tech;/' /etc/nginx/sites-available/it-useful
+   sudo nginx -t
+   sudo systemctl reload nginx
+   sudo certbot --nginx -d magpie.schubwerk.tech -d it-useful.schubwerk.tech --redirect
+   ```
+
+3. Set `APP_PUBLIC_BASE_URL=https://magpie.schubwerk.tech` in
+   `/etc/it-useful/server.env` and restart the stack:
+
+   ```bash
+   sudo ./scripts/project.sh server-start /etc/it-useful/server.env
+   ```
+
+The backend accepts writes only from the address in `APP_PUBLIC_BASE_URL`.
+After step 3 the old address still opens the pages, but sign-in and saving work
+only on the new one. Everyone signs in once more, because the session cookie
+belongs to the old name. Invitation and reset links sent before the change
+point at the old name and no longer complete there, so send them again.
+
 ## 7. Pre-deployment evidence
 
 Run the repository's assembled security test on a trusted development machine:

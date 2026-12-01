@@ -64,7 +64,7 @@ export function AppLayout() {
             to="/"
             className="rounded-full px-3 py-2 text-lg font-extrabold tracking-tight"
           >
-            IT Useful
+            Magpie
           </NavLink>
           {state.status === 'signedIn' && (
             <nav aria-label={t.nav} className="flex flex-wrap gap-1">

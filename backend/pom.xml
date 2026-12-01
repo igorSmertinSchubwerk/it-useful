@@ -11,7 +11,7 @@
 	<groupId>com.ituseful</groupId>
 	<artifactId>it-useful-backend</artifactId>
 	<version>0.1.0</version>
-	<name>IT Useful Backend</name>
+	<name>Magpie Backend</name>
 	<description>Multilingual IT definitions REST API</description>
 	<url/>
 	<licenses>

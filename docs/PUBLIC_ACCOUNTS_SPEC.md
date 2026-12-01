@@ -7,7 +7,7 @@ Local development mode stays unchanged.
 ## Spine
 
 - **Problem:** The server variant admits exactly one GitHub account and is
-  reachable only through Tailscale. IT Useful must instead be reachable on the
+  reachable only through Tailscale. Magpie must instead be reachable on the
   internet at `https://it-useful.schubwerk.tech` and be used by several invited
   people with different permissions.
 - **Goal:** People get in only by an admin's invitation and an admin's

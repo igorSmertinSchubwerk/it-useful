@@ -27,7 +27,7 @@ test.each(['en', 'de', 'ru'] as const)(
       messages[language].homeTitle,
     )
     expect(document.documentElement.lang).toBe(language)
-    expect(document.title).toBe(`${messages[language].homeTitle} | IT Useful`)
+    expect(document.title).toBe(`${messages[language].homeTitle} | Magpie`)
     expect(Object.keys(messages[language]).sort()).toEqual(
       Object.keys(messages.en).sort(),
     )
@@ -60,7 +60,7 @@ test('switches the interface without changing content selection or unrelated sto
     ).getByRole('radio', { name: 'RU' }),
   ).toBeChecked()
   await chooseInterfaceLanguage('Interface language', 'Deutsch')
-  expect(document.title).toBe('Ein Ort für dein IT-Wissen | IT Useful')
+  expect(document.title).toBe('Ein Ort für dein IT-Wissen | Magpie')
   expect(
     within(
       screen.getByRole('radiogroup', { name: 'Sprache der Begriffe' }),

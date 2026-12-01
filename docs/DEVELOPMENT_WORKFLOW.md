@@ -1,6 +1,6 @@
 # Development workflow
 
-This file defines how the user and Codex will build IT Useful step by step.
+This file defines how the user and Codex will build Magpie step by step.
 
 ## 1. Propose work before changing the project
 

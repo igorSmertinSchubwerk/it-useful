@@ -1,6 +1,6 @@
 # Post-MVP roadmap
 
-IT Useful 0.1.0 is a complete local, single-user application. This roadmap keeps
+Magpie 0.1.0 is a complete local, single-user application. This roadmap keeps
 future work separate from the released MVP and orders it by risk, dependency, and
 expected value. It is not a commitment to dates or to implementing every item.
 

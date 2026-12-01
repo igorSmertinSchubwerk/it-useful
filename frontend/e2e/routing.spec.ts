@@ -36,7 +36,7 @@ for (const [path, title] of routes) {
     })
     await page.goto(path)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(title)
-    await expect(page).toHaveTitle(`${title} | IT Useful`)
+    await expect(page).toHaveTitle(`${title} | Magpie`)
     await page.reload()
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(title)
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])

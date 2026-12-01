@@ -9,7 +9,7 @@ command -v git >/dev/null || {
   exit 1
 }
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 || {
-  echo "Run this command from an IT Useful Git checkout." >&2
+  echo "Run this command from an Magpie Git checkout." >&2
   exit 1
 }
 

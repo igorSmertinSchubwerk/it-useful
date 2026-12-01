@@ -47,7 +47,7 @@ for (const language of ['en', 'de', 'ru'] as const) {
     await expect(changed).toBeFocused()
     await expect(changed).toHaveAttribute('aria-expanded', 'false')
     await expect(page.locator('html')).toHaveAttribute('lang', language)
-    await expect(page).toHaveTitle(`${t.homeTitle} | IT Useful`)
+    await expect(page).toHaveTitle(`${t.homeTitle} | Magpie`)
     await expect(
       page
         .getByRole('radiogroup', { name: t.contentLanguage, exact: true })
@@ -66,7 +66,7 @@ for (const language of ['en', 'de', 'ru'] as const) {
     ]) {
       await page.goto(path)
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading)
-      await expect(page).toHaveTitle(`${heading} | IT Useful`)
+      await expect(page).toHaveTitle(`${heading} | Magpie`)
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
       expect(
         await page.evaluate(
