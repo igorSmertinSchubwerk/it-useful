@@ -80,6 +80,11 @@ public class ApiExceptionHandler {
 		return response(HttpStatus.NOT_FOUND, exception.getMessage(), "history_article_not_found", request);
 	}
 
+	@ExceptionHandler(ArtPictureNotFoundException.class)
+	ResponseEntity<ProblemDetail> handleArtPictureNotFound(ArtPictureNotFoundException exception, HttpServletRequest request) {
+		return response(HttpStatus.NOT_FOUND, exception.getMessage(), "art_picture_not_found", request);
+	}
+
 	@ExceptionHandler(ImageNotFoundException.class)
 	ResponseEntity<ProblemDetail> handleImageNotFound(ImageNotFoundException exception, HttpServletRequest request) {
 		return response(HttpStatus.NOT_FOUND, exception.getMessage(), "image_not_found", request);

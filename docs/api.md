@@ -288,6 +288,29 @@ and at most 50,000 characters. A blank text is stored and returned as `null`.
 
 An unknown `id` answers `404` with code `history_article_not_found`.
 
+## Art picture endpoints
+
+An art picture has an `id`, `createdAt`, `updatedAt`, a `year`, an `imageName`
+and exactly one translation for each of `EN`, `DE` and `RU`.
+
+- `year` is free text of 1–50 characters, for example `c. 1503`.
+- `imageName` is the `name` that `POST /api/inline-images` returned. The image
+  is read through `GET /api/inline-images/{name}`.
+- A translation has a `name` and an `artist` of 1–255 characters each and the
+  optional Markdown text `info` of at most 50,000 characters. A blank `info`
+  is stored and returned as `null`.
+
+| Method and path | Body | Success |
+| --- | --- | --- |
+| `GET /api/art-pictures` | – | `200` with `id`, `names` and `artists` by language, `year` and `updatedAt` per picture |
+| `GET /api/art-pictures/{id}` | – | `200` with the complete picture, translations ordered `EN`, `DE`, `RU` |
+| `POST /api/art-pictures` | `{ "year", "imageName", "translations": [{ "languageCode", "name", "artist", "info" }] }` | `201` with the picture and a `Location` header |
+| `PUT /api/art-pictures/{id}` | as `POST` | `200` with the picture |
+| `DELETE /api/art-pictures/{id}` | – | `204`. The image file stays in the upload store. |
+
+An unknown `id` answers `404` with code `art_picture_not_found`. An `imageName`
+that was never uploaded answers `404` with code `image_not_found`.
+
 ## Inline image endpoints
 
 Images placed inside a Markdown text, in a definition or an MD runner file. The
@@ -351,6 +374,7 @@ Stable codes currently include:
 | 404 | `element_not_found` | The element UUID does not exist |
 | 404 | `md_file_not_found` | The Markdown file UUID does not exist |
 | 404 | `history_article_not_found` | The history article UUID does not exist |
+| 404 | `art_picture_not_found` | The art picture UUID does not exist |
 | 404 | `image_not_found` | The image UUID does not exist |
 | 409 | `duplicate_slug` | Another element has the slug |
 | 409 | `duplicate_image_order` | The element already has an image at that order |
