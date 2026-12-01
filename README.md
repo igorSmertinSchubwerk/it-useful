@@ -16,8 +16,9 @@ A floating dock at the top holds the tabs and, on its right, icons that switch
 between light and dark mode, change the interface language, open Settings, and
 show the signed-in account with the sign-out button. Without a saved choice, the
 app opens in the operating system's color scheme. Each section has its own
-colors, the dock's included: mandarin and teal for the dashboard, indigo for IT
-definitions, and grey and white for Settings.
+colors, the dock's included: graphite for the dashboard, blue for IT
+definitions, teal for the MD runner, dark red for History, purple for Art, gold
+for BeerJoy, and grey and white for Settings.
 
 The application uses Java 21 with Spring Boot, React with TypeScript and
 Tailwind CSS, PostgreSQL with Flyway, and Docker Compose.
