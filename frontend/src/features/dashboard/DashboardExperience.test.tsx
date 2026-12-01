@@ -384,7 +384,7 @@ test('a signed-out user with an old definition link lands on the new address aft
   expect(`${pathname}${search}`).toBe('/it-definitions/a%2Fb?language=DE')
 })
 
-test('dashboard has a History card and every card takes the colours of its section', async () => {
+test('dashboard has a History card and every card button takes the colour of its section', async () => {
   serveDefinitions()
   server.use(
     http.get('http://localhost/api/history-articles', () =>
@@ -421,7 +421,8 @@ test('dashboard has a History card and every card takes the colours of its secti
   ).toHaveAttribute('href', '/history')
   expect(
     ['IT definitions', 'MD runner', 'History', 'Art'].map(
-      (name) => card(name).dataset.section,
+      (name) =>
+        within(card(name)).getByRole('link', { name: /^Open/ }).dataset.section,
     ),
   ).toEqual(['definitions', 'md-runner', 'history', 'art'])
   const art = card('Art')
@@ -459,7 +460,9 @@ test('the BeerJoy card counts the beers and links the ones changed last', async 
   )
   renderApp('/')
   const card = await screen.findByRole('region', { name: 'BeerJoy' })
-  expect(card.dataset.section).toBe('beerjoy')
+  expect(
+    within(card).getByRole('link', { name: 'Open BeerJoy' }).dataset.section,
+  ).toBe('beerjoy')
   expect(await within(card).findByText('2 beers')).toBeVisible()
   expect(
     within(card)

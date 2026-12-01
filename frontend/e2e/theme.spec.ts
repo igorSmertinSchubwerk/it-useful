@@ -148,19 +148,23 @@ for (const theme of ['light', 'dark'] as const) {
   })
 }
 
-test('dashboard cards are a pale tint of their section, with its colour on the button', async ({
+test('dashboard cards share the dashboard colour, and only their buttons carry the section colour', async ({
   page,
 }) => {
   await page.goto('/')
-  for (const [name, tint, colour] of [
-    ['IT definitions', 'rgb(239, 246, 255)', 'rgb(30, 58, 138)'],
-    ['MD runner', 'rgb(236, 253, 245)', 'rgb(17, 94, 89)'],
-    ['History', 'rgb(254, 242, 242)', 'rgb(127, 29, 29)'],
-    ['Art', 'rgb(253, 244, 255)', 'rgb(134, 25, 143)'],
-    ['BeerJoy', 'rgb(254, 252, 232)', 'rgb(161, 98, 7)'],
+  for (const [name, colour] of [
+    ['IT definitions', 'rgb(30, 58, 138)'],
+    ['MD runner', 'rgb(17, 94, 89)'],
+    ['History', 'rgb(127, 29, 29)'],
+    ['Art', 'rgb(134, 25, 143)'],
+    ['BeerJoy', 'rgb(161, 98, 7)'],
   ]) {
     const card = page.getByRole('region', { name, exact: true })
-    await expect(card).toHaveCSS('background-color', tint)
+    await expect(card).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+    await expect(card.getByRole('heading', { name })).toHaveCSS(
+      'color',
+      'rgb(31, 41, 55)',
+    )
     await expect(card.getByRole('link', { name: /^Open/ })).toHaveCSS(
       'background-color',
       colour,
@@ -170,7 +174,7 @@ test('dashboard cards are a pale tint of their section, with its colour on the b
   await page.getByRole('button', { name: 'Dark mode' }).click()
   await expect(
     page.getByRole('region', { name: 'IT definitions', exact: true }),
-  ).toHaveCSS('background-color', 'rgb(20, 32, 61)')
+  ).toHaveCSS('background-color', 'rgb(22, 27, 34)')
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
 })
 
