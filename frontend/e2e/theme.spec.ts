@@ -3,9 +3,9 @@ import { expect, test } from '@playwright/test'
 import type { Locator, Page } from '@playwright/test'
 import { elementFixture } from '../src/test/elementFixture'
 
-const dashboardLight = 'rgb(254, 215, 170)'
-const dashboardDark = 'rgb(58, 28, 8)'
-const definitionsDark = 'rgb(17, 16, 41)'
+const dashboardLight = 'rgb(229, 231, 235)'
+const dashboardDark = 'rgb(13, 17, 23)'
+const definitionsDark = 'rgb(11, 19, 38)'
 const settingsDark = 'rgb(17, 19, 21)'
 
 test.beforeEach(async ({ page }) => {
@@ -153,11 +153,11 @@ test('dashboard cards take the dock colour of their own section', async ({
 }) => {
   await page.goto('/')
   for (const [name, colour] of [
-    ['IT definitions', 'rgb(49, 46, 129)'],
+    ['IT definitions', 'rgb(30, 58, 138)'],
     ['MD runner', 'rgb(17, 94, 89)'],
-    ['History', 'rgb(136, 19, 55)'],
-    ['Art', 'rgb(112, 26, 117)'],
-    ['BeerJoy', 'rgb(120, 53, 15)'],
+    ['History', 'rgb(127, 29, 29)'],
+    ['Art', 'rgb(134, 25, 143)'],
+    ['BeerJoy', 'rgb(161, 98, 7)'],
   ]) {
     const card = page.getByRole('region', { name, exact: true })
     await expect(card).toHaveCSS('background-color', colour)
@@ -167,7 +167,7 @@ test('dashboard cards take the dock colour of their own section', async ({
   await page.getByRole('button', { name: 'Dark mode' }).click()
   await expect(
     page.getByRole('region', { name: 'IT definitions', exact: true }),
-  ).toHaveCSS('background-color', 'rgb(67, 56, 202)')
+  ).toHaveCSS('background-color', 'rgb(29, 78, 216)')
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
 })
 

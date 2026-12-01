@@ -70,31 +70,31 @@
  * set because a section rule sits closer to the content than the root's.
  */
 [data-section='dashboard'] {
-  --color-canvas: #fed7aa;
+  --color-canvas: #e5e7eb;
   --color-surface: #ffffff;
-  --color-ink: #1b1f3b;
-  --color-muted: #4b5068;
-  --color-brand: #9a3412;
-  --color-line: #fdba74;
+  --color-ink: #111827;
+  --color-muted: #4b5563;
+  --color-brand: #1f2937;
+  --color-line: #cbd5e1;
   --color-on-brand: #ffffff;
-  --color-dock: #fb923c;
-  --color-dock-ink: #1b1f3b;
+  --color-dock: #1f2937;
+  --color-dock-ink: #ffffff;
   --color-dock-active: #ffffff;
-  --color-dock-active-ink: #1b1f3b;
+  --color-dock-active-ink: #1f2937;
 }
 
 [data-section='definitions'] {
-  --color-canvas: #eef2ff;
+  --color-canvas: #eff6ff;
   --color-surface: #ffffff;
-  --color-ink: #1e1b4b;
-  --color-muted: #4b4f7a;
-  --color-brand: #4338ca;
-  --color-line: #c7d2fe;
+  --color-ink: #172554;
+  --color-muted: #475078;
+  --color-brand: #1d4ed8;
+  --color-line: #bfdbfe;
   --color-on-brand: #ffffff;
-  --color-dock: #312e81;
+  --color-dock: #1e3a8a;
   --color-dock-ink: #ffffff;
   --color-dock-active: #ffffff;
-  --color-dock-active-ink: #312e81;
+  --color-dock-active-ink: #1e3a8a;
 }
 
 [data-section='md-runner'] {
@@ -112,17 +112,17 @@
 }
 
 [data-section='history'] {
-  --color-canvas: #fff1f2;
+  --color-canvas: #fef2f2;
   --color-surface: #ffffff;
-  --color-ink: #4c0519;
-  --color-muted: #6b4a52;
-  --color-brand: #be123c;
-  --color-line: #fecdd3;
+  --color-ink: #450a0a;
+  --color-muted: #6b4a4a;
+  --color-brand: #b91c1c;
+  --color-line: #fecaca;
   --color-on-brand: #ffffff;
-  --color-dock: #881337;
+  --color-dock: #7f1d1d;
   --color-dock-ink: #ffffff;
   --color-dock-active: #ffffff;
-  --color-dock-active-ink: #881337;
+  --color-dock-active-ink: #7f1d1d;
 }
 
 [data-section='art'] {
@@ -133,24 +133,24 @@
   --color-brand: #a21caf;
   --color-line: #f5d0fe;
   --color-on-brand: #ffffff;
-  --color-dock: #701a75;
+  --color-dock: #86198f;
   --color-dock-ink: #ffffff;
   --color-dock-active: #ffffff;
-  --color-dock-active-ink: #701a75;
+  --color-dock-active-ink: #86198f;
 }
 
 [data-section='beerjoy'] {
-  --color-canvas: #fffbeb;
+  --color-canvas: #fefce8;
   --color-surface: #ffffff;
-  --color-ink: #451a03;
-  --color-muted: #6f5132;
-  --color-brand: #b45309;
+  --color-ink: #422006;
+  --color-muted: #6b5a2e;
+  --color-brand: #a16207;
   --color-line: #fde68a;
   --color-on-brand: #ffffff;
-  --color-dock: #78350f;
+  --color-dock: #a16207;
   --color-dock-ink: #ffffff;
   --color-dock-active: #ffffff;
-  --color-dock-active-ink: #78350f;
+  --color-dock-active-ink: #854d0e;
 }
 
 [data-section='settings'] {
@@ -168,31 +168,31 @@
 }
 
 :root[data-theme='dark'] [data-section='dashboard'] {
-  --color-canvas: #3a1c08;
-  --color-surface: #2a211b;
-  --color-ink: #f5ede6;
-  --color-muted: #c4b5a8;
-  --color-brand: #fdba74;
-  --color-line: #4a3b30;
-  --color-on-brand: #1b1f3b;
-  --color-dock: #fb923c;
-  --color-dock-ink: #1b1f3b;
-  --color-dock-active: #1b1f3b;
-  --color-dock-active-ink: #ffffff;
+  --color-canvas: #0d1117;
+  --color-surface: #161b22;
+  --color-ink: #e5e7eb;
+  --color-muted: #9ca3af;
+  --color-brand: #cbd5e1;
+  --color-line: #30363d;
+  --color-on-brand: #111827;
+  --color-dock: #374151;
+  --color-dock-ink: #ffffff;
+  --color-dock-active: #ffffff;
+  --color-dock-active-ink: #1f2937;
 }
 
 :root[data-theme='dark'] [data-section='definitions'] {
-  --color-canvas: #111029;
-  --color-surface: #1c1b3a;
-  --color-ink: #e0e7ff;
-  --color-muted: #a5a9d6;
-  --color-brand: #a5b4fc;
-  --color-line: #312e81;
-  --color-on-brand: #1e1b4b;
-  --color-dock: #4338ca;
+  --color-canvas: #0b1326;
+  --color-surface: #14203d;
+  --color-ink: #dbeafe;
+  --color-muted: #a3b3d6;
+  --color-brand: #93c5fd;
+  --color-line: #1e3a8a;
+  --color-on-brand: #172554;
+  --color-dock: #1d4ed8;
   --color-dock-ink: #ffffff;
   --color-dock-active: #ffffff;
-  --color-dock-active-ink: #312e81;
+  --color-dock-active-ink: #1e3a8a;
 }
 
 :root[data-theme='dark'] [data-section='md-runner'] {
@@ -210,17 +210,17 @@
 }
 
 :root[data-theme='dark'] [data-section='history'] {
-  --color-canvas: #1f0a10;
-  --color-surface: #2e121a;
-  --color-ink: #ffe4e6;
-  --color-muted: #d4a5ad;
-  --color-brand: #fda4af;
-  --color-line: #5c1f2e;
-  --color-on-brand: #4c0519;
-  --color-dock: #be123c;
+  --color-canvas: #1f0a0a;
+  --color-surface: #2e1212;
+  --color-ink: #fee2e2;
+  --color-muted: #d4a5a5;
+  --color-brand: #fca5a5;
+  --color-line: #5c1f1f;
+  --color-on-brand: #450a0a;
+  --color-dock: #b91c1c;
   --color-dock-ink: #ffffff;
   --color-dock-active: #ffffff;
-  --color-dock-active-ink: #881337;
+  --color-dock-active-ink: #7f1d1d;
 }
 
 :root[data-theme='dark'] [data-section='art'] {
@@ -234,21 +234,21 @@
   --color-dock: #a21caf;
   --color-dock-ink: #ffffff;
   --color-dock-active: #ffffff;
-  --color-dock-active-ink: #701a75;
+  --color-dock-active-ink: #86198f;
 }
 
 :root[data-theme='dark'] [data-section='beerjoy'] {
-  --color-canvas: #1c1206;
-  --color-surface: #2b1d0b;
-  --color-ink: #fef3c7;
-  --color-muted: #d6b88a;
-  --color-brand: #fcd34d;
-  --color-line: #5f3f12;
-  --color-on-brand: #451a03;
-  --color-dock: #b45309;
+  --color-canvas: #1a1505;
+  --color-surface: #292009;
+  --color-ink: #fef9c3;
+  --color-muted: #d6c48a;
+  --color-brand: #fde047;
+  --color-line: #5f4b12;
+  --color-on-brand: #422006;
+  --color-dock: #a16207;
   --color-dock-ink: #ffffff;
   --color-dock-active: #ffffff;
-  --color-dock-active-ink: #78350f;
+  --color-dock-active-ink: #713f12;
 }
 
 :root[data-theme='dark'] [data-section='settings'] {

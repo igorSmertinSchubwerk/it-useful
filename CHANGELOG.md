@@ -43,8 +43,10 @@ release.
 - The editor toolbar stays in view below the header dock. Quote shows its name.
 - The dashboard shows one card per menu section, now also for the MD runner.
 - An MD runner file can hold 300,000 characters instead of 50,000.
-- The dashboard background is a stronger orange, and every card has the colour
-  of the top menu of its section.
+- Every dashboard card has the colour of the top menu of its section.
+- New section colours: graphite for the dashboard, blue for IT definitions,
+  dark red for History, a lighter purple for Art and gold for BeerJoy. The MD
+  runner keeps its teal.
 - The editor toolbar is a centred panel, rounded like the top menu.
 - Settings has no General card. The interface language is chosen in the top
   menu.
