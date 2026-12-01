@@ -271,6 +271,23 @@ characters, a `content` of at most 300,000 characters that may be empty, and
 
 An unknown `id` answers `404` with code `md_file_not_found`.
 
+## History article endpoints
+
+A history article has an `id`, `createdAt`, `updatedAt` and exactly one
+translation for each of `EN`, `DE` and `RU`. A translation has a `title` of
+1–255 characters and the Markdown texts `info` and `description`, each optional
+and at most 50,000 characters. A blank text is stored and returned as `null`.
+
+| Method and path | Body | Success |
+| --- | --- | --- |
+| `GET /api/history-articles` | – | `200` with `id`, `titles` by language and `updatedAt` per article. The texts are left out. |
+| `GET /api/history-articles/{id}` | – | `200` with the complete article, translations ordered `EN`, `DE`, `RU` |
+| `POST /api/history-articles` | `{ "translations": [{ "languageCode", "title", "info", "description" }] }` | `201` with the article and a `Location` header |
+| `PUT /api/history-articles/{id}` | as `POST` | `200` with the article |
+| `DELETE /api/history-articles/{id}` | – | `204` |
+
+An unknown `id` answers `404` with code `history_article_not_found`.
+
 ## Inline image endpoints
 
 Images placed inside a Markdown text, in a definition or an MD runner file. The
@@ -333,6 +350,7 @@ Stable codes currently include:
 | 409 | `last_admin` | The last confirmed admin cannot be disabled or demoted |
 | 404 | `element_not_found` | The element UUID does not exist |
 | 404 | `md_file_not_found` | The Markdown file UUID does not exist |
+| 404 | `history_article_not_found` | The history article UUID does not exist |
 | 404 | `image_not_found` | The image UUID does not exist |
 | 409 | `duplicate_slug` | Another element has the slug |
 | 409 | `duplicate_image_order` | The element already has an image at that order |
