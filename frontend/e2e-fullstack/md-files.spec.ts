@@ -67,7 +67,9 @@ test('stores a file above 50,000 characters and an image placed in its text', as
     'Uploaded: 1',
   )
   await page.getByRole('link', { name: 'Guide', exact: true }).click()
-  await expect(page.getByRole('columnheader', { name: 'A' })).toBeVisible()
+  await expect(
+    page.getByRole('columnheader', { name: 'A', exact: true }),
+  ).toBeVisible()
 
   await page
     .locator('[data-dock]')
@@ -90,7 +92,9 @@ test('stores a file above 50,000 characters and an image placed in its text', as
     'naturalWidth',
     1,
   )
-  await expect(page.getByRole('columnheader', { name: 'A' })).toBeVisible()
+  await expect(
+    page.getByRole('columnheader', { name: 'A', exact: true }),
+  ).toBeVisible()
 
   const [stored] = (await (await request.get('/api/md-files')).json()) as {
     id: string

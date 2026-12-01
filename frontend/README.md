@@ -271,8 +271,8 @@ normally. Editor tests must use a data router such as `createMemoryRouter`.
 
 ## Markdown texts
 
-Definitions and MD runner files share `SafeMarkdown` for reading and
-`RichTextEditor` for writing.
+Definitions, MD runner files and history articles share `SafeMarkdown` for
+reading and `RichTextEditor` for writing.
 
 - Pipe tables render as tables and survive editing.
 - The editor's **Image** button uploads a JPEG, PNG or WebP to
@@ -280,8 +280,12 @@ Definitions and MD runner files share `SafeMarkdown` for reading and
   image address on another server stays text, in the reader and in the editor.
 - An image takes 45 % of the text width, so two fit on a line. A click shows it
   on the whole screen.
-- The editor toolbar sticks 10 px below the header dock. `AppLayout` measures
-  the dock and publishes its lower edge as `--dock-bottom`.
+- The editor toolbar is a centred, rounded panel that sticks 10 px below the
+  header dock. `AppLayout` measures the dock and publishes its lower edge as
+  `--dock-bottom`.
+- Every heading gets an anchor from its text, in the GitHub form
+  (`## 2. All spells` becomes `#2-all-spells`), so a table of contents inside a
+  text can link to it.
 
 ## MD runner
 
@@ -299,6 +303,21 @@ The third tab stores Markdown files in the database through `/api/md-files`.
 
 Reading needs a signed-in account. Uploading, editing and deleting need the
 `ADMIN` role, as for definitions.
+
+## History
+
+The fourth tab stores articles through `/api/history-articles`. An article has
+a title, an info text and a description in English, German and Russian. The
+title is required in every language.
+
+- **Articles** (`/history`): a table with a language switch and a title search.
+- **Article** (`/history/:id`): the title band with the info text, and the
+  description in its own card when it has one.
+- **Editor** (`/history/new`, `/history/:id/edit`): language tabs and three
+  cards, built from the same parts as the definition form.
+
+Reading needs a signed-in account. Creating, editing and deleting need the
+admin role.
 
 ## Managing images
 

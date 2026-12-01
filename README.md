@@ -6,11 +6,11 @@ images in English, German, and Russian. Definitions and images can be created,
 changed, and deleted from the browser.
 
 The app is organized in sections. After sign-in, the dashboard shows one card
-per section with its key figures. The header has two tabs: Dashboard and IT
-definitions. The definition list has a New definition button next to its
-heading for admins. Settings shows its parts as cards on one page: General with
-the interface language, Accounts for admins on the server variant, and Change
-password on the server variant.
+per section with its key figures. The header has four tabs: Dashboard, IT
+definitions, MD runner and History. Admins create entries with the button in
+the dock at the bottom of each list. Settings shows its parts as cards on one
+page: Accounts for admins on the server variant, and Change password on the
+server variant.
 
 A floating dock at the top holds the tabs and, on its right, icons that switch
 between light and dark mode, change the interface language, open Settings, and

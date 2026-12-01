@@ -69,3 +69,32 @@ export interface MdFileWriteRequest {
   name: string
   content: string
 }
+
+export const historyArticleListSchema = z.object({
+  id: z.string(),
+  titles: z.partialRecord(languageCodeSchema, z.string()),
+  updatedAt: z.string(),
+})
+export const historyArticleDetailSchema = z.object({
+  id: z.string(),
+  translations: z.array(
+    z.object({
+      languageCode: languageCodeSchema,
+      title: z.string(),
+      info: z.string().nullable(),
+      description: z.string().nullable(),
+    }),
+  ),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+})
+export type HistoryArticleListItem = z.infer<typeof historyArticleListSchema>
+export type HistoryArticleDetail = z.infer<typeof historyArticleDetailSchema>
+export interface HistoryArticleWriteRequest {
+  translations: {
+    languageCode: LanguageCode
+    title: string
+    info: string
+    description: string
+  }[]
+}

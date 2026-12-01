@@ -3,8 +3,8 @@ import { expect, test } from '@playwright/test'
 import type { Locator, Page } from '@playwright/test'
 import { elementFixture } from '../src/test/elementFixture'
 
-const dashboardLight = 'rgb(255, 244, 234)'
-const dashboardDark = 'rgb(26, 20, 17)'
+const dashboardLight = 'rgb(254, 215, 170)'
+const dashboardDark = 'rgb(58, 28, 8)'
 const definitionsDark = 'rgb(17, 16, 41)'
 const settingsDark = 'rgb(17, 19, 21)'
 
@@ -13,6 +13,9 @@ test.beforeEach(async ({ page }) => {
     route.fulfill({ json: elementFixture }),
   )
   await page.route('**/api/md-files', (route) => route.fulfill({ json: [] }))
+  await page.route('**/api/history-articles', (route) =>
+    route.fulfill({ json: [] }),
+  )
   await page.route('**/api/elements', (route) =>
     route.fulfill({
       json: [
@@ -31,6 +34,7 @@ test.beforeEach(async ({ page }) => {
 function canvas(page: Page) {
   return page
     .locator('[data-section]')
+    .first()
     .evaluate((node) => getComputedStyle(node).backgroundColor)
 }
 
@@ -139,3 +143,40 @@ for (const theme of ['light', 'dark'] as const) {
     ).toBeGreaterThanOrEqual(3)
   })
 }
+
+test('dashboard cards take the dock colour of their own section', async ({
+  page,
+}) => {
+  await page.goto('/')
+  for (const [name, colour] of [
+    ['IT definitions', 'rgb(49, 46, 129)'],
+    ['MD runner', 'rgb(17, 94, 89)'],
+    ['History', 'rgb(136, 19, 55)'],
+  ]) {
+    const card = page.getByRole('region', { name, exact: true })
+    await expect(card).toHaveCSS('background-color', colour)
+    await expect(card).toHaveCSS('color', 'rgb(255, 255, 255)')
+  }
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+  await page.getByRole('button', { name: 'Dark mode' }).click()
+  await expect(
+    page.getByRole('region', { name: 'IT definitions', exact: true }),
+  ).toHaveCSS('background-color', 'rgb(67, 56, 202)')
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+})
+
+test('every button of the top menu and its panels shows the hand cursor', async ({
+  page,
+}) => {
+  await page.goto('/it-definitions')
+  for (const name of ['Dark mode', 'Interface language', 'Account'])
+    await expect(page.getByRole('button', { name, exact: true })).toHaveCSS(
+      'cursor',
+      'pointer',
+    )
+  await page.getByRole('button', { name: 'Interface language' }).click()
+  await expect(page.getByRole('button', { name: 'Deutsch' })).toHaveCSS(
+    'cursor',
+    'pointer',
+  )
+})

@@ -122,7 +122,7 @@ test('dashboard shows a card per section with definition count and latest change
   expect(document.title).toBe('Dashboard | IT Useful')
 })
 
-test('main menu has three tabs and the settings icon opens Settings', async () => {
+test('main menu has four tabs and the settings icon opens Settings', async () => {
   renderApp('/it-definitions')
   const main = await screen.findByRole('navigation', {
     name: 'Main navigation',
@@ -131,7 +131,7 @@ test('main menu has three tabs and the settings icon opens Settings', async () =
     within(main)
       .getAllByRole('link')
       .map((link) => link.textContent),
-  ).toEqual(['Dashboard', 'IT definitions', 'MD runner'])
+  ).toEqual(['Dashboard', 'IT definitions', 'MD runner', 'History'])
   expect(
     within(main).getByRole('link', { name: 'IT definitions' }),
   ).toHaveAttribute('aria-current', 'page')
@@ -143,13 +143,8 @@ test('main menu has three tabs and the settings icon opens Settings', async () =
     await screen.findByRole('heading', { level: 1, name: 'Settings' }),
   ).toBeVisible()
   expect(
-    within(screen.getByRole('main')).getByRole('combobox', {
-      name: 'Interface language',
-    }),
-  ).toHaveValue('en')
-  expect(
-    screen.getAllByRole('combobox', { name: 'Interface language' }),
-  ).toHaveLength(1)
+    screen.queryByRole('combobox', { name: 'Interface language' }),
+  ).toBeNull()
 })
 
 test('signing in opens the dashboard', async () => {
@@ -253,13 +248,16 @@ test.each(['/settings', '/settings/'])(
   },
 )
 
-test('a signed-in user on /settings/ sees one language selector', async () => {
+test('a signed-in user on /settings/ picks the language only in the top menu', async () => {
   renderApp('/settings/')
   expect(
     await screen.findByRole('heading', { level: 1, name: 'Settings' }),
   ).toBeVisible()
   expect(
-    screen.getAllByRole('combobox', { name: 'Interface language' }),
+    screen.queryByRole('combobox', { name: 'Interface language' }),
+  ).toBeNull()
+  expect(
+    screen.getAllByRole('button', { name: 'Interface language' }),
   ).toHaveLength(1)
 })
 
@@ -377,4 +375,33 @@ test('a signed-out user with an old definition link lands on the new address aft
   ).toBeVisible()
   const { pathname, search } = router.state.location
   expect(`${pathname}${search}`).toBe('/it-definitions/a%2Fb?language=DE')
+})
+
+test('dashboard has a History card and every card takes the colours of its section', async () => {
+  serveDefinitions()
+  server.use(
+    http.get('http://localhost/api/history-articles', () =>
+      HttpResponse.json([
+        { id: 'a', titles: { EN: 'Older' }, updatedAt: '2026-01-01T00:00:00Z' },
+        { id: 'b', titles: { EN: 'Newer' }, updatedAt: '2026-02-01T00:00:00Z' },
+      ]),
+    ),
+  )
+  renderApp('/')
+
+  const history = await screen.findByRole('region', { name: 'History' })
+  expect(await within(history).findByText('2 articles')).toBeVisible()
+  expect(
+    within(history)
+      .getAllByRole('listitem')
+      .map((item) => item.textContent),
+  ).toEqual(['Newer', 'Older'])
+  expect(
+    within(history).getByRole('link', { name: 'Open History' }),
+  ).toHaveAttribute('href', '/history')
+  expect(
+    ['IT definitions', 'MD runner', 'History'].map(
+      (name) => card(name).dataset.section,
+    ),
+  ).toEqual(['definitions', 'md-runner', 'history'])
 })

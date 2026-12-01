@@ -43,9 +43,19 @@ release.
 - The editor toolbar stays in view below the header dock. Quote shows its name.
 - The dashboard shows one card per menu section, now also for the MD runner.
 - An MD runner file can hold 300,000 characters instead of 50,000.
+- The dashboard background is a stronger orange, and every card has the colour
+  of the top menu of its section.
+- The editor toolbar is a centred panel with rounded corners.
+- Settings has no General card. The interface language is chosen in the top
+  menu.
 
 ### Added
 
+- History: a fourth tab with articles in English, German and Russian. An
+  article has a title, an info text and a description, with a list, a reading
+  view and an editor.
+- Headings in Markdown texts are link targets, so a table of contents inside a
+  text jumps to its heading.
 - Tables in Markdown texts render as tables and survive editing.
 - Images inside Markdown texts: the editor uploads them, two fit on a line, and
   a click shows one on the whole screen.
@@ -62,6 +72,7 @@ release.
 
 ### Fixed
 
+- Every button of the top menu and the bottom docks shows the hand cursor.
 - The header dock no longer shifts sideways between pages with and without a
   scrollbar.
 

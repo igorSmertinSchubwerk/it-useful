@@ -9,3 +9,9 @@ export const mdRunnerPath = '/md-runner'
 export function mdFilePath(id: string, edit = false) {
   return `${mdRunnerPath}/${encodeURIComponent(id)}${edit ? '/edit' : ''}`
 }
+
+export const historyPath = '/history'
+
+export function historyArticlePath(id: string, edit = false) {
+  return `${historyPath}/${encodeURIComponent(id)}${edit ? '/edit' : ''}`
+}

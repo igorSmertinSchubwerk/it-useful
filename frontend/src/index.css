@@ -15,9 +15,6 @@
   --color-dock-ink: #172033;
   --color-dock-active: #e2e8f0;
   --color-dock-active-ink: #172033;
-  --color-tile-1: #fb923c;
-  --color-tile-2: #2dd4bf;
-  --color-tile-ink: #1b1f3b;
 }
 
 /*
@@ -73,12 +70,12 @@
  * set because a section rule sits closer to the content than the root's.
  */
 [data-section='dashboard'] {
-  --color-canvas: #fff4ea;
+  --color-canvas: #fed7aa;
   --color-surface: #ffffff;
   --color-ink: #1b1f3b;
   --color-muted: #4b5068;
-  --color-brand: #c2410c;
-  --color-line: #fbd5b5;
+  --color-brand: #9a3412;
+  --color-line: #fdba74;
   --color-on-brand: #ffffff;
   --color-dock: #fb923c;
   --color-dock-ink: #1b1f3b;
@@ -114,6 +111,20 @@
   --color-dock-active-ink: #115e59;
 }
 
+[data-section='history'] {
+  --color-canvas: #fff1f2;
+  --color-surface: #ffffff;
+  --color-ink: #4c0519;
+  --color-muted: #6b4a52;
+  --color-brand: #be123c;
+  --color-line: #fecdd3;
+  --color-on-brand: #ffffff;
+  --color-dock: #881337;
+  --color-dock-ink: #ffffff;
+  --color-dock-active: #ffffff;
+  --color-dock-active-ink: #881337;
+}
+
 [data-section='settings'] {
   --color-canvas: #f3f4f6;
   --color-surface: #ffffff;
@@ -129,7 +140,7 @@
 }
 
 :root[data-theme='dark'] [data-section='dashboard'] {
-  --color-canvas: #1a1411;
+  --color-canvas: #3a1c08;
   --color-surface: #2a211b;
   --color-ink: #f5ede6;
   --color-muted: #c4b5a8;
@@ -170,6 +181,20 @@
   --color-dock-active-ink: #115e59;
 }
 
+:root[data-theme='dark'] [data-section='history'] {
+  --color-canvas: #1f0a10;
+  --color-surface: #2e121a;
+  --color-ink: #ffe4e6;
+  --color-muted: #d4a5ad;
+  --color-brand: #fda4af;
+  --color-line: #5c1f2e;
+  --color-on-brand: #4c0519;
+  --color-dock: #be123c;
+  --color-dock-ink: #ffffff;
+  --color-dock-active: #ffffff;
+  --color-dock-active-ink: #881337;
+}
+
 :root[data-theme='dark'] [data-section='settings'] {
   --color-canvas: #111315;
   --color-surface: #1c1f23;
@@ -190,16 +215,13 @@
  * on the plain surface again.
  */
 header :focus-visible,
+[data-tile] :focus-visible,
 [data-dock] :focus-visible {
   outline-color: var(--color-dock-ink);
 }
 
 header [role='region'] :focus-visible {
   outline-color: var(--color-brand);
-}
-
-[data-tile] :focus-visible {
-  outline-color: var(--color-tile-ink);
 }
 
 /*
@@ -232,6 +254,11 @@ header [role='region'] :focus-visible {
   font-size: 0.875rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
+}
+
+/* Every button of the top menu and the bottom docks shows the hand, like the links beside it. */
+:is(header, [data-dock]) button:enabled {
+  cursor: pointer;
 }
 
 /* Input/button boundaries need stronger contrast than decorative card borders. */

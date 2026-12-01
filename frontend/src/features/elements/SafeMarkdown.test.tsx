@@ -95,3 +95,17 @@ test('an image path outside the upload store stays text', () => {
   )
   expect(container.querySelector('img')).toBeNull()
 })
+test('gives headings anchors so a contents link can reach them', () => {
+  render(
+    <SafeMarkdown>
+      {'[Go](#2-all-spells)\n\n## 2. All spells\n\n## 2. All spells'}
+    </SafeMarkdown>,
+  )
+  const [first, second] = screen.getAllByRole('heading')
+  expect(first).toHaveAttribute('id', '2-all-spells')
+  expect(second).toHaveAttribute('id', '2-all-spells-1')
+  expect(screen.getByRole('link', { name: 'Go' })).toHaveAttribute(
+    'href',
+    '#2-all-spells',
+  )
+})

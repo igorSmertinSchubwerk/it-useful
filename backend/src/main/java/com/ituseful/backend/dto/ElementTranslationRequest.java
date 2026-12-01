@@ -10,5 +10,5 @@ public record ElementTranslationRequest(
 		@NotBlank @Size(max = 255) String title,
 		@NotBlank @Size(max = 50_000) String content,
 		@Size(max = 50_000) String examples
-) {
+) implements LanguageTagged {
 }

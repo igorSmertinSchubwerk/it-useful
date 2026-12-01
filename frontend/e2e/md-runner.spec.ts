@@ -279,6 +279,18 @@ test('editor toolbar sticks 10 px below the header dock and inserts an uploaded 
     .evaluate((node) => node.getBoundingClientRect().bottom)
   const toolbarTop = (await toolbar.boundingBox())!.y
   expect(Math.abs(toolbarTop - dockBottom - 10)).toBeLessThanOrEqual(1)
+  // The stuck toolbar is a rounded panel in the middle of the editor.
+  const panel = toolbar.locator('xpath=..')
+  for (const corner of ['top-left', 'top-right', 'bottom-left', 'bottom-right'])
+    await expect(panel).toHaveCSS(`border-${corner}-radius`, '16px')
+  const panelBox = (await panel.boundingBox())!
+  const frameBox = (await panel.locator('xpath=..').boundingBox())!
+  expect(panelBox.width).toBeLessThan(frameBox.width - 40)
+  expect(
+    Math.abs(
+      panelBox.x + panelBox.width / 2 - (frameBox.x + frameBox.width / 2),
+    ),
+  ).toBeLessThanOrEqual(1)
   await expect(page.getByRole('button', { name: 'Quote' })).toHaveText('Quote')
 
   await editor.getByText('Line 60', { exact: true }).click()
@@ -295,4 +307,40 @@ test('editor toolbar sticks 10 px below the header dock and inserts an uploaded 
     `Line 60![rack photo](${imageA})`,
   )
   await expect(page.getByRole('img', { name: 'rack photo' })).toBeVisible()
+})
+
+test('a contents link in a file jumps to its heading below the top menu', async ({
+  page,
+}) => {
+  await serve(page, [
+    {
+      id: 'guide-id',
+      name: 'Guide',
+      content: [
+        '1. [Talents: how the system works](#1-talents-how-the-system-works)',
+        ...Array.from({ length: 60 }, (_, index) => `Line ${index}`),
+        '## 1. Talents: how the system works',
+        ...Array.from({ length: 60 }, (_, index) => `After ${index}`),
+      ].join('\n\n'),
+    },
+  ])
+  await page.setViewportSize({ width: 1280, height: 720 })
+  await page.goto('/md-runner/guide-id')
+  const heading = page.getByRole('heading', {
+    name: '1. Talents: how the system works',
+  })
+  await expect(heading).not.toBeInViewport()
+  await page
+    .getByRole('link', { name: 'Talents: how the system works' })
+    .click()
+  await expect(heading).toBeInViewport()
+  await expect(page).toHaveURL(
+    /\/md-runner\/guide-id#1-talents-how-the-system-works$/,
+  )
+  const dockBottom = await page
+    .locator('header > div')
+    .first()
+    .evaluate((node) => node.getBoundingClientRect().bottom)
+  expect((await heading.boundingBox())!.y).toBeGreaterThanOrEqual(dockBottom)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('MD file')
 })

@@ -222,12 +222,12 @@ export function RichTextEditor({
     <div
       className={`mt-2 rounded-xl border bg-surface focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-brand ${invalid ? 'border-red-800' : 'border-control'} ${disabled ? 'opacity-70' : ''}`}
     >
-      <div className="sticky top-[calc(var(--dock-bottom,0px)+10px)] z-10 rounded-t-[11px] bg-canvas shadow-sm">
+      <div className="sticky top-[calc(var(--dock-bottom,0px)+10px)] z-10 mx-auto mt-2 w-fit max-w-[calc(100%-1rem)] rounded-2xl border border-line bg-canvas shadow-md">
         <div
           role="toolbar"
           aria-label={t.formatToolbar}
           aria-controls={id}
-          className="flex flex-wrap items-center gap-1 rounded-t-[11px] border-b border-line p-1.5"
+          className="flex flex-wrap items-center justify-center gap-1 p-1.5"
         >
           <select
             disabled={disabled}
@@ -328,7 +328,7 @@ export function RichTextEditor({
           </label>
         </div>
         {link !== null && (
-          <div className="flex flex-wrap items-center gap-2 border-b border-line bg-canvas p-2">
+          <div className="flex flex-wrap items-center gap-2 border-t border-line p-2">
             <input
               type="url"
               autoFocus
@@ -367,7 +367,7 @@ export function RichTextEditor({
           </div>
         )}
         {image.error !== undefined && (
-          <p role="alert" className="border-b border-line p-2 text-red-800">
+          <p role="alert" className="border-t border-line p-2 text-red-800">
             {localizeApiError(image.error, language).message}
           </p>
         )}

@@ -7,6 +7,9 @@ import { elementFixture } from './elementFixture'
 export const server = setupServer(
   http.get('http://localhost/api/elements', () => HttpResponse.json([])),
   http.get('http://localhost/api/md-files', () => HttpResponse.json([])),
+  http.get('http://localhost/api/history-articles', () =>
+    HttpResponse.json([]),
+  ),
   http.get('http://localhost/api/elements/:id', ({ params }) =>
     HttpResponse.json({ ...elementFixture, id: params.id }),
   ),

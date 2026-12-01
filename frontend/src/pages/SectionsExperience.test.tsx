@@ -45,7 +45,7 @@ function names(elements: HTMLElement[]) {
 }
 
 test.each(['/it-definitions', '/it-definitions/new', '/settings'])(
-  '%s has only the main menu, with Dashboard, IT definitions and MD runner',
+  '%s has only the main menu, with Dashboard, IT definitions, MD runner and History',
   async (path) => {
     renderApp(path)
     const main = await screen.findByRole('navigation', {
@@ -55,6 +55,7 @@ test.each(['/it-definitions', '/it-definitions/new', '/settings'])(
       'Dashboard',
       'IT definitions',
       'MD runner',
+      'History',
     ])
     expect(names(screen.getAllByRole('navigation'))).toEqual([
       'Main navigation',
@@ -72,7 +73,7 @@ test('New definition is one button in the bottom dock and keeps the list filters
   expect(create[0].parentElement).toHaveAttribute('data-dock')
 })
 
-test('an admin on the server variant sees General, Accounts, and Change password as cards', async () => {
+test('an admin on the server variant sees Accounts and Change password as cards', async () => {
   renderApp('/settings', 'ADMIN')
 
   expect(
@@ -80,7 +81,6 @@ test('an admin on the server variant sees General, Accounts, and Change password
   ).toBeVisible()
   const main = screen.getByRole('main')
   expect(names(within(main).getAllByRole('region'))).toEqual([
-    'General',
     'Accounts',
     'Change password',
   ])
@@ -92,20 +92,18 @@ test('an admin on the server variant sees General, Accounts, and Change password
   expect(within(password).getByLabelText('Current password')).toBeVisible()
 })
 
-test('a user on the server variant sees General and Change password', async () => {
+test('a user on the server variant sees only Change password', async () => {
   renderApp('/settings', 'USER')
   await screen.findByRole('heading', { level: 1, name: 'Settings' })
   expect(
     names(within(screen.getByRole('main')).getAllByRole('region')),
-  ).toEqual(['General', 'Change password'])
+  ).toEqual(['Change password'])
 })
 
-test('local mode shows only the General card', async () => {
+test('local mode shows no settings cards', async () => {
   renderApp('/settings')
   await screen.findByRole('heading', { level: 1, name: 'Settings' })
-  expect(
-    names(within(screen.getByRole('main')).getAllByRole('region')),
-  ).toEqual(['General'])
+  expect(within(screen.getByRole('main')).queryAllByRole('region')).toEqual([])
 })
 
 test.each([

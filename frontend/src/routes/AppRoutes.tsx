@@ -8,6 +8,9 @@ import { ElementDetailPage } from '../pages/ElementDetailPage'
 import { MdFileListPage } from '../pages/MdFileListPage'
 import { MdFileReaderPage } from '../pages/MdFileReaderPage'
 import { MdFileEditorPage } from '../pages/MdFileEditorPage'
+import { HistoryListPage } from '../pages/HistoryListPage'
+import { HistoryArticlePage } from '../pages/HistoryArticlePage'
+import { HistoryEditorPage } from '../pages/HistoryEditorPage'
 import { NotFoundPage } from '../pages/NotFoundPage'
 import { SignInPage } from '../pages/SignInPage'
 import { AcceptInvitationPage } from '../pages/AcceptInvitationPage'
@@ -83,6 +86,24 @@ export function AppRoutes() {
             element={
               <AdminOnly>
                 <MdFileEditorPage mode="edit" />
+              </AdminOnly>
+            }
+          />
+          <Route path="history" element={<HistoryListPage />} />
+          <Route
+            path="history/new"
+            element={
+              <AdminOnly>
+                <HistoryEditorPage mode="create" />
+              </AdminOnly>
+            }
+          />
+          <Route path="history/:id" element={<HistoryArticlePage />} />
+          <Route
+            path="history/:id/edit"
+            element={
+              <AdminOnly>
+                <HistoryEditorPage mode="edit" />
               </AdminOnly>
             }
           />

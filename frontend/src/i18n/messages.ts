@@ -6,6 +6,7 @@ import { authMessages } from './authMessages'
 import { accountMessages } from './accountMessages'
 import { dashboardMessages } from './dashboardMessages'
 import { mdMessages } from './mdMessages'
+import { historyMessages } from './historyMessages'
 export type UiLanguage = 'en' | 'de' | 'ru'
 
 const en = {
@@ -17,6 +18,7 @@ const en = {
   ...accountMessages.en,
   ...dashboardMessages.en,
   ...mdMessages.en,
+  ...historyMessages.en,
   skip: 'Skip to content',
   nav: 'Main navigation',
   definitions: 'Definitions',
@@ -24,7 +26,6 @@ const en = {
   detail: 'Definition details',
   edit: 'Edit definition',
   uiLanguage: 'Interface language',
-  languageHint: 'Changes interface labels only, not definition content.',
   footer: 'IT knowledge in English, German, and Russian.',
   homeTitle: 'A home for your IT knowledge',
   homeIntro:
@@ -52,6 +53,7 @@ const en = {
   errorElementMissing: 'This definition was not found.',
   errorImageMissing: 'This image was not found.',
   errorMdFileMissing: 'This file was not found.',
+  errorHistoryArticleMissing: 'This article was not found.',
   errorImage: 'Choose a valid JPEG, PNG, or WebP image.',
   errorSlug: 'Another definition already uses this title.',
   errorOrder: 'This image position is already in use.',
@@ -79,6 +81,7 @@ export const messages: Record<UiLanguage, Messages> = {
     ...accountMessages.de,
     ...dashboardMessages.de,
     ...mdMessages.de,
+    ...historyMessages.de,
     skip: 'Zum Inhalt springen',
     nav: 'Hauptnavigation',
     definitions: 'Begriffe',
@@ -86,8 +89,6 @@ export const messages: Record<UiLanguage, Messages> = {
     detail: 'Begriffsdetails',
     edit: 'Begriff bearbeiten',
     uiLanguage: 'Sprache der Oberfläche',
-    languageHint:
-      'Ändert nur die Beschriftungen der Oberfläche, nicht die Begriffsinhalte.',
     footer: 'IT-Wissen auf Englisch, Deutsch und Russisch.',
     homeTitle: 'Ein Ort für dein IT-Wissen',
     homeIntro:
@@ -116,6 +117,7 @@ export const messages: Record<UiLanguage, Messages> = {
     errorElementMissing: 'Dieser Begriff wurde nicht gefunden.',
     errorImageMissing: 'Dieses Bild wurde nicht gefunden.',
     errorMdFileMissing: 'Diese Datei wurde nicht gefunden.',
+    errorHistoryArticleMissing: 'Dieser Artikel wurde nicht gefunden.',
     errorImage: 'Wähle ein gültiges JPEG-, PNG- oder WebP-Bild.',
     errorSlug: 'Eine andere Definition verwendet diesen Titel bereits.',
     errorOrder: 'Diese Bildposition wird bereits verwendet.',
@@ -141,6 +143,7 @@ export const messages: Record<UiLanguage, Messages> = {
     ...accountMessages.ru,
     ...dashboardMessages.ru,
     ...mdMessages.ru,
+    ...historyMessages.ru,
     skip: 'Перейти к содержимому',
     nav: 'Основная навигация',
     definitions: 'Термины',
@@ -148,7 +151,6 @@ export const messages: Record<UiLanguage, Messages> = {
     detail: 'Подробности термина',
     edit: 'Редактировать термин',
     uiLanguage: 'Язык интерфейса',
-    languageHint: 'Меняет только подписи интерфейса, а не содержимое терминов.',
     footer: 'Знания об ИТ на английском, немецком и русском языках.',
     homeTitle: 'Место для твоих знаний об ИТ',
     homeIntro:
@@ -176,6 +178,7 @@ export const messages: Record<UiLanguage, Messages> = {
     errorElementMissing: 'Этот термин не найден.',
     errorImageMissing: 'Это изображение не найдено.',
     errorMdFileMissing: 'Этот файл не найден.',
+    errorHistoryArticleMissing: 'Эта статья не найдена.',
     errorImage: 'Выбери корректное изображение JPEG, PNG или WebP.',
     errorSlug: 'Этот заголовок уже используется другим определением.',
     errorOrder: 'Эта позиция изображения уже занята.',
