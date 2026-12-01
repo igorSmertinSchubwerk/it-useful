@@ -1,6 +1,6 @@
 # Backup and restore
 
-IT Useful stores one logical dataset in two places: PostgreSQL contains
+Magpie stores one logical dataset in two places: PostgreSQL contains
 definitions, translations, image metadata, and image order; the upload volume
 contains the corresponding image bytes. A useful backup must contain both.
 

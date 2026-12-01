@@ -96,7 +96,7 @@ class LinkEmailDeliveryIntegrationTests {
 
 		String message = onlyMessageTo("new.person@example.com");
 		assertThat(JsonPath.<String>read(message, "$.From.Address")).isEqualTo("it-useful@mail.test");
-		assertThat(JsonPath.<String>read(message, "$.Subject")).contains("IT Useful");
+		assertThat(JsonPath.<String>read(message, "$.Subject")).contains("Magpie");
 		assertThat(JsonPath.<String>read(message, "$.Text"))
 				.contains(field(result, "$.link"))
 				.contains("Einladung")

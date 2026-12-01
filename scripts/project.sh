@@ -87,7 +87,7 @@ case "${command_name}" in
     ensure_environment
     docker compose up --build --detach --wait
     frontend_endpoint="$(docker compose port frontend 8080)"
-    echo "IT Useful is available at http://${frontend_endpoint}"
+    echo "Magpie is available at http://${frontend_endpoint}"
     ;;
   stop)
     docker compose down

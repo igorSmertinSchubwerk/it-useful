@@ -25,6 +25,7 @@ import {
   pillButtonClass,
 } from '../elements/formStyles'
 import { validateImageFile } from '../elements/imageValidation'
+import { useCropImage } from '../images/cropContext'
 import { inlineImagePath, uploadInlineImage } from '../elements/inlineImages'
 import { LanguageSwitch } from '../elements/LanguageSwitch'
 import { parseContentLanguage } from '../elements/list'
@@ -106,6 +107,7 @@ export function BeerForm({
   headerSlot: HTMLElement | null
 }) {
   const { t, language } = useI18n()
+  const cropImage = useCropImage()
   const [params] = useSearchParams()
   const navigate = useNavigate()
   const client = useQueryClient()
@@ -149,9 +151,12 @@ export function BeerForm({
   async function addImage(file: File) {
     const invalid = validateImageFile(file)
     if (invalid) return setUpload({ busy: false, problem: t[invalid] })
+    // The card shows three wide and four high, so that is the first proposal.
+    const picked = await cropImage(file, { aspect: 3 / 4 })
+    if (!picked) return
     setUpload({ busy: true })
     try {
-      const name = (await uploadInlineImage(file)).split('/').pop()!
+      const name = (await uploadInlineImage(picked)).split('/').pop()!
       setFileNames((known) => ({
         ...known,
         [name]: file.name.replace(/\.[^.]*$/, ''),

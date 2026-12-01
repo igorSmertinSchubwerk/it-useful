@@ -8,7 +8,7 @@ export function useRouteAccessibility() {
   const previousPath = useRef(pathname)
   useLayoutEffect(() => {
     const heading = document.querySelector<HTMLElement>('main h1')
-    document.title = `${heading?.textContent ?? 'Page'} | IT Useful`
+    document.title = `${heading?.textContent ?? 'Page'} | Magpie`
     if (previousPath.current !== pathname) {
       heading?.setAttribute('tabindex', '-1')
       heading?.focus()

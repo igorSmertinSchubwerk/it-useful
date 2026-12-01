@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { AppRoutes } from './routes/AppRoutes'
 import { I18nProvider } from './i18n/I18nProvider'
 import { AuthProvider } from './features/auth/AuthProvider'
+import { CropProvider } from './features/images/CropProvider'
 
 export default function App({
   authenticationEnabled,
@@ -14,7 +15,9 @@ export default function App({
     <QueryClientProvider client={queryClient}>
       <I18nProvider>
         <AuthProvider enabled={authenticationEnabled}>
-          <AppRoutes />
+          <CropProvider>
+            <AppRoutes />
+          </CropProvider>
         </AuthProvider>
       </I18nProvider>
     </QueryClientProvider>

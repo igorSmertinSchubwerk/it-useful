@@ -26,7 +26,7 @@ public final class LinkMailer {
 
 	public void send(LinkEmail email) {
 		SimpleMailMessage message = new SimpleMailMessage();
-		message.setFrom("IT Useful <" + from + ">");
+		message.setFrom("Magpie <" + from + ">");
 		message.setTo(email.to());
 		message.setSubject(email.subject());
 		message.setText(email.text());

@@ -10,6 +10,7 @@ import { Markdown } from '@tiptap/markdown'
 import { ImageIcon, LinkIcon } from '../../components/icons'
 import { localizeApiError } from '../../i18n/errors'
 import { isInlineImagePath, uploadInlineImage } from './inlineImages'
+import { useCropImage } from '../images/cropContext'
 import { useI18n } from '../../i18n/context'
 import type { MessageKey } from '../../i18n/messages'
 
@@ -150,6 +151,7 @@ export function RichTextEditor({
   ref?: Ref<RichTextHandle>
 }) {
   const { t, language } = useI18n()
+  const cropImage = useCropImage()
   const reported = useRef(value)
   const [link, setLink] = useState<string | null>(null)
   const [image, setImage] = useState<{ busy: boolean; error?: unknown }>({
@@ -382,9 +384,11 @@ export function RichTextEditor({
   )
 
   async function insertImage(file: File) {
+    const picked = await cropImage(file)
+    if (!picked) return
     setImage({ busy: true })
     try {
-      const src = await uploadInlineImage(file)
+      const src = await uploadInlineImage(picked)
       const alt = file.name.replace(/\.[^.]*$/, '')
       editor.chain().focus().setImage({ src, alt }).run()
       setImage({ busy: false })

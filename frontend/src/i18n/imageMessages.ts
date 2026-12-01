@@ -1,4 +1,12 @@
 const en = {
+  cropTitle: 'Choose the part to show',
+  cropHint:
+    'Drag on the image to mark the part to show. Without a mark the whole image is used.',
+  cropArea: 'Marked part. Move or resize it with the arrow keys.',
+  cropWhole: 'Whole image',
+  cropUse: 'Use image',
+  cropFailed:
+    'The image could not be cut. Use the whole image or choose another one.',
   imageManager: 'Manage images',
   imageImmediate:
     'Image changes are saved immediately and shared by all languages. Canceling the text form does not undo them.',
@@ -31,6 +39,15 @@ const en = {
   imagePreview: 'Selected image preview',
 }
 const de = {
+  cropTitle: 'Bildausschnitt wählen',
+  cropHint:
+    'Ziehe auf dem Bild, um den sichtbaren Ausschnitt zu markieren. Ohne Markierung wird das ganze Bild verwendet.',
+  cropArea:
+    'Markierter Ausschnitt. Mit den Pfeiltasten verschieben oder in der Größe ändern.',
+  cropWhole: 'Ganzes Bild',
+  cropUse: 'Bild verwenden',
+  cropFailed:
+    'Das Bild konnte nicht zugeschnitten werden. Verwende das ganze Bild oder wähle ein anderes.',
   imageManager: 'Bilder verwalten',
   imageImmediate:
     'Bildänderungen werden sofort gespeichert und gelten für alle Sprachen. Das Abbrechen des Textformulars macht sie nicht rückgängig.',
@@ -64,6 +81,15 @@ const de = {
   imagePreview: 'Vorschau des ausgewählten Bildes',
 } satisfies Record<keyof typeof en, string>
 const ru = {
+  cropTitle: 'Выберите часть изображения',
+  cropHint:
+    'Проведите по изображению, чтобы отметить видимую часть. Без отметки используется всё изображение.',
+  cropArea:
+    'Отмеченная часть. Перемещайте её и меняйте размер клавишами со стрелками.',
+  cropWhole: 'Всё изображение',
+  cropUse: 'Использовать изображение',
+  cropFailed:
+    'Не удалось обрезать изображение. Используйте всё изображение или выберите другое.',
   imageManager: 'Управление изображениями',
   imageImmediate:
     'Изменения изображений сохраняются сразу для всех языков. Отмена текстовой формы не отменяет их.',

@@ -24,6 +24,7 @@ import {
   pillButtonClass,
 } from '../elements/formStyles'
 import { validateImageFile } from '../elements/imageValidation'
+import { useCropImage } from '../images/cropContext'
 import { inlineImagePath, uploadInlineImage } from '../elements/inlineImages'
 import { LanguageSwitch } from '../elements/LanguageSwitch'
 import { parseContentLanguage } from '../elements/list'
@@ -88,6 +89,7 @@ export function ArtPictureForm({
   headerSlot: HTMLElement | null
 }) {
   const { t, language } = useI18n()
+  const cropImage = useCropImage()
   const [params] = useSearchParams()
   const navigate = useNavigate()
   const client = useQueryClient()
@@ -131,9 +133,11 @@ export function ArtPictureForm({
   async function chooseImage(file: File) {
     const invalid = validateImageFile(file)
     if (invalid) return setUpload({ busy: false, problem: t[invalid] })
+    const picked = await cropImage(file)
+    if (!picked) return
     setUpload({ busy: true })
     try {
-      const address = await uploadInlineImage(file)
+      const address = await uploadInlineImage(picked)
       setValue('imageName', address.split('/').pop()!, {
         shouldDirty: true,
         shouldValidate: true,

@@ -378,6 +378,12 @@ test('a new definition keeps at most five images and uploads them after saving',
     screen.getByLabelText('Add images'),
     [1, 2, 3, 4, 5, 6].map(picture),
   )
+  // Each image that still fits asks once which part to show.
+  for (const name of ['p1.png', 'p2.png', 'p3.png', 'p4.png', 'p5.png']) {
+    const dialog = await screen.findByRole('dialog')
+    await within(dialog).findByRole('img', { name })
+    await user.click(within(dialog).getByRole('button', { name: 'Use image' }))
+  }
   expect(await screen.findAllByRole('img')).toHaveLength(5)
   expect(screen.getByRole('alert')).toHaveTextContent('Only 5 images fit.')
   await user.click(screen.getByRole('button', { name: 'Remove image: p2.png' }))

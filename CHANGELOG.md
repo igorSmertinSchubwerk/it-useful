@@ -1,6 +1,6 @@
 # Changelog
 
-This file records user-visible changes and known limitations for each IT Useful
+This file records user-visible changes and known limitations for each Magpie
 release.
 
 ## [Unreleased]
@@ -43,7 +43,11 @@ release.
 - The editor toolbar stays in view below the header dock. Quote shows its name.
 - The dashboard shows one card per menu section, now also for the MD runner.
 - An MD runner file can hold 300,000 characters instead of 50,000.
-- Every dashboard card has the colour of the top menu of its section.
+- The application is called Magpie instead of IT Useful, in the menu, the
+  browser title, the texts and the emails. Technical names such as the
+  database and the session cookie keep their old form.
+- A dashboard card is a pale tint of its section colour with dark text. The
+  section colour stays on the title and the button.
 - New section colours: graphite for the dashboard, blue for IT definitions,
   dark red for History, a lighter purple for Art and gold for BeerJoy. The MD
   runner keeps its teal.
@@ -60,6 +64,9 @@ release.
 
 ### Added
 
+- Every image upload first asks which part of the image to show. Without a
+  mark the whole image is used. A beer image starts with a mark in the shape
+  of its card.
 - BeerJoy: a sixth tab with beer cards in English, German and Russian. A beer
   has up to five images, a brand, name, sort, kind, countries, strength,
   sugar-free flag and rating. 48 beers are imported, most of them with a

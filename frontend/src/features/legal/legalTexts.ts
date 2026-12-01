@@ -93,7 +93,7 @@ export const privacyPolicy: { de: LegalSection[]; en: LegalSection[] } = {
     {
       heading: '2. Worum es geht',
       paragraphs: [
-        'IT Useful ist eine Wissensdatenbank für eingeladene Personen. Ohne Anmeldung sind nur die Anmeldung, das Impressum und diese Datenschutzerklärung erreichbar. Wir verwenden keine Analyse- oder Werbedienste, keine Tracking-Cookies und laden keine Inhalte von Drittanbietern.',
+        'Magpie ist eine Wissensdatenbank für eingeladene Personen. Ohne Anmeldung sind nur die Anmeldung, das Impressum und diese Datenschutzerklärung erreichbar. Wir verwenden keine Analyse- oder Werbedienste, keine Tracking-Cookies und laden keine Inhalte von Drittanbietern.',
       ],
     },
     {
@@ -153,7 +153,7 @@ export const privacyPolicy: { de: LegalSection[]; en: LegalSection[] } = {
     {
       heading: '2. What this is about',
       paragraphs: [
-        'IT Useful is a knowledge base for invited people. Without signing in, only the sign-in page, the legal notice, and this privacy policy are available. We use no analytics or advertising services, no tracking cookies, and no third-party content.',
+        'Magpie is a knowledge base for invited people. Without signing in, only the sign-in page, the legal notice, and this privacy policy are available. We use no analytics or advertising services, no tracking cookies, and no third-party content.',
       ],
     },
     {

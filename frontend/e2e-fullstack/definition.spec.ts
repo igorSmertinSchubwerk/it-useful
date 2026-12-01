@@ -56,6 +56,7 @@ test('create, translate, edit, upload, reload and delete through the real API', 
       'base64',
     ),
   })
+  await page.getByRole('button', { name: 'Use image' }).click()
   await page.locator('#upload-alt').fill('Full stack diagram')
   await page.getByRole('button', { name: 'Upload image', exact: true }).click()
   await expect(

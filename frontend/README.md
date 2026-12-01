@@ -1,4 +1,4 @@
-# IT Useful frontend
+# Magpie frontend
 
 React and TypeScript with Vite and Tailwind CSS. Run commands inside WSL
 using the Node.js 26 version selected by the root `.nvmrc`.
@@ -355,6 +355,20 @@ country in English, German and Russian.
 
 Reading needs a signed-in account. Creating, editing and deleting need the
 admin role.
+
+## Choosing the part of an image
+
+Every place that takes an image first opens a dialog that asks which part to
+show: the gallery and the text editor of a definition, History and MD runner
+texts, the Art picture and the BeerJoy images. A drag on the image marks the
+part, and the mark moves and resizes with the mouse, touch and the arrow keys.
+Without a mark the file is uploaded unchanged. With one, the browser cuts the
+part out in the image's own resolution and type and uploads that. A beer image
+starts with a mark three wide and four high, the shape of its card.
+
+`CropProvider` in `App` shows the dialog, and a form asks through
+`useCropImage`. The dialog uses `react-image-crop`. A file the browser cannot
+display passes on unchanged, so the form that asked reports it as before.
 
 ## Managing images
 

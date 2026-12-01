@@ -20,5 +20,5 @@ test.each([
   expect(
     screen.getByRole('navigation', { name: 'Main navigation' }),
   ).toBeVisible()
-  expect(document.title).toBe(`${heading} | IT Useful`)
+  expect(document.title).toBe(`${heading} | Magpie`)
 })

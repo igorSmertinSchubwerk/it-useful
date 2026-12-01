@@ -145,7 +145,7 @@ class ElementControllerIntegrationTests {
 	void exposesTheCompleteOpenApiContractAndSwaggerUi() throws Exception {
 		mockMvc.perform(get("/v3/api-docs"))
 				.andExpect(status().isOk())
-				.andExpect(jsonPath("$.info.title").value("IT Useful API"))
+				.andExpect(jsonPath("$.info.title").value("Magpie API"))
 				.andExpect(jsonPath("$.paths['/api/elements']").exists())
 				.andExpect(jsonPath("$.paths['/api/elements/{id}']").exists())
 				.andExpect(jsonPath("$.paths['/api/elements/{elementId}/images']").exists())

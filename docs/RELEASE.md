@@ -40,7 +40,7 @@ annotated tag on the checked-out `main` commit:
 
 ```bash
 git tag --list v0.1.0
-git tag -a v0.1.0 -m "IT Useful 0.1.0"
+git tag -a v0.1.0 -m "Magpie 0.1.0"
 git push origin v0.1.0
 ```
 

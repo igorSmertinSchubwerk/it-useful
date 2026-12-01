@@ -37,7 +37,7 @@ export const accountMessages = {
       'Your account is ready. Sign in with your email address and password.',
     waitingForConfirmation: 'Waiting for confirmation',
     waitingForConfirmationText:
-      'An admin must confirm your account before you can use IT Useful.',
+      'An admin must confirm your account before you can use Magpie.',
     checkAgain: 'Check again',
     makeAdmin: 'Make admin',
     makeUser: 'Make user',
@@ -114,7 +114,7 @@ export const accountMessages = {
       'Dein Konto ist bereit. Melde dich mit deiner E-Mail-Adresse und deinem Passwort an.',
     waitingForConfirmation: 'Wartet auf Bestätigung',
     waitingForConfirmationText:
-      'Ein Admin muss dein Konto bestätigen, bevor du IT Useful verwenden kannst.',
+      'Ein Admin muss dein Konto bestätigen, bevor du Magpie verwenden kannst.',
     checkAgain: 'Erneut prüfen',
     makeAdmin: 'Zum Admin machen',
     makeUser: 'Zum Benutzer machen',
@@ -192,7 +192,7 @@ export const accountMessages = {
       'Учётная запись готова. Войди с адресом электронной почты и паролем.',
     waitingForConfirmation: 'Ожидает подтверждения',
     waitingForConfirmationText:
-      'Админ должен подтвердить учётную запись, прежде чем ты сможешь пользоваться IT Useful.',
+      'Админ должен подтвердить учётную запись, прежде чем ты сможешь пользоваться Magpie.',
     checkAgain: 'Проверить снова',
     makeAdmin: 'Сделать админом',
     makeUser: 'Сделать пользователем',

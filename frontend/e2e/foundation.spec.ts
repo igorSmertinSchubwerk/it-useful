@@ -14,7 +14,7 @@ test('renders the foundation without console errors or detected accessibility vi
     if (message.type() === 'error') errors.push(message.text())
   })
   await page.goto('/it-definitions')
-  await expect(page).toHaveTitle('A home for your IT knowledge | IT Useful')
+  await expect(page).toHaveTitle('A home for your IT knowledge | Magpie')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await expect(
     page.getByText('No definitions yet.', { exact: true }),

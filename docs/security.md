@@ -2,7 +2,7 @@
 
 ## Local mode: loopback-only, without authentication
 
-In local mode, IT Useful is a single-user application for a trusted local computer.
+In local mode, Magpie is a single-user application for a trusted local computer.
 There are no accounts, sessions, roles, API keys, or authorization checks. Every
 client that can connect to the backend can read, create, change, and permanently
 delete definitions and images. This is a deliberate MVP decision, not an
