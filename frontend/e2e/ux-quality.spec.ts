@@ -28,6 +28,9 @@ const fixture = {
 
 test.beforeEach(async ({ page }) => {
   await page.route('**/api/md-files', (route) => route.fulfill({ json: [] }))
+  await page.route('**/api/history-articles', (route) =>
+    route.fulfill({ json: [] }),
+  )
   await page.route('**/api/elements', (route) =>
     route.fulfill({
       json: [

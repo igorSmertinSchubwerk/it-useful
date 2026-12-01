@@ -10,15 +10,18 @@ const names: Record<LanguageCode, string> = {
 export function ContentLanguageSwitch({
   value,
   onChange,
+  label,
 }: {
   value: LanguageCode
+  /** What the switch changes, when it is not the language of a definition. */
+  label?: string
   onChange: (code: LanguageCode) => void
 }) {
   const { t } = useI18n()
   return (
     <div
       role="radiogroup"
-      aria-label={t.contentLanguage}
+      aria-label={label ?? t.contentLanguage}
       className="inline-flex shrink-0 rounded-full border border-line bg-canvas p-1"
     >
       {(Object.keys(names) as LanguageCode[]).map((code) => (

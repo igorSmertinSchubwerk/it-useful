@@ -33,6 +33,7 @@ import { definitionsPath, elementPath } from '../../utils/paths'
 import { elementsApi, elementKeys, useElements } from './queries'
 import { parseContentLanguage } from './list'
 import { UnsavedChanges } from './UnsavedChanges'
+import { LanguageSwitch } from './LanguageSwitch'
 import { ImageManager } from './ImageManager'
 import { PendingImages } from './PendingImages'
 import { RichTextEditor } from './RichTextEditor'
@@ -46,7 +47,6 @@ import {
   pillButtonClass,
 } from './formStyles'
 
-const names = ['English', 'Deutsch', 'Русский']
 const fieldNames = ['title', 'content', 'examples'] as const
 type FieldName = (typeof fieldNames)[number]
 const fieldLabels = {
@@ -64,75 +64,6 @@ const knownMessages = new Set([
 ])
 const alertClass =
   'rounded-2xl border border-red-300 bg-red-50 px-5 py-3 text-red-900'
-
-function LanguageSwitch({
-  active,
-  flagged,
-  onSelect,
-}: {
-  active: number
-  flagged: (index: number) => boolean
-  onSelect: (index: number) => void
-}) {
-  const { t } = useI18n()
-  const tabs = useRef<Array<HTMLButtonElement | null>>([])
-  const keys: Record<string, number> = {
-    ArrowRight: (active + 1) % 3,
-    ArrowLeft: (active + 2) % 3,
-    Home: 0,
-    End: 2,
-  }
-  return (
-    <div
-      role="tablist"
-      aria-label={t.translationTabs}
-      className="relative grid w-full grid-cols-3 rounded-full border border-line bg-canvas p-1 sm:w-auto"
-    >
-      <span
-        aria-hidden="true"
-        className="absolute inset-y-1 left-1 w-[calc((100%-0.5rem)/3)] rounded-full bg-brand shadow transition-transform duration-200"
-        style={{ transform: `translateX(${active * 100}%)` }}
-      />
-      {languages.map((code, index) => (
-        <button
-          key={code}
-          ref={(node) => {
-            tabs.current[index] = node
-          }}
-          id={`tab-${code}`}
-          type="button"
-          role="tab"
-          aria-selected={active === index}
-          aria-controls={fieldNames
-            .map((field) => `panel-${code}-${field}`)
-            .join(' ')}
-          tabIndex={active === index ? 0 : -1}
-          className="relative z-10 rounded-full px-2 py-1.5 text-sm font-semibold transition-colors aria-selected:text-on-brand sm:px-4"
-          onClick={() => onSelect(index)}
-          onKeyDown={(event) => {
-            const target = keys[event.key]
-            if (target === undefined) return
-            event.preventDefault()
-            onSelect(target)
-            tabs.current[target]?.focus()
-          }}
-        >
-          <span lang={code.toLowerCase()}>{names[index]}</span>
-          {flagged(index) && (
-            <>
-              {' '}
-              <span
-                aria-hidden="true"
-                className="ml-0.5 inline-block size-2 rounded-full bg-red-600 align-middle ring-2 ring-surface"
-              />
-              <span className="sr-only">— {t.hasErrors}</span>
-            </>
-          )}
-        </button>
-      ))}
-    </div>
-  )
-}
 
 export function ElementForm({
   element,
@@ -424,6 +355,7 @@ export function ElementForm({
                 />
               </label>
               <LanguageSwitch
+                fields={fieldNames}
                 active={active}
                 flagged={(index) =>
                   !!errors.translations?.[index] || duplicates.includes(index)

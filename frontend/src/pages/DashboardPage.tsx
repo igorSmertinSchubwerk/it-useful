@@ -5,10 +5,14 @@ import { selectElements } from '../features/elements/list'
 import { useElements } from '../features/elements/queries'
 import { useI18n } from '../i18n/context'
 import { localizeApiError } from '../i18n/errors'
+import { useHistoryArticles } from '../features/history/queries'
 import { useMdFiles } from '../features/mdFiles/queries'
+import type { Section } from '../utils/sections'
 import {
   definitionsPath,
   elementPath,
+  historyArticlePath,
+  historyPath,
   mdFilePath,
   mdRunnerPath,
 } from '../utils/paths'
@@ -16,12 +20,14 @@ import {
 const alertChip =
   'justify-self-start rounded-xl bg-surface px-3 py-2 text-red-800'
 
-const tileColors = { first: 'bg-tile-1', second: 'bg-tile-2' }
-
-/** One tile per section of the main menu: its size, its latest entries and a way in. */
+/**
+ * One tile per section of the main menu: its size, its latest entries and a
+ * way in. The tile carries the section's name, so it takes that section's dock
+ * colours in both themes.
+ */
 function SectionCard({
   id,
-  tone,
+  section,
   title,
   linkLabel,
   to,
@@ -32,7 +38,7 @@ function SectionCard({
   latest,
 }: {
   id: string
-  tone: keyof typeof tileColors
+  section: Section
   title: string
   linkLabel: string
   to: string
@@ -48,7 +54,8 @@ function SectionCard({
     <section
       aria-labelledby={id}
       data-tile
-      className={`flex flex-col rounded-[28px] p-7 text-tile-ink sm:p-8 ${tileColors[tone]}`}
+      data-section={section}
+      className="flex flex-col rounded-[28px] bg-dock p-7 text-dock-ink shadow-lg sm:p-8"
     >
       <h2 id={id} className="text-2xl font-extrabold tracking-tight">
         {title}
@@ -62,7 +69,9 @@ function SectionCard({
         )}
         {count !== undefined && (
           <>
-            <p className="text-5xl font-extrabold tracking-tight">{count}</p>
+            <p className="text-4xl font-extrabold tracking-tight lg:text-3xl">
+              {count}
+            </p>
             {latest.length === 0 ? (
               <p>{empty}</p>
             ) : (
@@ -84,7 +93,7 @@ function SectionCard({
       </div>
       <Link
         to={to}
-        className="mt-6 self-start rounded-full bg-tile-ink px-5 py-2 font-bold text-white hover:bg-tile-ink/80 active:bg-tile-ink/60"
+        className="mt-6 self-start rounded-full bg-dock-active px-5 py-2 font-bold text-dock-active-ink hover:opacity-85 active:opacity-70"
       >
         {linkLabel}
       </Link>
@@ -100,7 +109,7 @@ function DefinitionsCard() {
   return (
     <SectionCard
       id="dashboard-definitions"
-      tone="first"
+      section="definitions"
       title={t.itDefinitions}
       linkLabel={t.openItDefinitions}
       to={definitionsPath}
@@ -132,7 +141,7 @@ function MdRunnerCard() {
   return (
     <SectionCard
       id="dashboard-md-runner"
-      tone="second"
+      section="md-runner"
       title={t.mdRunner}
       linkLabel={t.openMdRunner}
       to={mdRunnerPath}
@@ -156,6 +165,39 @@ function MdRunnerCard() {
   )
 }
 
+function HistoryCard() {
+  const { t, language } = useI18n()
+  const query = useHistoryArticles()
+  return (
+    <SectionCard
+      id="dashboard-history"
+      section="history"
+      title={t.history}
+      linkLabel={t.openHistory}
+      to={historyPath}
+      query={query}
+      loading={t.historyLoading}
+      count={
+        query.data &&
+        formatCount(language, query.data.length, {
+          one: t.historyOne,
+          few: t.historyFew,
+          many: t.historyMany,
+          other: t.historyOther,
+        })
+      }
+      empty={t.historyEmpty}
+      latest={[...(query.data ?? [])]
+        .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+        .slice(0, 3)
+        .map((item) => ({
+          to: historyArticlePath(item.id),
+          label: item.titles.EN ?? '',
+        }))}
+    />
+  )
+}
+
 export function DashboardPage() {
   const { t } = useI18n()
   return (
@@ -163,9 +205,10 @@ export function DashboardPage() {
       <h1 className="text-5xl font-extrabold tracking-tight sm:text-6xl">
         {t.dashboard}
       </h1>
-      <div className="mt-8 grid gap-6 md:grid-cols-2">
+      <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         <DefinitionsCard />
         <MdRunnerCard />
+        <HistoryCard />
       </div>
     </>
   )
