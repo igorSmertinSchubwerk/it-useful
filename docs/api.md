@@ -288,6 +288,8 @@ and at most 50,000 characters. A blank text is stored and returned as `null`.
 
 An unknown `id` answers `404` with code `history_article_not_found`.
 
+Migration `V14` imports three articles, about ancient Rome, Greece and Egypt.
+
 ## Art picture endpoints
 
 An art picture has an `id`, `createdAt`, `updatedAt`, a `year`, an `imageName`
@@ -310,6 +312,11 @@ and exactly one translation for each of `EN`, `DE` and `RU`.
 
 An unknown `id` answers `404` with code `art_picture_not_found`. An `imageName`
 that was never uploaded answers `404` with code `image_not_found`.
+
+Migration `V15` imports ten famous pictures. Their images ship inside the
+application under `art-catalog/images`, and every start copies the ones the
+upload store does not hold yet. `art-catalog/CREDITS.md` names the source of
+each image.
 
 ## Beer endpoints
 

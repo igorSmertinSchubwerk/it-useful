@@ -17,6 +17,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.nio.file.Path;
+import java.util.List;
 import java.util.UUID;
 
 import static org.hamcrest.Matchers.matchesPattern;
@@ -128,7 +129,7 @@ class ArtPictureControllerIntegrationTests {
 				.andExpect(status().isNotFound())
 				.andExpect(jsonPath("$.code").value("image_not_found"));
 		mockMvc.perform(get("/api/art-pictures"))
-				.andExpect(jsonPath("$.length()").value(0));
+				.andExpect(jsonPath("$[?(@.names.EN == 'Name EN')]").doesNotExist());
 	}
 
 	@Test
@@ -142,6 +143,31 @@ class ArtPictureControllerIntegrationTests {
 				.andExpect(jsonPath("$.code").value("art_picture_not_found"));
 		mockMvc.perform(delete("/api/art-pictures/{id}", unknown))
 				.andExpect(status().isNotFound());
+	}
+
+	@Test
+	void startsWithTenFamousPicturesAndServesTheirImages() throws Exception {
+		String list = mockMvc.perform(get("/api/art-pictures"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.length()").value(10))
+				.andExpect(jsonPath("$[?(@.names.EN == 'Mona Lisa')].artists.EN").value("Leonardo da Vinci"))
+				.andExpect(jsonPath("$[?(@.names.EN == 'The Starry Night')].names.DE").value("Die Sternennacht"))
+				.andExpect(jsonPath("$[?(@.names.EN == 'The Night Watch')].year").value("1642"))
+				.andExpect(jsonPath("$[?(@.names.EN == 'The Scream')].names.RU").value("Крик"))
+				.andReturn().getResponse().getContentAsString();
+		List<String> ids = JsonPath.read(list, "$[*].id");
+
+		for (String id : ids) {
+			String detail = mockMvc.perform(get("/api/art-pictures/{id}", id))
+					.andExpect(status().isOk())
+					.andExpect(jsonPath("$.translations[0].info").isNotEmpty())
+					.andExpect(jsonPath("$.translations[1].info").isNotEmpty())
+					.andExpect(jsonPath("$.translations[2].info").isNotEmpty())
+					.andReturn().getResponse().getContentAsString();
+			mockMvc.perform(get("/api/inline-images/{name}", JsonPath.<String>read(detail, "$.imageName")))
+					.andExpect(status().isOk())
+					.andExpect(header().string("Content-Type", "image/jpeg"));
+		}
 	}
 
 	private String storedImage() throws Exception {

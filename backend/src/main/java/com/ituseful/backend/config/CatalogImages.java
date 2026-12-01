@@ -10,25 +10,27 @@ import org.springframework.stereotype.Component;
 import java.io.IOException;
 
 /**
- * Supplies the photos of the imported beers.
- * The beers arrive through a database migration, which cannot write files,
- * so every start copies the photos that the upload store does not hold yet.
+ * Supplies the images of the imported beers and art pictures.
+ * The entries arrive through database migrations, which cannot write files,
+ * so every start copies the images that the upload store does not hold yet.
  */
 @Component
-public class BeerCatalogImages implements ApplicationRunner {
+public class CatalogImages implements ApplicationRunner {
 
 	private final UploadStorageService storageService;
 	private final ResourcePatternResolver resources;
 
-	public BeerCatalogImages(UploadStorageService storageService, ResourcePatternResolver resources) {
+	public CatalogImages(UploadStorageService storageService, ResourcePatternResolver resources) {
 		this.storageService = storageService;
 		this.resources = resources;
 	}
 
 	@Override
 	public void run(ApplicationArguments args) throws IOException {
-		for (Resource photo : resources.getResources("classpath:beer-catalog/images/*.jpg")) {
-			storageService.restore(photo.getFilename(), photo);
+		for (String catalog : new String[] {"beer-catalog", "art-catalog"}) {
+			for (Resource image : resources.getResources("classpath:" + catalog + "/images/*.jpg")) {
+				storageService.restore(image.getFilename(), image);
+			}
 		}
 	}
 }

@@ -66,6 +66,8 @@ release.
 
 ### Added
 
+- History starts with three articles, about ancient Rome, Greece and Egypt,
+  and Art with ten famous pictures, each in English, German and Russian.
 - Every image upload first asks which part of the image to show. Without a
   mark the whole image is used. A beer image starts with a mark in the shape
   of its card.
