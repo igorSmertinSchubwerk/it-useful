@@ -86,6 +86,9 @@ release.
 
 ### Fixed
 
+- Saving or uploading in a tab that was open during an update of the server no
+  longer fails with "The request could not be completed". The app fetches the
+  new security token and repeats the request once.
 - Every button of the top menu and the bottom docks shows the hand cursor.
 - The header dock no longer shifts sideways between pages with and without a
   scrollbar.

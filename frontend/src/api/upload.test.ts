@@ -146,6 +146,31 @@ test('upload retries once with a fresh CSRF token after a 30-day login restored 
   await expect(promise).resolves.toEqual({ id: 'image' })
 })
 
+test('upload retries once when the session is still valid but its CSRF token changed', async () => {
+  setCsrfToken('X-CSRF-TOKEN', 'stale-token')
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async () =>
+      Response.json({
+        csrf: { headerName: 'X-CSRF-TOKEN', token: 'fresh-token' },
+      }),
+    ),
+  )
+  const { promise, xhr } = start()
+  xhr.status = 403
+  xhr.responseText = '{"code":"csrf_invalid"}'
+  xhr.onload?.()
+
+  await vi.waitFor(() => expect(FakeXhr.latest).not.toBe(xhr))
+  const retry = FakeXhr.latest
+  expect(retry.setRequestHeader).toHaveBeenCalledWith(
+    'x-csrf-token',
+    'fresh-token',
+  )
+  retry.onload?.()
+  await expect(promise).resolves.toEqual({ id: 'image' })
+})
+
 test('aborting an upload while the session is restored reports the abort', async () => {
   setCsrfToken('X-CSRF-TOKEN', 'stale-token')
   const controller = new AbortController()

@@ -157,6 +157,40 @@ test('retries a write once with a fresh CSRF token when a 30-day login restored 
   expect(expired).not.toHaveBeenCalled()
 })
 
+test('retries a write once when the session is still valid but its CSRF token changed', async () => {
+  setCsrfToken('X-CSRF-TOKEN', 'stale-token')
+  serveSession(200)
+  let attempts = 0
+  server.use(
+    http.delete(`${base}/elements/id`, ({ request }) => {
+      attempts++
+      return request.headers.get('X-CSRF-TOKEN') === 'fresh-token'
+        ? new HttpResponse(null, { status: 204 })
+        : HttpResponse.json({ code: 'csrf_invalid' }, { status: 403 })
+    }),
+  )
+
+  await expect(api.remove('id')).resolves.toBeUndefined()
+  expect(attempts).toBe(2)
+})
+
+test('does not retry a write that the account is not allowed to make', async () => {
+  setCsrfToken('X-CSRF-TOKEN', 'token')
+  let attempts = 0
+  server.use(
+    http.delete(`${base}/elements/id`, () => {
+      attempts++
+      return HttpResponse.json({ code: 'forbidden' }, { status: 403 })
+    }),
+  )
+
+  await expect(api.remove('id')).rejects.toMatchObject({
+    status: 403,
+    code: 'forbidden',
+  })
+  expect(attempts).toBe(1)
+})
+
 test('parallel writes share one session restore', async () => {
   setCsrfToken('X-CSRF-TOKEN', 'stale-token')
   serveSession(200)

@@ -40,6 +40,18 @@ function decodeResponse<T>(
   return parsed.data
 }
 
+const csrfRefusalSchema = z.object({ code: z.literal('csrf_invalid') })
+
+/** True when the server refused a signed-in write only for its CSRF token. */
+function isCsrfRefusal(status: number, text: string) {
+  if (status !== 403) return false
+  try {
+    return csrfRefusalSchema.safeParse(JSON.parse(text)).success
+  } catch {
+    return false
+  }
+}
+
 const restoring = new Map<string, Promise<boolean>>()
 
 async function fetchSessionCsrf(sessionUrl: string) {
@@ -154,10 +166,12 @@ export function createApiClient(
     let text: string
     try {
       response = await fetch(endpoint, { ...options, headers })
-      // A 30-day login restores a new server session, so the CSRF token held
-      // in memory no longer matches. Fetch the current one and retry once.
+      // The CSRF token held in memory stops matching when a 30-day login
+      // restores a new server session, or when the session got a new token
+      // after a sign-in in another tab. Fetch the current one and retry once.
       if (
-        response.status === 401 &&
+        (response.status === 401 ||
+          isCsrfRefusal(response.status, await response.clone().text())) &&
         csrfProtected &&
         !path.startsWith('/session') &&
         (await restoreCsrfToken(options.signal))
@@ -222,8 +236,10 @@ export function createApiClient(
       }
       xhr.onload = () => {
         cleanup()
-        // Same stale-token case as request(): retry once after a 30-day login.
-        if (xhr.status !== 401 || retried || !sameOrigin) return settle()
+        // Same stale-token cases as request(): retry once with a fresh token.
+        const stale =
+          xhr.status === 401 || isCsrfRefusal(xhr.status, xhr.responseText)
+        if (!stale || retried || !sameOrigin) return settle()
         restoreCsrfToken(signal).then(
           (restored) =>
             restored
