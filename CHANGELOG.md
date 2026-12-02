@@ -47,9 +47,9 @@ release.
   browser title, the texts and the emails. Technical names such as the
   database and the session cookie keep their old form.
 - The sign-in, invitation and password reset pages use the dashboard colours.
-- The dashboard shows one card per row. Every card has the dashboard colour,
-  only its button carries the colour of its section, and the entry count is
-  in small type.
+- The dashboard shows one low row per section: a stripe in the section
+  colour, the name and count, the latest entries as small chips, and an Open
+  button in the section colour.
 - New section colours: graphite for the dashboard, blue for IT definitions,
   dark red for History, saffron terracotta for Art and gold for BeerJoy. The MD
   runner keeps its teal.
