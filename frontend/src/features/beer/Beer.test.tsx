@@ -116,6 +116,38 @@ test('BeerJoy is the sixth tab and shows every beer as a card with image, name a
   expect(cards()).toEqual(['Westmalle Дюббель'])
 })
 
+test('BeerJoy switches from the gallery to a table with name and rating and back', async () => {
+  server.use(http.get(api, () => HttpResponse.json(beers)))
+  const router = mount()
+  const user = userEvent.setup()
+  await screen.findByRole('list', { name: 'Beers' })
+  expect(screen.getByRole('radio', { name: 'Gallery' })).toBeChecked()
+
+  await user.click(screen.getByRole('radio', { name: 'Table' }))
+  expect(router.state.location.search).toBe('?view=table')
+  expect(screen.queryByRole('list', { name: 'Beers' })).toBeNull()
+  expect(
+    within(screen.getByRole('table', { name: 'Beers' }))
+      .getAllByRole('row')
+      .slice(1)
+      .map((row) =>
+        within(row)
+          .getAllByRole('cell')
+          .slice(0, 2)
+          .map((cell) => cell.textContent),
+      ),
+  ).toEqual([
+    ['Sol', '6.5'],
+    ['Westmalle Dubbel', '9'],
+  ])
+  expect(
+    screen.getByRole('link', { name: 'Westmalle Dubbel' }),
+  ).toHaveAttribute('href', '/beerjoy/westmalle-id?view=table')
+  await user.click(screen.getByRole('radio', { name: 'Gallery' }))
+  expect(router.state.location.search).toBe('')
+  expect(cards()).toEqual(['Sol', 'Westmalle Dubbel'])
+})
+
 test('a card opens the beer with all its images and data in the chosen language', async () => {
   server.use(
     http.get(api, () => HttpResponse.json(beers)),

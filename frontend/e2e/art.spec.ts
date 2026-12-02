@@ -58,9 +58,10 @@ async function serve(page: Page, initial: Stored[]) {
     const request = route.request()
     if (request.method() === 'GET')
       return route.fulfill({
-        json: pictures.map(({ id, year, translations }) => ({
+        json: pictures.map(({ id, year, imageName, translations }) => ({
           id,
           year,
+          imageName,
           names: byLanguage(translations, 'name'),
           artists: byLanguage(translations, 'artist'),
           updatedAt: stamp.updatedAt,
@@ -137,11 +138,63 @@ for (const theme of ['light', 'dark'] as const) {
   })
 }
 
+test('the gallery shows every picture at 4:3 with its name and artist on a label', async ({
+  page,
+}) => {
+  await serve(page, [mona, night])
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto('/art')
+  const cards = page
+    .getByRole('list', { name: 'Pictures' })
+    .getByRole('listitem')
+  await expect(cards).toHaveCount(2)
+  for (const index of [0, 1]) {
+    const box = (await cards.nth(index).boundingBox())!
+    expect(Math.round((box.width / box.height) * 100)).toBe(133)
+  }
+  await expect(cards.first()).toContainText('Leonardo da Vinci')
+  await cards
+    .first()
+    .getByRole('link', { name: 'Mona Lisa', exact: true })
+    .focus()
+  await expect(cards.first()).toHaveCSS('outline-style', 'solid')
+  await expect(
+    cards.first().getByRole('img', { name: 'Mona Lisa' }),
+  ).toBeVisible()
+  await cards.first().click()
+  await expect(page).toHaveURL(/\/art\/mona-id$/)
+})
+
+test('the search bar stays in view while the gallery scrolls, and squares off above the table', async ({
+  page,
+}) => {
+  await serve(
+    page,
+    [0, 1, 2, 3, 4, 5].map((index) => ({ ...mona, id: `mona-${index}` })),
+  )
+  await page.setViewportSize({ width: 1280, height: 500 })
+  await page.goto('/art')
+  const search = page.getByRole('searchbox', { name: 'Search name or artist' })
+  await expect(search).toBeVisible()
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY))
+    .toBeGreaterThan(300)
+  const bar = (await search.boundingBox())!
+  expect(bar.y).toBeGreaterThan(90)
+  expect(bar.y).toBeLessThan(130)
+  await page.getByRole('radio', { name: 'Table' }).click()
+  await expect(search.locator('..')).toHaveCSS(
+    'border-bottom-left-radius',
+    '0px',
+  )
+})
+
 test('the table sorts by name, artist and year, and the picture opens on the whole screen', async ({
   page,
 }) => {
   await serve(page, [mona, night])
-  await page.goto('/art')
+  await page.goto('/art?view=table')
   const firstRow = page.getByRole('row').nth(1)
   await expect(firstRow).toContainText('Mona Lisa')
   await expect(firstRow).toContainText('Leonardo da Vinci')
@@ -157,7 +210,7 @@ test('the table sorts by name, artist and year, and the picture opens on the who
   await expect(firstRow).toContainText('Leonardo da Vinci')
 
   await firstRow.getByRole('cell').nth(1).click()
-  await expect(page).toHaveURL(/\/art\/mona-id$/)
+  await expect(page).toHaveURL(/\/art\/mona-id\?view=table$/)
   await expect(page.getByText('poplar')).toBeVisible()
   const picture = page.getByRole('img', { name: 'Mona Lisa' })
   await expect(picture).toHaveJSProperty('naturalWidth', 1600)

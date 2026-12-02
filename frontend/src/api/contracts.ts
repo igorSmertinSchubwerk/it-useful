@@ -104,6 +104,7 @@ export const artPictureListSchema = z.object({
   names: z.partialRecord(languageCodeSchema, z.string()),
   artists: z.partialRecord(languageCodeSchema, z.string()),
   year: z.string(),
+  imageName: z.string(),
   updatedAt: z.string(),
 })
 export const artPictureDetailSchema = z.object({

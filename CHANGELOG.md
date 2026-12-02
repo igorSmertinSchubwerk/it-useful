@@ -66,6 +66,10 @@ release.
 
 ### Added
 
+- Art and BeerJoy switch between a gallery and a table, and open as a gallery.
+  The choice stays in the page link. A gallery card shows the image with the
+  name on a light label and the year or rating on a chip. Art pictures are
+  4:3, beers 3:4.
 - History starts with three articles, about ancient Rome, Greece and Egypt,
   and Art with ten famous pictures, each in English, German and Russian.
 - Every image upload first asks which part of the image to show. Without a

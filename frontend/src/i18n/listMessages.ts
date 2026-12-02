@@ -1,5 +1,8 @@
 const en = {
   contentLanguage: 'Definition language',
+  view: 'View',
+  viewGallery: 'Gallery',
+  viewTable: 'Table',
   bulkImport: 'Upload several definitions',
   bulkRunning: 'Importing…',
   bulkCreated: 'Imported',
@@ -40,6 +43,9 @@ export const listMessages = {
   en,
   de: {
     contentLanguage: 'Sprache der Begriffe',
+    view: 'Ansicht',
+    viewGallery: 'Galerie',
+    viewTable: 'Tabelle',
     bulkImport: 'Mehrere Begriffe hochladen',
     bulkRunning: 'Wird importiert…',
     bulkCreated: 'Importiert',
@@ -79,6 +85,9 @@ export const listMessages = {
   } satisfies Record<keyof typeof en, string>,
   ru: {
     contentLanguage: 'Язык терминов',
+    view: 'Вид',
+    viewGallery: 'Галерея',
+    viewTable: 'Таблица',
     bulkImport: 'Загрузить несколько терминов',
     bulkRunning: 'Импорт…',
     bulkCreated: 'Импортировано',
