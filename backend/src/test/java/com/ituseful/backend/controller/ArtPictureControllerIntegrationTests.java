@@ -79,6 +79,7 @@ class ArtPictureControllerIntegrationTests {
 				.andExpect(jsonPath("$[?(@.id == '%s')].names.RU", id).value("Mona Lisa RU"))
 				.andExpect(jsonPath("$[?(@.id == '%s')].artists.DE", id).value("Leonardo DE"))
 				.andExpect(jsonPath("$[?(@.id == '%s')].year", id).value("c. 1503"))
+				.andExpect(jsonPath("$[?(@.id == '%s')].imageName", id).value(image))
 				.andExpect(jsonPath("$[0].translations").doesNotExist());
 
 		mockMvc.perform(put("/api/art-pictures/{id}", id)

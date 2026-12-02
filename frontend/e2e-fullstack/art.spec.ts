@@ -88,7 +88,7 @@ test('create, read, edit and delete an art picture through the real API', async 
 
   await page.getByRole('link', { name: 'Back to pictures' }).click()
   await expect(
-    page.getByRole('row').filter({ hasText: 'RU Scream' }),
+    page.getByRole('listitem').filter({ hasText: 'RU Scream' }),
   ).toContainText('RU Munch')
   await page.getByRole('button', { name: 'Delete: RU Scream' }).click()
   await page

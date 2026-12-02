@@ -28,9 +28,9 @@ const alertChip =
   'justify-self-start rounded-xl bg-surface px-3 py-2 text-red-800'
 
 /**
- * One tile per section of the main menu: its size, its latest entries and a
- * way in. The tile keeps the dashboard colours, and only its button takes the
- * dock colour of the section it opens.
+ * One row per section of the main menu: its size, its latest entries and a
+ * way in. The row keeps the dashboard colours. Its stripe, entry chips and
+ * button take the colours of the section it opens.
  */
 function SectionCard({
   id,
@@ -61,46 +61,58 @@ function SectionCard({
     <section
       aria-labelledby={id}
       data-tile
-      className="flex flex-col rounded-3xl border border-line p-5 text-ink shadow-sm"
+      className="flex flex-wrap items-center gap-x-5 gap-y-3 rounded-3xl border border-line py-4 pl-4 pr-5 text-ink shadow-sm sm:flex-nowrap"
     >
-      <h2 id={id} className="text-xl font-extrabold tracking-tight text-brand">
-        {title}
-      </h2>
-      <div className="mt-4 grid flex-1 content-start gap-3">
-        {query.isPending && <p role="status">{loading}</p>}
+      <div
+        aria-hidden="true"
+        data-section={section}
+        className="w-1 self-stretch rounded-full bg-dock"
+      />
+      <div className="w-40 shrink-0">
+        <h2 id={id} className="font-extrabold tracking-tight text-brand">
+          {title}
+        </h2>
+        {query.isPending && (
+          <p role="status" className="text-sm text-muted">
+            {loading}
+          </p>
+        )}
+        {count !== undefined && <p className="text-sm text-muted">{count}</p>}
+      </div>
+      <div data-section={section} className="min-w-0 flex-1 basis-48">
         {query.isError && (
           <p role="alert" className={alertChip}>
             {localizeApiError(query.error, language).message}
           </p>
         )}
-        {count !== undefined && (
-          <>
-            <p className="text-lg font-extrabold">{count}</p>
-            {latest.length === 0 ? (
-              <p>{empty}</p>
-            ) : (
-              <>
-                <h3 className="font-semibold">{t.recentlyChanged}</h3>
-                <ul className="grid gap-1 text-sm">
-                  {latest.map((item) => (
-                    <li key={item.to}>
-                      <Link to={item.to} className="font-bold hover:opacity-70">
-                        {item.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            )}
-          </>
-        )}
+        {count !== undefined &&
+          (latest.length === 0 ? (
+            <p className="text-sm text-muted">{empty}</p>
+          ) : (
+            <>
+              <h3 className="sr-only">{t.recentlyChanged}</h3>
+              <ul className="flex flex-wrap gap-1.5 text-xs">
+                {latest.map((item) => (
+                  <li key={item.to} className="min-w-0">
+                    <Link
+                      to={item.to}
+                      className="block max-w-56 truncate rounded-full bg-canvas px-2.5 py-1 font-bold text-brand hover:opacity-75"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ))}
       </div>
       <Link
         to={to}
         data-section={section}
-        className="mt-5 self-start rounded-full bg-dock px-4 py-2 font-bold text-dock-ink hover:opacity-85 active:opacity-70"
+        aria-label={linkLabel}
+        className="shrink-0 rounded-full bg-dock px-4 py-1.5 text-sm font-bold text-dock-ink hover:opacity-85 active:opacity-70"
       >
-        {linkLabel}
+        {t.open}
       </Link>
     </section>
   )

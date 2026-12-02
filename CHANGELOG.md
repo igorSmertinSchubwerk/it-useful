@@ -47,11 +47,11 @@ release.
   browser title, the texts and the emails. Technical names such as the
   database and the session cookie keep their old form.
 - The sign-in, invitation and password reset pages use the dashboard colours.
-- The dashboard shows one card per row. Every card has the dashboard colour,
-  only its button carries the colour of its section, and the entry count is
-  in small type.
+- The dashboard shows one low row per section: a stripe in the section
+  colour, the name and count, the latest entries as small chips, and an Open
+  button in the section colour.
 - New section colours: graphite for the dashboard, blue for IT definitions,
-  dark red for History, a lighter purple for Art and gold for BeerJoy. The MD
+  dark red for History, saffron terracotta for Art and gold for BeerJoy. The MD
   runner keeps its teal.
 - The editor toolbar is a centred panel, rounded like the top menu.
 - Settings has no General card. The interface language is chosen in the top
@@ -66,6 +66,10 @@ release.
 
 ### Added
 
+- Art and BeerJoy switch between a gallery and a table, and open as a gallery.
+  The choice stays in the page link. A gallery card shows the image with the
+  name on a light label and the year or rating on a chip. Art pictures are
+  4:3, beers 3:4.
 - History starts with three articles, about ancient Rome, Greece and Egypt,
   and Art with ten famous pictures, each in English, German and Russian.
 - Every image upload first asks which part of the image to show. Without a

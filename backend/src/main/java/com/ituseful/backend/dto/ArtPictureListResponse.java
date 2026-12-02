@@ -13,6 +13,7 @@ public record ArtPictureListResponse(
 		Map<LanguageCode, String> names,
 		Map<LanguageCode, String> artists,
 		String year,
+		String imageName,
 		Instant updatedAt
 ) {
 
@@ -23,6 +24,7 @@ public record ArtPictureListResponse(
 			names.put(code, text.getName());
 			artists.put(code, text.getArtist());
 		});
-		return new ArtPictureListResponse(picture.getId(), names, artists, picture.getYear(), picture.getUpdatedAt());
+		return new ArtPictureListResponse(
+				picture.getId(), names, artists, picture.getYear(), picture.getImageName(), picture.getUpdatedAt());
 	}
 }

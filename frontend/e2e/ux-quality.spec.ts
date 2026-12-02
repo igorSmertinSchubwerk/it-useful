@@ -239,7 +239,7 @@ test('form boundaries have contrast and reduced-motion suppresses transitions', 
   ).toBeLessThanOrEqual(320)
 })
 
-test('dashboard stacks one card per row with a small count', async ({
+test('dashboard shows each section as one low row with a short Open button', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
@@ -255,15 +255,19 @@ test('dashboard stacks one card per row with a small count', async ({
     expect(box.x).toBe(boxes[0].x)
     expect(box.y).toBeGreaterThan(boxes[index].y + boxes[index].height)
   }
+  for (const box of boxes) expect(box.height).toBeLessThan(110)
+  const definitions = page.getByRole('region', {
+    name: 'IT definitions',
+    exact: true,
+  })
   await expect(
-    page
-      .getByRole('region', { name: 'IT definitions', exact: true })
-      .getByText('1 definition', { exact: true }),
-  ).toHaveCSS('font-size', '18px')
-  await expect(
-    page
-      .getByRole('region', { name: 'IT definitions', exact: true })
-      .getByRole('listitem')
-      .getByRole('link'),
+    definitions.getByText('1 definition', { exact: true }),
   ).toHaveCSS('font-size', '14px')
+  await expect(definitions.getByRole('listitem').getByRole('link')).toHaveCSS(
+    'font-size',
+    '12px',
+  )
+  await expect(
+    definitions.getByRole('link', { name: 'Open IT definitions' }),
+  ).toHaveText('Open')
 })

@@ -304,7 +304,7 @@ and exactly one translation for each of `EN`, `DE` and `RU`.
 
 | Method and path | Body | Success |
 | --- | --- | --- |
-| `GET /api/art-pictures` | – | `200` with `id`, `names` and `artists` by language, `year` and `updatedAt` per picture |
+| `GET /api/art-pictures` | – | `200` with `id`, `names` and `artists` by language, `year`, `imageName` and `updatedAt` per picture |
 | `GET /api/art-pictures/{id}` | – | `200` with the complete picture, translations ordered `EN`, `DE`, `RU` |
 | `POST /api/art-pictures` | `{ "year", "imageName", "translations": [{ "languageCode", "name", "artist", "info" }] }` | `201` with the picture and a `Location` header |
 | `PUT /api/art-pictures/{id}` | as `POST` | `200` with the picture |

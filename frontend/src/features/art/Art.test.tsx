@@ -8,6 +8,7 @@ import { server } from '../../test/server'
 
 const api = 'http://localhost/api/art-pictures'
 const image = '3f2b8a10-1c2d-4e5f-8a9b-0c1d2e3f4a5b.png'
+const nightImage = '5c2b8a10-1c2d-4e5f-8a9b-0c1d2e3f4a5b.jpg'
 const stamp = {
   createdAt: '2026-11-01T10:00:00Z',
   updatedAt: '2026-11-02T10:00:00Z',
@@ -18,6 +19,7 @@ const pictures = [
     names: { EN: 'The Starry Night', DE: 'Sternennacht', RU: 'Звёздная ночь' },
     artists: { EN: 'Vincent van Gogh', DE: 'Vincent van Gogh', RU: 'Ван Гог' },
     year: '1889',
+    imageName: nightImage,
     updatedAt: stamp.updatedAt,
   },
   {
@@ -29,6 +31,7 @@ const pictures = [
       RU: 'Леонардо да Винчи',
     },
     year: 'c. 1503',
+    imageName: image,
     updatedAt: stamp.updatedAt,
   },
 ]
@@ -79,9 +82,38 @@ function rows() {
     )
 }
 
+test('Art opens as a gallery with image, name, artist and year and switches to the table', async () => {
+  server.use(http.get(api, () => HttpResponse.json(pictures)))
+  const router = mount()
+  const user = userEvent.setup()
+  const gallery = await screen.findByRole('list', { name: 'Pictures' })
+  const [mona, night] = within(gallery).getAllByRole('listitem')
+  expect(within(mona).getByRole('img', { name: 'Mona Lisa' })).toHaveAttribute(
+    'src',
+    `/api/inline-images/${image}`,
+  )
+  expect(within(mona).getByRole('link', { name: 'Mona Lisa' })).toHaveAttribute(
+    'href',
+    '/art/mona-id',
+  )
+  expect(within(mona).getByText('Leonardo da Vinci')).toBeVisible()
+  expect(within(mona).getByText('c. 1503')).toBeVisible()
+  expect(within(night).getByRole('heading').textContent).toBe(
+    'The Starry Night',
+  )
+  expect(screen.getByRole('radio', { name: 'Gallery' })).toBeChecked()
+
+  await user.click(screen.getByRole('radio', { name: 'Table' }))
+  expect(router.state.location.search).toBe('?view=table')
+  expect(rows()[0]).toEqual(['Mona Lisa', 'Leonardo da Vinci', 'c. 1503'])
+  await user.click(screen.getByRole('radio', { name: 'Gallery' }))
+  expect(router.state.location.search).toBe('')
+  expect(screen.queryByRole('table')).toBeNull()
+})
+
 test('Art is a tab and its table shows name, artist and year and sorts by each', async () => {
   server.use(http.get(api, () => HttpResponse.json(pictures)))
-  mount()
+  mount('/art?view=table')
   const user = userEvent.setup()
   expect(
     within(await screen.findByRole('navigation', { name: 'Main navigation' }))
@@ -105,7 +137,7 @@ test('Art is a tab and its table shows name, artist and year and sorts by each',
     'ascending',
   )
   const create = screen.getByRole('link', { name: 'New picture' })
-  expect(create).toHaveAttribute('href', '/art/new')
+  expect(create).toHaveAttribute('href', '/art/new?view=table')
   expect(create.parentElement).toHaveAttribute('data-dock')
 
   await user.click(screen.getByRole('button', { name: 'Year' }))
@@ -137,7 +169,7 @@ test('a row opens the picture with main info, the image and additional info', as
     http.get(api, () => HttpResponse.json(pictures)),
     http.get(`${api}/mona-id`, () => HttpResponse.json(mona)),
   )
-  const router = mount()
+  const router = mount('/art?view=table')
   const user = userEvent.setup()
   await screen.findByRole('link', { name: 'Mona Lisa' })
   await user.click(screen.getAllByRole('cell')[1])
@@ -156,11 +188,11 @@ test('a row opens the picture with main info, the image and additional info', as
   ).toBeVisible()
   expect(screen.getByText('poplar')).toHaveProperty('tagName', 'STRONG')
   const edit = screen.getByRole('link', { name: 'Edit picture' })
-  expect(edit).toHaveAttribute('href', '/art/mona-id/edit')
+  expect(edit).toHaveAttribute('href', '/art/mona-id/edit?view=table')
   expect(edit.parentElement).toHaveAttribute('data-dock')
   expect(
     screen.getByRole('link', { name: 'Back to pictures' }),
-  ).toHaveAttribute('href', '/art')
+  ).toHaveAttribute('href', '/art?view=table')
 
   await user.click(screen.getByRole('radio', { name: 'RU' }))
   expect(

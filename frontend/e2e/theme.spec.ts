@@ -156,7 +156,7 @@ test('dashboard cards share the dashboard colour, and only their buttons carry t
     ['IT definitions', 'rgb(30, 58, 138)'],
     ['MD runner', 'rgb(17, 94, 89)'],
     ['History', 'rgb(127, 29, 29)'],
-    ['Art', 'rgb(134, 25, 143)'],
+    ['Art', 'rgb(179, 84, 30)'],
     ['BeerJoy', 'rgb(161, 98, 7)'],
   ]) {
     const card = page.getByRole('region', { name, exact: true })

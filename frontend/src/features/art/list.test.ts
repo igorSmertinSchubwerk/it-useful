@@ -8,6 +8,7 @@ const pictures = [
     names: { EN: 'The Starry Night', DE: 'Sternennacht' },
     artists: { EN: 'Vincent van Gogh', DE: 'Vincent van Gogh' },
     year: '1889',
+    imageName: 'image.jpg',
     updatedAt: stamp,
   },
   {
@@ -15,6 +16,7 @@ const pictures = [
     names: { EN: 'Mona Lisa', DE: 'Mona Lisa' },
     artists: { EN: 'Leonardo da Vinci', DE: 'Leonardo da Vinci' },
     year: 'c. 1503–1506',
+    imageName: 'image.jpg',
     updatedAt: stamp,
   },
   {
@@ -22,6 +24,7 @@ const pictures = [
     names: { EN: 'Bison', DE: 'Wisent' },
     artists: { EN: 'Unknown', DE: 'Unbekannt' },
     year: 'prehistoric',
+    imageName: 'image.jpg',
     updatedAt: stamp,
   },
   {
@@ -29,6 +32,7 @@ const pictures = [
     names: { EN: 'Girl with a Pearl Earring', DE: 'Das Mädchen' },
     artists: { EN: 'Johannes Vermeer', DE: 'Jan Vermeer' },
     year: '1665',
+    imageName: 'image.jpg',
     updatedAt: stamp,
   },
 ]

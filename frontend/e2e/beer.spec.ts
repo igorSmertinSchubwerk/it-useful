@@ -167,6 +167,10 @@ test('the overview shows upright cards with image, name and rating, and a card o
   await expect(card).toContainText('9')
   const cover = card.getByRole('img')
   await expect(cover).toHaveJSProperty('naturalWidth', 900)
+  await card
+    .getByRole('link', { name: 'Westmalle Dubbel', exact: true })
+    .focus()
+  await expect(card).toHaveCSS('outline-style', 'solid')
   // The image is the whole card, three wide and four high, and carries the
   // name, the rating and the buttons.
   const frame = (await card.boundingBox())!

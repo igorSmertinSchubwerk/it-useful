@@ -2,6 +2,9 @@ import { useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import type { ArtPictureListItem } from '../api/contracts'
 import { EditIcon, RefreshIcon, TrashIcon } from '../components/icons'
+import { ViewSwitch } from '../components/ViewSwitch'
+import { parseView } from '../utils/listView'
+import type { ListView } from '../utils/listView'
 import { useCanEdit } from '../features/auth/context'
 import {
   cardClass,
@@ -12,6 +15,7 @@ import {
   iconButtonClass,
 } from '../features/elements/formStyles'
 import { ContentLanguageSwitch } from '../features/elements/ContentLanguageSwitch'
+import { inlineImagePath } from '../features/elements/inlineImages'
 import { parseContentLanguage } from '../features/elements/list'
 import { DeleteArtPictureDialog } from '../features/art/DeleteArtPictureDialog'
 import { selectPictures, sortKeys } from '../features/art/list'
@@ -30,6 +34,14 @@ export function ArtListPage() {
   const navigate = useNavigate()
   const [params, setParams] = useSearchParams()
   const contentLanguage = parseContentLanguage(params.get('language'))
+  const view = parseView(params.get('view'))
+  const changeView = (next: ListView) =>
+    setParams((previous) => {
+      const params = new URLSearchParams(previous)
+      if (next === 'table') params.set('view', next)
+      else params.delete('view')
+      return params
+    })
   const suffix = params.size ? `?${params.toString()}` : ''
   const query = useArtPictures()
   const [search, setSearch] = useState('')
@@ -76,8 +88,12 @@ export function ArtListPage() {
           </button>
         </div>
       )}
-      <div className="min-w-0 rounded-2xl border border-line bg-surface shadow-sm">
-        <div className="flex flex-wrap items-center gap-2 rounded-t-2xl bg-surface p-3 sm:px-5 lg:sticky lg:top-24 lg:z-10 lg:h-16">
+      <div
+        className={`min-w-0 rounded-2xl border border-line bg-surface shadow-sm ${view === 'gallery' ? 'lg:sticky lg:top-24 lg:z-20' : ''}`}
+      >
+        <div
+          className={`flex flex-wrap items-center gap-2 ${view === 'table' ? 'rounded-t-2xl' : 'rounded-2xl'} bg-surface p-3 sm:px-5 lg:sticky lg:top-24 lg:z-10 lg:h-16`}
+        >
           <ContentLanguageSwitch
             label={t.artLanguage}
             value={contentLanguage}
@@ -89,6 +105,7 @@ export function ArtListPage() {
               })
             }
           />
+          <ViewSwitch value={view} onChange={changeView} />
           <input
             type="search"
             aria-label={t.artSearch}
@@ -131,7 +148,7 @@ export function ArtListPage() {
             <p className="border-t border-line p-5">{t.artEmpty}</p>
           ) : items.length === 0 ? (
             <p className="border-t border-line p-5">{t.artNoMatches}</p>
-          ) : (
+          ) : view === 'table' ? (
             <div
               role="region"
               aria-label={t.artPictures}
@@ -239,8 +256,72 @@ export function ArtListPage() {
                 </tbody>
               </table>
             </div>
-          ))}
+          ) : null)}
       </div>
+      {query.data && view === 'gallery' && items.length > 0 && (
+        <ul
+          aria-label={t.artPictures}
+          className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          {items.map((item) => (
+            <li
+              key={item.id}
+              className="group relative aspect-[4/3] min-w-0 overflow-hidden rounded-2xl bg-dock shadow-sm transition duration-300 focus-within:-translate-y-1 focus-within:shadow-xl hover:-translate-y-1 hover:shadow-xl has-[h2_a:focus-visible]:outline-3 has-[h2_a:focus-visible]:outline-offset-2 has-[h2_a:focus-visible]:outline-brand"
+            >
+              <img
+                src={inlineImagePath(item.imageName)}
+                alt={nameOf(item)}
+                loading="lazy"
+                className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <p className="absolute left-3 top-3 rounded-full bg-dock px-2.5 py-0.5 text-xs font-bold text-dock-ink shadow-sm">
+                {item.year}
+              </p>
+              {canEdit && (
+                <div className="absolute right-3 top-3 z-10 flex gap-2">
+                  <Link
+                    to={`${artPicturePath(item.id, true)}${suffix}`}
+                    aria-label={`${t.artEdit}: ${nameOf(item)}`}
+                    title={t.artEdit}
+                    className={`${editIconButtonClass} bg-surface`}
+                  >
+                    <EditIcon />
+                  </Link>
+                  <button
+                    type="button"
+                    aria-label={`${t.delete}: ${nameOf(item)}`}
+                    title={t.delete}
+                    className={`${deleteIconButtonClass} bg-surface`}
+                    onClick={() => {
+                      setDeleted(false)
+                      setSelected(item)
+                    }}
+                  >
+                    <TrashIcon />
+                  </button>
+                </div>
+              )}
+              <div className="absolute inset-x-3 bottom-3 rounded-xl bg-surface/95 px-3.5 py-2.5 text-ink shadow-md backdrop-blur-sm">
+                <h2
+                  className="truncate font-bold"
+                  lang={nameOf(item) ? locale : language}
+                >
+                  {/* The link reaches above its label, so it covers the whole picture. */}
+                  <Link
+                    to={`${artPicturePath(item.id)}${suffix}`}
+                    className="after:absolute after:-inset-x-3 after:-bottom-3 after:-top-[100vh] focus-visible:outline-none"
+                  >
+                    {nameOf(item) || t.missingTitle}
+                  </Link>
+                </h2>
+                <p className="truncate text-sm text-muted" lang={locale}>
+                  {item.artists[contentLanguage]}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
       {canEdit && (
         <div data-dock className={dockClass}>
           <Link to={`${artPath}/new${suffix}`} className={dockPrimaryClass}>
