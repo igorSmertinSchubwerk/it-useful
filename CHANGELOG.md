@@ -51,7 +51,7 @@ release.
   only its button carries the colour of its section, and the entry count is
   in small type.
 - New section colours: graphite for the dashboard, blue for IT definitions,
-  dark red for History, a lighter purple for Art and gold for BeerJoy. The MD
+  dark red for History, saffron terracotta for Art and gold for BeerJoy. The MD
   runner keeps its teal.
 - The editor toolbar is a centred panel, rounded like the top menu.
 - Settings has no General card. The interface language is chosen in the top
