@@ -139,8 +139,11 @@ export const beerListSchema = z.object({
   id: z.string(),
   brand: z.string(),
   names: z.partialRecord(languageCodeSchema, z.string()),
+  origins: z.partialRecord(languageCodeSchema, z.string()),
+  kinds: z.partialRecord(languageCodeSchema, z.string()),
   /** The cover. A beer without images has none. */
   imageName: z.string().optional(),
+  strength: z.number(),
   rating: z.number(),
   updatedAt: z.string(),
 })

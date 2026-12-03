@@ -335,7 +335,7 @@ translation for each of `EN`, `DE` and `RU`.
 
 | Method and path | Body | Success |
 | --- | --- | --- |
-| `GET /api/beers` | – | `200` with `id`, `brand`, `names` by language, `rating`, `updatedAt` and the cover as `imageName` per beer. A beer without images has no `imageName`. |
+| `GET /api/beers` | – | `200` with `id`, `brand`, `names`, `origins` and `kinds` by language, `strength`, `rating`, `updatedAt` and the cover as `imageName` per beer. A beer without images has no `imageName`. |
 | `GET /api/beers/{id}` | – | `200` with the complete beer, translations ordered `EN`, `DE`, `RU` |
 | `POST /api/beers` | `{ "brand", "strength", "sugarFree", "rating", "imageNames", "translations": [{ "languageCode", "name", "sort", "kind", "origin", "brewed" }] }` | `201` with the beer and a `Location` header |
 | `PUT /api/beers/{id}` | as `POST` | `200` with the beer |
