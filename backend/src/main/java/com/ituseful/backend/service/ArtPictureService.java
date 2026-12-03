@@ -77,7 +77,13 @@ public class ArtPictureService {
 		var texts = new EnumMap<LanguageCode, ArtPictureText>(LanguageCode.class);
 		request.translations().forEach(translation -> texts.put(
 				translation.languageCode(),
-				new ArtPictureText(translation.name(), translation.artist(), translation.info())
+				new ArtPictureText(
+						translation.name(),
+						translation.artist(),
+						translation.info(),
+						translation.museum(),
+						translation.artistCountry()
+				)
 		));
 		return texts;
 	}

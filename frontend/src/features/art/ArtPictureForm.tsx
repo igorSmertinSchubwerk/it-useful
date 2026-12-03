@@ -33,7 +33,18 @@ import { UnsavedChanges } from '../elements/UnsavedChanges'
 import { artPath, artPicturePath } from '../../utils/paths'
 import { artPictureKeys, artPicturesApi } from './queries'
 
-const fieldNames = ['name', 'artist', 'info'] as const
+const fieldNames = [
+  'name',
+  'artist',
+  'artistCountry',
+  'museum',
+  'info',
+] as const
+const optionalLine = (limit: number, problem: string) =>
+  z
+    .string()
+    .trim()
+    .refine((value) => value.length <= limit, problem)
 const line = z
   .string()
   .trim()
@@ -52,6 +63,8 @@ const pictureSchema = z.object({
         languageCode: z.enum(languages),
         name: line,
         artist: line,
+        artistCountry: optionalLine(100, 'artCountryLimit'),
+        museum: optionalLine(255, 'titleLimit'),
         info: z.string().refine((value) => value.length <= 50_000, 'textLimit'),
       }),
     )
@@ -74,6 +87,8 @@ function initialValues(picture?: ArtPictureDetail): PictureValues {
         languageCode,
         name: saved?.name ?? '',
         artist: saved?.artist ?? '',
+        artistCountry: saved?.artistCountry ?? '',
+        museum: saved?.museum ?? '',
         info: saved?.info ?? '',
       }
     }),
@@ -188,7 +203,7 @@ export function ArtPictureForm({
         >
           <label id={`${id}-label`} htmlFor={id} className={cardLabelClass}>
             {label}
-            {field !== 'info' && (
+            {(field === 'name' || field === 'artist') && (
               <span aria-hidden="true" className="ml-1 text-red-800">
                 *
               </span>
@@ -220,7 +235,7 @@ export function ArtPictureForm({
               id={id}
               {...register(`translations.${index}.${field}`)}
               lang={code.toLowerCase()}
-              aria-required="true"
+              aria-required={field === 'name' || field === 'artist'}
               aria-invalid={!!error}
               aria-describedby={error ? `${id}-error` : undefined}
               className={inputClass}
@@ -274,6 +289,8 @@ export function ArtPictureForm({
           <legend className="sr-only">{t.artMainInfo}</legend>
           {translated('name', t.artName)}
           {translated('artist', t.artArtist)}
+          {translated('artistCountry', t.artArtistCountry)}
+          {translated('museum', t.artMuseum)}
           <div>
             <label htmlFor="art-year" className={cardLabelClass}>
               {t.artYear}

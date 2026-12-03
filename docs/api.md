@@ -301,12 +301,15 @@ and exactly one translation for each of `EN`, `DE` and `RU`.
 - A translation has a `name` and an `artist` of 1–255 characters each and the
   optional Markdown text `info` of at most 50,000 characters. A blank `info`
   is stored and returned as `null`.
+- A translation may also name the `museum` (at most 255 characters) and the
+  `artistCountry` (at most 100). Blank values are stored as `null` and left
+  out of the response.
 
 | Method and path | Body | Success |
 | --- | --- | --- |
-| `GET /api/art-pictures` | – | `200` with `id`, `names` and `artists` by language, `year`, `imageName` and `updatedAt` per picture |
+| `GET /api/art-pictures` | – | `200` with `id`, `names`, `artists` and `museums` by language, `year`, `imageName` and `updatedAt` per picture |
 | `GET /api/art-pictures/{id}` | – | `200` with the complete picture, translations ordered `EN`, `DE`, `RU` |
-| `POST /api/art-pictures` | `{ "year", "imageName", "translations": [{ "languageCode", "name", "artist", "info" }] }` | `201` with the picture and a `Location` header |
+| `POST /api/art-pictures` | `{ "year", "imageName", "translations": [{ "languageCode", "name", "artist", "info", "museum", "artistCountry" }] }` | `201` with the picture and a `Location` header |
 | `PUT /api/art-pictures/{id}` | as `POST` | `200` with the picture |
 | `DELETE /api/art-pictures/{id}` | – | `204`. The image file stays in the upload store. |
 
@@ -316,7 +319,7 @@ that was never uploaded answers `404` with code `image_not_found`.
 Migration `V15` imports ten famous pictures. Their images ship inside the
 application under `art-catalog/images`, and every start copies the ones the
 upload store does not hold yet. `art-catalog/CREDITS.md` names the source of
-each image.
+each image. Migration `V18` adds their museum and the country of their artist.
 
 ## Beer endpoints
 

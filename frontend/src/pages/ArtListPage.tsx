@@ -55,7 +55,12 @@ export function ArtListPage() {
   const locale = contentLanguage.toLowerCase()
   const nameOf = (item: ArtPictureListItem) => item.names[contentLanguage] ?? ''
   const items = selectPictures(query.data ?? [], contentLanguage, search, sort)
-  const columnLabels = { name: t.artName, artist: t.artArtist, year: t.artYear }
+  const columnLabels = {
+    name: t.artName,
+    artist: t.artArtist,
+    year: t.artYear,
+    museum: t.artMuseum,
+  }
   return (
     <div className="min-w-0 space-y-5">
       <div className={cardClass}>
@@ -155,7 +160,7 @@ export function ArtListPage() {
               tabIndex={0}
               className="overflow-auto rounded-b-2xl border-t border-line max-lg:max-h-[70dvh] lg:overflow-visible"
             >
-              <table className="w-full text-left max-lg:min-w-[560px]">
+              <table className="w-full text-left max-lg:min-w-[680px]">
                 <caption className="sr-only">{t.artPictures}</caption>
                 <thead>
                   <tr>
@@ -225,6 +230,12 @@ export function ArtListPage() {
                         {item.artists[contentLanguage]}
                       </td>
                       <td className="px-4 py-4">{item.year}</td>
+                      <td
+                        className="max-w-xs break-words px-4 py-4"
+                        lang={locale}
+                      >
+                        {item.museums[contentLanguage]}
+                      </td>
                       {canEdit && (
                         <td className="w-px px-4 py-4">
                           <div className="flex gap-2">

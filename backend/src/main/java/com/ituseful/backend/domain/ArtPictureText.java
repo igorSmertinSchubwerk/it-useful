@@ -16,13 +16,25 @@ public class ArtPictureText {
 	@Column(columnDefinition = "text")
 	private String info;
 
+	@Column(length = 255)
+	private String museum;
+
+	@Column(name = "artist_country", length = 100)
+	private String artistCountry;
+
 	protected ArtPictureText() {
 	}
 
-	public ArtPictureText(String name, String artist, String info) {
+	public ArtPictureText(String name, String artist, String info, String museum, String artistCountry) {
 		this.name = Element.requireText(name, "name");
 		this.artist = Element.requireText(artist, "artist");
-		this.info = info == null || info.isBlank() ? null : info.trim();
+		this.info = optional(info);
+		this.museum = optional(museum);
+		this.artistCountry = optional(artistCountry);
+	}
+
+	private static String optional(String text) {
+		return text == null || text.isBlank() ? null : text.trim();
 	}
 
 	public String getName() {
@@ -35,5 +47,13 @@ public class ArtPictureText {
 
 	public String getInfo() {
 		return info;
+	}
+
+	public String getMuseum() {
+		return museum;
+	}
+
+	public String getArtistCountry() {
+		return artistCountry;
 	}
 }

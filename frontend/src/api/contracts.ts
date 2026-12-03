@@ -103,6 +103,7 @@ export const artPictureListSchema = z.object({
   id: z.string(),
   names: z.partialRecord(languageCodeSchema, z.string()),
   artists: z.partialRecord(languageCodeSchema, z.string()),
+  museums: z.partialRecord(languageCodeSchema, z.string()),
   year: z.string(),
   imageName: z.string(),
   updatedAt: z.string(),
@@ -117,6 +118,8 @@ export const artPictureDetailSchema = z.object({
       name: z.string(),
       artist: z.string(),
       info: z.string().nullable(),
+      museum: z.string().optional(),
+      artistCountry: z.string().optional(),
     }),
   ),
   createdAt: z.string(),
@@ -132,6 +135,8 @@ export interface ArtPictureWriteRequest {
     name: string
     artist: string
     info: string
+    museum: string
+    artistCountry: string
   }[]
 }
 

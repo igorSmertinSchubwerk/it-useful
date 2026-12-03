@@ -91,9 +91,19 @@ export function ArtPicturePage() {
               <div>
                 <dt className={cardLabelClass}>{t.artArtist}</dt>
                 <dd className="mt-1 text-lg" lang={lang}>
-                  {translation?.artist}
+                  {translation?.artistCountry
+                    ? `${translation.artist} (${translation.artistCountry})`
+                    : translation?.artist}
                 </dd>
               </div>
+              {translation?.museum && (
+                <div>
+                  <dt className={cardLabelClass}>{t.artMuseum}</dt>
+                  <dd className="mt-1 text-lg" lang={lang}>
+                    {translation.museum}
+                  </dd>
+                </div>
+              )}
               <div>
                 <dt className={cardLabelClass}>{t.artYear}</dt>
                 <dd className="mt-1 text-lg">{picture.year}</dd>

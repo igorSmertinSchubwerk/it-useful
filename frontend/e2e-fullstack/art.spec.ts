@@ -33,7 +33,9 @@ test('create, read, edit and delete an art picture through the real API', async 
   ]) {
     await page.getByRole('tab', { name: label }).click()
     await page.getByRole('textbox', { name: 'Name' }).fill(`${code} Scream`)
-    await page.getByRole('textbox', { name: 'Artist' }).fill(`${code} Munch`)
+    await page
+      .getByRole('textbox', { name: 'Artist', exact: true })
+      .fill(`${code} Munch`)
   }
   await page.getByRole('textbox', { name: 'Year' }).fill('c. 1893')
   await page.getByLabel('Choose picture').setInputFiles({

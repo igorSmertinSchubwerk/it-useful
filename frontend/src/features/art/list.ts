@@ -1,6 +1,6 @@
 import type { ArtPictureListItem, LanguageCode } from '../../api/contracts'
 
-export const sortKeys = ['name', 'artist', 'year'] as const
+export const sortKeys = ['name', 'artist', 'year', 'museum'] as const
 export type PictureSort = {
   key: (typeof sortKeys)[number]
   descending: boolean
@@ -28,7 +28,9 @@ export function selectPictures(
   const text = (item: ArtPictureListItem, key: PictureSort['key']) =>
     key === 'year'
       ? item.year
-      : ((key === 'name' ? item.names : item.artists)[language] ?? '')
+      : ({ name: item.names, artist: item.artists, museum: item.museums }[key][
+          language
+        ] ?? '')
   const direction = sort.descending ? -1 : 1
   return items
     .filter((item) =>

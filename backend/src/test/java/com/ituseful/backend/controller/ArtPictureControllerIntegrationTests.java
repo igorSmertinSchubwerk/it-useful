@@ -171,6 +171,43 @@ class ArtPictureControllerIntegrationTests {
 		}
 	}
 
+	@Test
+	void storesTheMuseumAndTheArtistCountryInEveryLanguage() throws Exception {
+		String image = storedImage();
+		String created = mockMvc.perform(post("/api/art-pictures")
+					.contentType(MediaType.APPLICATION_JSON)
+					.content("""
+							{"year": "1889", "imageName": "%s", "translations": [
+							  {"languageCode": "EN", "name": "Irises", "artist": "Vincent van Gogh",
+							   "museum": " Getty Center ", "artistCountry": "Netherlands"},
+							  {"languageCode": "DE", "name": "Schwertlilien", "artist": "Vincent van Gogh",
+							   "museum": "Getty Center", "artistCountry": "Niederlande"},
+							  {"languageCode": "RU", "name": "Ирисы", "artist": "Винсент ван Гог", "museum": "  "}
+							]}
+							""".formatted(image)))
+				.andExpect(status().isCreated())
+				.andExpect(jsonPath("$.translations[0].museum").value("Getty Center"))
+				.andExpect(jsonPath("$.translations[1].artistCountry").value("Niederlande"))
+				.andExpect(jsonPath("$.translations[2].museum").doesNotExist())
+				.andReturn().getResponse().getContentAsString();
+		String id = JsonPath.read(created, "$.id");
+		mockMvc.perform(get("/api/art-pictures"))
+				.andExpect(jsonPath("$[?(@.id == '%s')].museums.DE", id).value("Getty Center"));
+	}
+
+	@Test
+	void theImportedPicturesKnowTheirMuseumAndTheCountryOfTheirArtist() throws Exception {
+		String list = mockMvc.perform(get("/api/art-pictures"))
+				.andExpect(jsonPath("$[?(@.names.EN == 'Mona Lisa')].museums.EN").value("Louvre, Paris"))
+				.andExpect(jsonPath("$[?(@.names.EN == 'The Scream')].museums.RU").value("Национальный музей, Осло"))
+				.andReturn().getResponse().getContentAsString();
+		List<String> mona = JsonPath.read(list, "$[?(@.names.EN == 'Mona Lisa')].id");
+		mockMvc.perform(get("/api/art-pictures/{id}", mona.getFirst()))
+				.andExpect(jsonPath("$.translations[0].artistCountry").value("Italy"))
+				.andExpect(jsonPath("$.translations[1].artistCountry").value("Italien"))
+				.andExpect(jsonPath("$.translations[2].artistCountry").value("Италия"));
+	}
+
 	private String storedImage() throws Exception {
 		String body = mockMvc.perform(multipart("/api/inline-images")
 					.file(new MockMultipartFile("file", "painting.png", "image/png", PNG)))
