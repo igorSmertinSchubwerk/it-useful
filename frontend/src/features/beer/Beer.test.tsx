@@ -83,7 +83,7 @@ function cards() {
     .map((card) => within(card).getByRole('heading').textContent)
 }
 
-test('BeerJoy is the sixth tab and shows every beer as a card with image, name and rating', async () => {
+test('BeerJoy is the fifth tab and shows every beer as a card with image, name and rating', async () => {
   server.use(http.get(api, () => HttpResponse.json(beers)))
   mount()
   const user = userEvent.setup()
@@ -92,7 +92,6 @@ test('BeerJoy is the sixth tab and shows every beer as a card with image, name a
       .getAllByRole('link')
       .map((link) => link.textContent),
   ).toEqual([
-    'Dashboard',
     'IT definitions',
     'MD runner',
     'History',

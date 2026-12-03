@@ -115,9 +115,12 @@ for (const theme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: theme })
     await page.setViewportSize({ width: 375, height: 812 })
     await page.goto('/art')
+    // On a phone the section links sit in the burger menu.
+    await page.getByRole('button', { name: 'Menu' }).click()
     await expect(
       page.getByRole('link', { name: 'Art', exact: true }),
     ).toHaveAttribute('aria-current', 'page')
+    await page.keyboard.press('Escape')
     await expect(page.locator('[data-section]')).toHaveAttribute(
       'data-section',
       'art',

@@ -124,7 +124,6 @@ test('Art is a tab and its table shows name, artist and year and sorts by each',
       .getAllByRole('link')
       .map((link) => link.textContent),
   ).toEqual([
-    'Dashboard',
     'IT definitions',
     'MD runner',
     'History',

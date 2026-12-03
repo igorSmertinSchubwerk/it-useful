@@ -65,7 +65,6 @@ test('History is a tab and lists the articles by title in the chosen language', 
       .getAllByRole('link')
       .map((link) => link.textContent),
   ).toEqual([
-    'Dashboard',
     'IT definitions',
     'MD runner',
     'History',

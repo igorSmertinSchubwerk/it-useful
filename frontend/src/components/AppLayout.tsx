@@ -4,7 +4,7 @@ import { useI18n } from '../i18n/context'
 import { LanguageMenu } from './LanguageSelector'
 import { ThemeToggle } from './ThemeToggle'
 import { useAuthentication } from '../features/auth/context'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import {
   artPath,
   beerJoyPath,
@@ -14,7 +14,7 @@ import {
 } from '../utils/paths'
 import { sectionOf } from '../utils/sections'
 import { HeaderMenu, iconButtonClass } from './HeaderMenu'
-import { AccountIcon, SettingsIcon } from './icons'
+import { AccountIcon, MenuIcon, SettingsIcon } from './icons'
 
 const dockLinkClass =
   'rounded-full px-4 py-2 font-semibold hover:bg-dock-ink/15 aria-[current=page]:bg-dock-active aria-[current=page]:text-dock-active-ink'
@@ -25,10 +25,20 @@ export function AppLayout() {
   const { pathname } = useLocation()
   const { state, logout, loggingOut } = useAuthentication()
   const [logoutFailed, setLogoutFailed] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  // A new page closes the menu, also after Back or Forward.
+  const [menuPage, setMenuPage] = useState(pathname)
+  if (menuPage !== pathname) {
+    setMenuPage(pathname)
+    setMenuOpen(false)
+  }
+  const navId = useId()
+  const nav = useRef<HTMLElement>(null)
+  const menuButton = useRef<HTMLButtonElement>(null)
   const root = useRef<HTMLDivElement>(null)
   const header = useRef<HTMLElement>(null)
-  // Sticky toolbars sit below the header dock. Its height changes when it
-  // wraps, and on phones it scrolls away, so the page measures it.
+  // Sticky toolbars sit below the header dock. Its height changes when the
+  // menu opens or the dock wraps, so the page measures it.
   useEffect(() => {
     const node = header.current!
     const measure = () => {
@@ -43,6 +53,17 @@ export function AppLayout() {
     observer.observe(node)
     return () => observer.disconnect()
   }, [])
+  useEffect(() => {
+    if (!menuOpen) return
+    nav.current?.querySelector('a')?.focus()
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setMenuOpen(false)
+      menuButton.current?.focus()
+    }
+    document.addEventListener('keydown', closeOnEscape)
+    return () => document.removeEventListener('keydown', closeOnEscape)
+  }, [menuOpen])
   return (
     <div
       ref={root}
@@ -57,20 +78,27 @@ export function AppLayout() {
       </a>
       <header
         ref={header}
-        className="relative z-30 px-3 pt-4 sm:sticky sm:top-5 sm:px-6"
+        className="sticky top-3 z-30 px-3 pt-4 sm:top-5 sm:px-6"
       >
-        <div className="mx-auto flex w-fit max-w-full flex-wrap items-center justify-center gap-1 rounded-3xl bg-dock p-2 text-dock-ink shadow-[0_22px_48px_-14px_rgb(15_23_42/0.45),0_6px_16px_-6px_rgb(15_23_42/0.25)] ring-1 ring-black/5 sm:rounded-full">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-1 rounded-3xl bg-dock p-2 text-dock-ink shadow-[0_22px_48px_-14px_rgb(15_23_42/0.45),0_6px_16px_-6px_rgb(15_23_42/0.25)] ring-1 ring-black/5 lg:w-fit lg:max-w-full lg:justify-center lg:rounded-full">
           <NavLink
             to="/"
-            className="rounded-full px-3 py-2 text-lg font-extrabold tracking-tight"
+            onClick={() => setMenuOpen(false)}
+            className="mr-auto rounded-full px-3 py-2 text-lg font-extrabold tracking-tight lg:mr-0"
           >
             Magpie
           </NavLink>
           {state.status === 'signedIn' && (
-            <nav aria-label={t.nav} className="flex flex-wrap gap-1">
-              <NavLink to="/" end className={dockLinkClass}>
-                {t.dashboard}
-              </NavLink>
+            // Below the large breakpoint the links fold into the burger menu, as a panel inside the dock.
+            <nav
+              ref={nav}
+              id={navId}
+              aria-label={t.nav}
+              className={`${menuOpen ? 'flex' : 'max-lg:hidden'} order-last w-full flex-col gap-1 border-t border-dock-ink/20 pt-2 lg:order-none lg:flex lg:w-auto lg:flex-row lg:flex-wrap lg:border-0 lg:pt-0`}
+              onClick={(event) => {
+                if ((event.target as Element).closest('a')) setMenuOpen(false)
+              }}
+            >
               <NavLink to={definitionsPath} className={dockLinkClass}>
                 {t.itDefinitions}
               </NavLink>
@@ -122,6 +150,18 @@ export function AppLayout() {
                     </>
                   )}
                 </HeaderMenu>
+                <button
+                  ref={menuButton}
+                  type="button"
+                  aria-label={t.menu}
+                  title={t.menu}
+                  aria-expanded={menuOpen}
+                  aria-controls={navId}
+                  className={`${iconButtonClass} lg:hidden`}
+                  onClick={() => setMenuOpen(!menuOpen)}
+                >
+                  <MenuIcon />
+                </button>
               </>
             )}
           </div>

@@ -70,7 +70,7 @@ function headerControls() {
     .filter((label) => !label?.endsWith('navigation'))
 }
 
-test('the header ends with theme, language, settings, and account icons', async () => {
+test('the header ends with theme, language, settings, account and menu buttons', async () => {
   const router = renderApp('/')
   const user = userEvent.setup()
   expect(
@@ -82,6 +82,7 @@ test('the header ends with theme, language, settings, and account icons', async 
     'Interface language',
     'Settings',
     'Account',
+    'Menu',
   ])
 
   await user.click(screen.getByRole('button', { name: 'Account' }))

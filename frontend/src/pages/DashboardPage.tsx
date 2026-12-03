@@ -285,10 +285,9 @@ export function DashboardPage() {
   const { t } = useI18n()
   return (
     <>
-      <h1 className="text-5xl font-extrabold tracking-tight sm:text-6xl">
-        {t.dashboard}
-      </h1>
-      <div className="mt-8 grid gap-4">
+      {/* The page keeps its title for screen readers, the site name in the dock already shows where you are. */}
+      <h1 className="sr-only">{t.dashboard}</h1>
+      <div className="grid gap-4">
         <DefinitionsCard />
         <MdRunnerCard />
         <HistoryCard />
