@@ -9,6 +9,7 @@ import { mdMessages } from './mdMessages'
 import { historyMessages } from './historyMessages'
 import { artMessages } from './artMessages'
 import { beerMessages } from './beerMessages'
+import { plantMessages } from './plantMessages'
 export type UiLanguage = 'en' | 'de' | 'ru'
 
 const en = {
@@ -23,6 +24,7 @@ const en = {
   ...historyMessages.en,
   ...artMessages.en,
   ...beerMessages.en,
+  ...plantMessages.en,
   skip: 'Skip to content',
   nav: 'Main navigation',
   menu: 'Menu',
@@ -61,6 +63,9 @@ const en = {
   errorHistoryArticleMissing: 'This article was not found.',
   errorArtPictureMissing: 'This picture was not found.',
   errorBeerMissing: 'This beer was not found.',
+  errorPlantMissing: 'This plant was not found.',
+  errorPlantCareEntryMissing: 'This calendar entry was not found.',
+  errorPlantNumberTaken: 'Another plant already has this number.',
   errorImage: 'Choose a valid JPEG, PNG, or WebP image.',
   errorSlug: 'Another definition already uses this title.',
   errorOrder: 'This image position is already in use.',
@@ -91,6 +96,7 @@ export const messages: Record<UiLanguage, Messages> = {
     ...historyMessages.de,
     ...artMessages.de,
     ...beerMessages.de,
+    ...plantMessages.de,
     skip: 'Zum Inhalt springen',
     nav: 'Hauptnavigation',
     menu: 'Menü',
@@ -130,6 +136,9 @@ export const messages: Record<UiLanguage, Messages> = {
     errorHistoryArticleMissing: 'Dieser Artikel wurde nicht gefunden.',
     errorArtPictureMissing: 'Dieses Bild wurde nicht gefunden.',
     errorBeerMissing: 'Dieses Bier wurde nicht gefunden.',
+    errorPlantMissing: 'Diese Pflanze wurde nicht gefunden.',
+    errorPlantCareEntryMissing: 'Dieser Kalendereintrag wurde nicht gefunden.',
+    errorPlantNumberTaken: 'Eine andere Pflanze hat bereits diese Nummer.',
     errorImage: 'Wähle ein gültiges JPEG-, PNG- oder WebP-Bild.',
     errorSlug: 'Eine andere Definition verwendet diesen Titel bereits.',
     errorOrder: 'Diese Bildposition wird bereits verwendet.',
@@ -158,6 +167,7 @@ export const messages: Record<UiLanguage, Messages> = {
     ...historyMessages.ru,
     ...artMessages.ru,
     ...beerMessages.ru,
+    ...plantMessages.ru,
     skip: 'Перейти к содержимому',
     nav: 'Основная навигация',
     menu: 'Меню',
@@ -196,6 +206,9 @@ export const messages: Record<UiLanguage, Messages> = {
     errorHistoryArticleMissing: 'Эта статья не найдена.',
     errorArtPictureMissing: 'Эта картина не найдена.',
     errorBeerMissing: 'Это пиво не найдено.',
+    errorPlantMissing: 'Это растение не найдено.',
+    errorPlantCareEntryMissing: 'Эта запись календаря не найдена.',
+    errorPlantNumberTaken: 'У другого растения уже есть этот номер.',
     errorImage: 'Выбери корректное изображение JPEG, PNG или WebP.',
     errorSlug: 'Этот заголовок уже используется другим определением.',
     errorOrder: 'Эта позиция изображения уже занята.',

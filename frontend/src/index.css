@@ -153,6 +153,20 @@
   --color-dock-active-ink: #854d0e;
 }
 
+[data-section='plants'] {
+  --color-canvas: #f4f8ec;
+  --color-surface: #ffffff;
+  --color-ink: #1f2a0a;
+  --color-muted: #4a5d24;
+  --color-brand: #3f6212;
+  --color-line: #d4e3b8;
+  --color-on-brand: #ffffff;
+  --color-dock: #3f6212;
+  --color-dock-ink: #ffffff;
+  --color-dock-active: #ffffff;
+  --color-dock-active-ink: #3f6212;
+}
+
 [data-section='settings'] {
   --color-canvas: #f3f4f6;
   --color-surface: #ffffff;
@@ -249,6 +263,20 @@
   --color-dock-ink: #ffffff;
   --color-dock-active: #ffffff;
   --color-dock-active-ink: #713f12;
+}
+
+:root[data-theme='dark'] [data-section='plants'] {
+  --color-canvas: #0f1608;
+  --color-surface: #1a2410;
+  --color-ink: #ecf5dc;
+  --color-muted: #b9cf94;
+  --color-brand: #b5d67a;
+  --color-line: #34481c;
+  --color-on-brand: #1f2a0a;
+  --color-dock: #3f6212;
+  --color-dock-ink: #ffffff;
+  --color-dock-active: #ffffff;
+  --color-dock-active-ink: #3f6212;
 }
 
 :root[data-theme='dark'] [data-section='settings'] {

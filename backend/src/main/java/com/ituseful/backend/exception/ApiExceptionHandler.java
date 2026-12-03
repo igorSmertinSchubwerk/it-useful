@@ -90,6 +90,24 @@ public class ApiExceptionHandler {
 		return response(HttpStatus.NOT_FOUND, exception.getMessage(), "beer_not_found", request);
 	}
 
+	@ExceptionHandler(PlantNotFoundException.class)
+	ResponseEntity<ProblemDetail> handlePlantNotFound(PlantNotFoundException exception, HttpServletRequest request) {
+		return response(HttpStatus.NOT_FOUND, exception.getMessage(), "plant_not_found", request);
+	}
+
+	@ExceptionHandler(PlantCareEntryNotFoundException.class)
+	ResponseEntity<ProblemDetail> handlePlantCareEntryNotFound(
+			PlantCareEntryNotFoundException exception,
+			HttpServletRequest request
+	) {
+		return response(HttpStatus.NOT_FOUND, exception.getMessage(), "plant_care_entry_not_found", request);
+	}
+
+	@ExceptionHandler(PlantNumberTakenException.class)
+	ResponseEntity<ProblemDetail> handlePlantNumberTaken(PlantNumberTakenException exception, HttpServletRequest request) {
+		return response(HttpStatus.CONFLICT, exception.getMessage(), "plant_number_taken", request);
+	}
+
 	@ExceptionHandler(ImageNotFoundException.class)
 	ResponseEntity<ProblemDetail> handleImageNotFound(ImageNotFoundException exception, HttpServletRequest request) {
 		return response(HttpStatus.NOT_FOUND, exception.getMessage(), "image_not_found", request);

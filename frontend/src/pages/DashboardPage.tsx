@@ -10,6 +10,7 @@ import { useBeers } from '../features/beer/queries'
 import { beerTitle } from '../features/beer/list'
 import { useHistoryArticles } from '../features/history/queries'
 import { useMdFiles } from '../features/mdFiles/queries'
+import { usePlants } from '../features/plants/queries'
 import type { Section } from '../utils/sections'
 import {
   artPath,
@@ -22,6 +23,8 @@ import {
   historyPath,
   mdFilePath,
   mdRunnerPath,
+  plantPath,
+  plantsPath,
 } from '../utils/paths'
 
 const alertChip =
@@ -281,6 +284,39 @@ function BeerJoyCard() {
   )
 }
 
+function PlantsCard() {
+  const { t, language } = useI18n()
+  const query = usePlants()
+  return (
+    <SectionCard
+      id="dashboard-plants"
+      section="plants"
+      title={t.plants}
+      linkLabel={t.openPlants}
+      to={plantsPath}
+      query={query}
+      loading={t.plantsLoading}
+      count={
+        query.data &&
+        formatCount(language, query.data.length, {
+          one: t.plantsOne,
+          few: t.plantsFew,
+          many: t.plantsMany,
+          other: t.plantsOther,
+        })
+      }
+      empty={t.plantsEmpty}
+      latest={[...(query.data ?? [])]
+        .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+        .slice(0, 3)
+        .map((item) => ({
+          to: plantPath(item.id),
+          label: item.names.EN ?? '',
+        }))}
+    />
+  )
+}
+
 export function DashboardPage() {
   const { t } = useI18n()
   return (
@@ -293,6 +329,7 @@ export function DashboardPage() {
         <HistoryCard />
         <ArtCard />
         <BeerJoyCard />
+        <PlantsCard />
       </div>
     </>
   )

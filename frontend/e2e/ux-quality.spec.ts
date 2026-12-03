@@ -35,6 +35,7 @@ test.beforeEach(async ({ page }) => {
     route.fulfill({ json: [] }),
   )
   await page.route('**/api/beers', (route) => route.fulfill({ json: [] }))
+  await page.route('**/api/plants', (route) => route.fulfill({ json: [] }))
   await page.route('**/api/elements', (route) =>
     route.fulfill({
       json: [
@@ -245,9 +246,9 @@ test('dashboard shows each section as one low row with a short Open button', asy
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto('/')
   const tiles = page.locator('[data-tile]')
-  await expect(tiles).toHaveCount(5)
+  await expect(tiles).toHaveCount(6)
   const boxes = await Promise.all(
-    [0, 1, 2, 3, 4].map(
+    [0, 1, 2, 3, 4, 5].map(
       async (index) => (await tiles.nth(index).boundingBox())!,
     ),
   )

@@ -12,6 +12,10 @@ export const server = setupServer(
   ),
   http.get('http://localhost/api/art-pictures', () => HttpResponse.json([])),
   http.get('http://localhost/api/beers', () => HttpResponse.json([])),
+  http.get('http://localhost/api/plants', () => HttpResponse.json([])),
+  http.get('http://localhost/api/plant-care-entries', () =>
+    HttpResponse.json([]),
+  ),
   http.get('http://localhost/api/elements/:id', ({ params }) =>
     HttpResponse.json({ ...elementFixture, id: params.id }),
   ),

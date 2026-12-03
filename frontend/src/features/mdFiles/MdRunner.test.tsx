@@ -38,6 +38,7 @@ test('MD runner is a tab and lists the stored files', async () => {
     'History',
     'Art',
     'BeerJoy',
+    'Plants',
   ])
   expect(
     await screen.findByRole('link', { name: 'Deploy notes' }),

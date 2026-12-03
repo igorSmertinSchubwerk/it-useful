@@ -11,6 +11,7 @@ import {
   definitionsPath,
   historyPath,
   mdRunnerPath,
+  plantsPath,
 } from '../utils/paths'
 import { sectionOf } from '../utils/sections'
 import { HeaderMenu, iconButtonClass } from './HeaderMenu'
@@ -113,6 +114,9 @@ export function AppLayout() {
               </NavLink>
               <NavLink to={beerJoyPath} className={dockLinkClass}>
                 {t.beerJoy}
+              </NavLink>
+              <NavLink to={plantsPath} className={dockLinkClass}>
+                {t.plants}
               </NavLink>
             </nav>
           )}

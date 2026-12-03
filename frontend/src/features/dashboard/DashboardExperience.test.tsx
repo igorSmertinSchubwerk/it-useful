@@ -137,6 +137,7 @@ test('main menu has six tabs and the settings icon opens Settings', async () => 
     'History',
     'Art',
     'BeerJoy',
+    'Plants',
   ])
   expect(
     within(main).getByRole('link', { name: 'IT definitions' }),

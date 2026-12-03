@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 import java.io.IOException;
 
 /**
- * Supplies the images of the imported beers and art pictures.
+ * Supplies the images of the imported beers, art pictures and plants.
  * The entries arrive through database migrations, which cannot write files,
  * so every start copies the images that the upload store does not hold yet.
  */
@@ -27,7 +27,7 @@ public class CatalogImages implements ApplicationRunner {
 
 	@Override
 	public void run(ApplicationArguments args) throws IOException {
-		for (String catalog : new String[] {"beer-catalog", "art-catalog"}) {
+		for (String catalog : new String[] {"beer-catalog", "art-catalog", "plant-catalog"}) {
 			for (Resource image : resources.getResources("classpath:" + catalog + "/images/*.jpg")) {
 				storageService.restore(image.getFilename(), image);
 			}

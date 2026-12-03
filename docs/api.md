@@ -352,6 +352,38 @@ under `beer-catalog/images`, and every start copies the ones the upload store
 does not hold yet. `beer-catalog/CREDITS.md` names the author and licence of
 each photo.
 
+## Plant endpoints
+
+A plant has an `id`, `createdAt`, `updatedAt`, a unique `number` from 1 to
+9999, an optional `latinName` of at most 255 characters, up to five
+`imageNames` (the first one is the cover) and exactly one translation for each
+of `EN`, `DE` and `RU`. A translation has a `name` of 1–255 characters and the
+optional Markdown texts `passport` and `care` of at most 50,000 characters
+each.
+
+| Method and path | Body | Success |
+| --- | --- | --- |
+| `GET /api/plants` | – | `200` with `id`, `number`, `names` by language, `latinName`, the cover as `imageName` and `updatedAt` per plant, ordered by number |
+| `GET /api/plants/{id}` | – | `200` with the complete plant, translations ordered `EN`, `DE`, `RU` |
+| `POST /api/plants` | `{ "number", "latinName", "imageNames", "translations": [{ "languageCode", "name", "passport", "care" }] }` | `201` with the plant and a `Location` header |
+| `PUT /api/plants/{id}` | as `POST` | `200` with the plant |
+| `DELETE /api/plants/{id}` | – | `204`. Its calendar entries are deleted with it. |
+| `POST /api/plants/{id}/care-entries` | `{ "kind", "dueOn", "doneOn" }` | `201` with the new calendar entry |
+| `GET /api/plant-care-entries` | – | `200` with every calendar entry by `dueOn` and plant number: `id`, `plantId`, `plantNumber`, `plantNames`, `dueOn`, `kind`, `doneOn` and `texts` by language (`location`, `action`, `precaution`, `note`) |
+| `PUT /api/plant-care-entries/{id}/done` | `{ "doneOn" }`, a day or `null` | `200` with the entry |
+
+`kind` is `CHECK`, `WATER`, `SKIP`, `VISUAL` or `REPOT`. An entry counts as
+done once it has a `doneOn` day. Days are written as `2026-12-03`.
+
+An unknown plant answers `404` with code `plant_not_found`, an unknown entry
+with `plant_care_entry_not_found`. A `number` that another plant has answers
+`409` with code `plant_number_taken`.
+
+Migration `V17` imports the 22 plants of the passports from 22.11.2026 with two
+photos each, and their care calendar of 146 entries until 30.12.2026. The
+photos ship under `plant-catalog/images` and are copied to the upload store at
+start, as the beer photos are.
+
 ## Inline image endpoints
 
 Images placed inside a Markdown text, in a definition or an MD runner file. The

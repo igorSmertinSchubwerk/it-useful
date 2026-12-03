@@ -70,6 +70,7 @@ test('History is a tab and lists the articles by title in the chosen language', 
     'History',
     'Art',
     'BeerJoy',
+    'Plants',
   ])
   await screen.findByRole('link', { name: 'ENIAC' })
   const table = screen.getByRole('table')

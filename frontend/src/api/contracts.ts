@@ -140,6 +140,74 @@ export interface ArtPictureWriteRequest {
   }[]
 }
 
+export const plantListSchema = z.object({
+  id: z.string(),
+  number: z.number(),
+  names: z.partialRecord(languageCodeSchema, z.string()),
+  /** A plant that is not identified yet has no Latin name. */
+  latinName: z.string().optional(),
+  /** The cover. A plant without photos has none. */
+  imageName: z.string().optional(),
+  updatedAt: z.string(),
+})
+export const plantDetailSchema = z.object({
+  id: z.string(),
+  number: z.number(),
+  latinName: z.string().optional(),
+  imageNames: z.array(z.string()),
+  translations: z.array(
+    z.object({
+      languageCode: languageCodeSchema,
+      name: z.string(),
+      passport: z.string().optional(),
+      care: z.string().optional(),
+    }),
+  ),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+})
+export const plantCareKinds = [
+  'CHECK',
+  'WATER',
+  'SKIP',
+  'VISUAL',
+  'REPOT',
+] as const
+export const plantCareEntrySchema = z.object({
+  id: z.string(),
+  plantId: z.string(),
+  plantNumber: z.number(),
+  plantNames: z.partialRecord(languageCodeSchema, z.string()),
+  dueOn: z.string(),
+  kind: z.enum(plantCareKinds),
+  /** The day it was done. A planned entry has none. */
+  doneOn: z.string().optional(),
+  texts: z.partialRecord(
+    languageCodeSchema,
+    z.object({
+      location: z.string().optional(),
+      action: z.string().optional(),
+      precaution: z.string().optional(),
+      note: z.string().optional(),
+    }),
+  ),
+})
+export type PlantListItem = z.infer<typeof plantListSchema>
+export type PlantDetail = z.infer<typeof plantDetailSchema>
+export type PlantCareEntry = z.infer<typeof plantCareEntrySchema>
+export type PlantCareKind = (typeof plantCareKinds)[number]
+export interface PlantWriteRequest {
+  number: number
+  latinName: string | null
+  imageNames: string[]
+  translations: {
+    languageCode: LanguageCode
+    name: string
+    passport: string
+    care: string
+  }[]
+}
+
 export const beerListSchema = z.object({
   id: z.string(),
   brand: z.string(),
