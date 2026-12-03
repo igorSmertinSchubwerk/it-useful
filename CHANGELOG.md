@@ -7,6 +7,16 @@ release.
 
 ### Changed
 
+- The dock has no Dashboard link and the dashboard no visible title. The site
+  name leads to the dashboard.
+- On phones and tablets the dock stays on top and keeps the section links in a
+  burger menu at its right end.
+- The text style menu of the editor shows its arrow beside the label and opens
+  a rounded list in the section colours.
+- The BeerJoy table shows country, kind and strength, and sorts by every
+  column.
+- The Art table shows the museum and sorts by every column. A picture names
+  the country of its artist, for example "Leonardo da Vinci (Italy)".
 - The definition form is split into cards with a language switch, a visual
   editor for explanation and examples that still saves Markdown, and a
   two-button dock for Cancel and Save.
@@ -66,6 +76,11 @@ release.
 
 ### Added
 
+- Plants: a seventh section in leaf green with the 22 house plants of the
+  passports, each with two photos, passport and care in English, German and
+  Russian. It switches between gallery and table, a plant page shows its own
+  calendar, and the care calendar lists every check and watering by date.
+  Entries can be marked done, and a watering can be logged on the day.
 - Art and BeerJoy switch between a gallery and a table, and open as a gallery.
   The choice stays in the page link. A gallery card shows the image with the
   name on a light label and the year or rating on a chip. Art pictures are

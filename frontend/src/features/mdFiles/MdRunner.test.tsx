@@ -33,12 +33,12 @@ test('MD runner is a tab and lists the stored files', async () => {
       .getAllByRole('link')
       .map((link) => link.textContent),
   ).toEqual([
-    'Dashboard',
     'IT definitions',
     'MD runner',
     'History',
     'Art',
     'BeerJoy',
+    'Plants',
   ])
   expect(
     await screen.findByRole('link', { name: 'Deploy notes' }),

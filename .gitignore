@@ -36,3 +36,6 @@ logs/
 test-results/
 playwright-report/
 .cache/
+
+# Owner's source files for imported content, kept local
+docs/files/

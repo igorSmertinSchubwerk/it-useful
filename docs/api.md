@@ -301,12 +301,15 @@ and exactly one translation for each of `EN`, `DE` and `RU`.
 - A translation has a `name` and an `artist` of 1–255 characters each and the
   optional Markdown text `info` of at most 50,000 characters. A blank `info`
   is stored and returned as `null`.
+- A translation may also name the `museum` (at most 255 characters) and the
+  `artistCountry` (at most 100). Blank values are stored as `null` and left
+  out of the response.
 
 | Method and path | Body | Success |
 | --- | --- | --- |
-| `GET /api/art-pictures` | – | `200` with `id`, `names` and `artists` by language, `year`, `imageName` and `updatedAt` per picture |
+| `GET /api/art-pictures` | – | `200` with `id`, `names`, `artists` and `museums` by language, `year`, `imageName` and `updatedAt` per picture |
 | `GET /api/art-pictures/{id}` | – | `200` with the complete picture, translations ordered `EN`, `DE`, `RU` |
-| `POST /api/art-pictures` | `{ "year", "imageName", "translations": [{ "languageCode", "name", "artist", "info" }] }` | `201` with the picture and a `Location` header |
+| `POST /api/art-pictures` | `{ "year", "imageName", "translations": [{ "languageCode", "name", "artist", "info", "museum", "artistCountry" }] }` | `201` with the picture and a `Location` header |
 | `PUT /api/art-pictures/{id}` | as `POST` | `200` with the picture |
 | `DELETE /api/art-pictures/{id}` | – | `204`. The image file stays in the upload store. |
 
@@ -316,7 +319,7 @@ that was never uploaded answers `404` with code `image_not_found`.
 Migration `V15` imports ten famous pictures. Their images ship inside the
 application under `art-catalog/images`, and every start copies the ones the
 upload store does not hold yet. `art-catalog/CREDITS.md` names the source of
-each image.
+each image. Migration `V18` adds their museum and the country of their artist.
 
 ## Beer endpoints
 
@@ -335,7 +338,7 @@ translation for each of `EN`, `DE` and `RU`.
 
 | Method and path | Body | Success |
 | --- | --- | --- |
-| `GET /api/beers` | – | `200` with `id`, `brand`, `names` by language, `rating`, `updatedAt` and the cover as `imageName` per beer. A beer without images has no `imageName`. |
+| `GET /api/beers` | – | `200` with `id`, `brand`, `names`, `origins` and `kinds` by language, `strength`, `rating`, `updatedAt` and the cover as `imageName` per beer. A beer without images has no `imageName`. |
 | `GET /api/beers/{id}` | – | `200` with the complete beer, translations ordered `EN`, `DE`, `RU` |
 | `POST /api/beers` | `{ "brand", "strength", "sugarFree", "rating", "imageNames", "translations": [{ "languageCode", "name", "sort", "kind", "origin", "brewed" }] }` | `201` with the beer and a `Location` header |
 | `PUT /api/beers/{id}` | as `POST` | `200` with the beer |
@@ -348,6 +351,38 @@ Migration `V12` imports 48 beers. Their photos ship inside the application
 under `beer-catalog/images`, and every start copies the ones the upload store
 does not hold yet. `beer-catalog/CREDITS.md` names the author and licence of
 each photo.
+
+## Plant endpoints
+
+A plant has an `id`, `createdAt`, `updatedAt`, a unique `number` from 1 to
+9999, an optional `latinName` of at most 255 characters, up to five
+`imageNames` (the first one is the cover) and exactly one translation for each
+of `EN`, `DE` and `RU`. A translation has a `name` of 1–255 characters and the
+optional Markdown texts `passport` and `care` of at most 50,000 characters
+each.
+
+| Method and path | Body | Success |
+| --- | --- | --- |
+| `GET /api/plants` | – | `200` with `id`, `number`, `names` by language, `latinName`, the cover as `imageName` and `updatedAt` per plant, ordered by number |
+| `GET /api/plants/{id}` | – | `200` with the complete plant, translations ordered `EN`, `DE`, `RU` |
+| `POST /api/plants` | `{ "number", "latinName", "imageNames", "translations": [{ "languageCode", "name", "passport", "care" }] }` | `201` with the plant and a `Location` header |
+| `PUT /api/plants/{id}` | as `POST` | `200` with the plant |
+| `DELETE /api/plants/{id}` | – | `204`. Its calendar entries are deleted with it. |
+| `POST /api/plants/{id}/care-entries` | `{ "kind", "dueOn", "doneOn" }` | `201` with the new calendar entry |
+| `GET /api/plant-care-entries` | – | `200` with every calendar entry by `dueOn` and plant number: `id`, `plantId`, `plantNumber`, `plantNames`, `dueOn`, `kind`, `doneOn` and `texts` by language (`location`, `action`, `precaution`, `note`) |
+| `PUT /api/plant-care-entries/{id}/done` | `{ "doneOn" }`, a day or `null` | `200` with the entry |
+
+`kind` is `CHECK`, `WATER`, `SKIP`, `VISUAL` or `REPOT`. An entry counts as
+done once it has a `doneOn` day. Days are written as `2026-12-03`.
+
+An unknown plant answers `404` with code `plant_not_found`, an unknown entry
+with `plant_care_entry_not_found`. A `number` that another plant has answers
+`409` with code `plant_number_taken`.
+
+Migration `V17` imports the 22 plants of the passports from 22.11.2026 with two
+photos each, and their care calendar of 146 entries until 30.12.2026. The
+photos ship under `plant-catalog/images` and are copied to the upload store at
+start, as the beer photos are.
 
 ## Inline image endpoints
 

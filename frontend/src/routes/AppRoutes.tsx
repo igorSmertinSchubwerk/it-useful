@@ -17,6 +17,10 @@ import { ArtEditorPage } from '../pages/ArtEditorPage'
 import { BeerListPage } from '../pages/BeerListPage'
 import { BeerPage } from '../pages/BeerPage'
 import { BeerEditorPage } from '../pages/BeerEditorPage'
+import { PlantCalendarPage } from '../pages/PlantCalendarPage'
+import { PlantEditorPage } from '../pages/PlantEditorPage'
+import { PlantListPage } from '../pages/PlantListPage'
+import { PlantPage } from '../pages/PlantPage'
 import { NotFoundPage } from '../pages/NotFoundPage'
 import { SignInPage } from '../pages/SignInPage'
 import { AcceptInvitationPage } from '../pages/AcceptInvitationPage'
@@ -146,6 +150,25 @@ export function AppRoutes() {
             element={
               <AdminOnly>
                 <BeerEditorPage mode="edit" />
+              </AdminOnly>
+            }
+          />
+          <Route path="plants" element={<PlantListPage />} />
+          <Route path="plants/calendar" element={<PlantCalendarPage />} />
+          <Route
+            path="plants/new"
+            element={
+              <AdminOnly>
+                <PlantEditorPage mode="create" />
+              </AdminOnly>
+            }
+          />
+          <Route path="plants/:id" element={<PlantPage />} />
+          <Route
+            path="plants/:id/edit"
+            element={
+              <AdminOnly>
+                <PlantEditorPage mode="edit" />
               </AdminOnly>
             }
           />

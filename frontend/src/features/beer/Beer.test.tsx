@@ -14,7 +14,10 @@ const beers = [
     id: 'westmalle-id',
     brand: 'Westmalle',
     names: { EN: 'Dubbel', DE: 'Dubbel', RU: 'Дюббель' },
+    origins: { EN: 'Belgium', DE: 'Belgien', RU: 'Бельгия' },
+    kinds: { EN: 'dark', DE: 'dunkel', RU: 'тёмное' },
     imageName: cover,
+    strength: 7,
     rating: 9,
     updatedAt: '2026-11-02T10:00:00Z',
   },
@@ -22,6 +25,9 @@ const beers = [
     id: 'sol-id',
     brand: 'Sol',
     names: {},
+    origins: { EN: 'Mexico', DE: 'Mexiko', RU: 'Мексика' },
+    kinds: { EN: 'light', DE: 'hell', RU: 'светлое' },
+    strength: 4.2,
     rating: 6.5,
     updatedAt: '2026-11-01T10:00:00Z',
   },
@@ -77,7 +83,7 @@ function cards() {
     .map((card) => within(card).getByRole('heading').textContent)
 }
 
-test('BeerJoy is the sixth tab and shows every beer as a card with image, name and rating', async () => {
+test('BeerJoy is the fifth tab and shows every beer as a card with image, name and rating', async () => {
   server.use(http.get(api, () => HttpResponse.json(beers)))
   mount()
   const user = userEvent.setup()
@@ -86,12 +92,12 @@ test('BeerJoy is the sixth tab and shows every beer as a card with image, name a
       .getAllByRole('link')
       .map((link) => link.textContent),
   ).toEqual([
-    'Dashboard',
     'IT definitions',
     'MD runner',
     'History',
     'Art',
     'BeerJoy',
+    'Plants',
   ])
   const link = await screen.findByRole('link', { name: 'Westmalle Dubbel' })
   expect(link).toHaveAttribute('href', '/beerjoy/westmalle-id')
@@ -131,10 +137,9 @@ test('BeerJoy switches from the gallery to a table with name and rating and back
       .getAllByRole('row')
       .slice(1)
       .map((row) =>
-        within(row)
-          .getAllByRole('cell')
-          .slice(0, 2)
-          .map((cell) => cell.textContent),
+        [0, 4].map(
+          (column) => within(row).getAllByRole('cell')[column].textContent,
+        ),
       ),
   ).toEqual([
     ['Sol', '6.5'],
@@ -146,6 +151,52 @@ test('BeerJoy switches from the gallery to a table with name and rating and back
   await user.click(screen.getByRole('radio', { name: 'Gallery' }))
   expect(router.state.location.search).toBe('')
   expect(cards()).toEqual(['Sol', 'Westmalle Dubbel'])
+})
+
+test('the beer table shows country, kind, strength and rating and sorts by each', async () => {
+  server.use(http.get(api, () => HttpResponse.json(beers)))
+  mount('/beerjoy?view=table')
+  const user = userEvent.setup()
+  const table = await screen.findByRole('table', { name: 'Beers' })
+  const rows = () =>
+    within(table)
+      .getAllByRole('row')
+      .slice(1)
+      .map((row) =>
+        within(row)
+          .getAllByRole('cell')
+          .slice(0, 5)
+          .map((cell) => cell.textContent),
+      )
+  expect(rows()).toEqual([
+    ['Sol', 'Mexico', 'light', '4.2 %', '6.5'],
+    ['Westmalle Dubbel', 'Belgium', 'dark', '7 %', '9'],
+  ])
+  expect(screen.getByRole('columnheader', { name: 'Name' })).toHaveAttribute(
+    'aria-sort',
+    'ascending',
+  )
+  await user.click(screen.getByRole('button', { name: 'Country of origin' }))
+  expect(rows().map((row) => row[1])).toEqual(['Belgium', 'Mexico'])
+  await user.click(screen.getByRole('button', { name: 'Strength' }))
+  expect(rows().map((row) => row[3])).toEqual(['4.2 %', '7 %'])
+  await user.click(screen.getByRole('button', { name: 'Strength' }))
+  expect(rows().map((row) => row[3])).toEqual(['7 %', '4.2 %'])
+  expect(
+    screen.getByRole('columnheader', { name: 'Strength' }),
+  ).toHaveAttribute('aria-sort', 'descending')
+  await user.click(screen.getByRole('button', { name: 'Rating' }))
+  expect(rows().map((row) => row[4])).toEqual(['6.5', '9'])
+  await user.click(screen.getByRole('button', { name: 'Kind' }))
+  expect(rows().map((row) => row[2])).toEqual(['dark', 'light'])
+  await user.click(screen.getByRole('radio', { name: 'DE' }))
+  expect(rows()[0]).toEqual([
+    'Westmalle Dubbel',
+    'Belgien',
+    'dunkel',
+    '7 %',
+    '9',
+  ])
 })
 
 test('a card opens the beer with all its images and data in the chosen language', async () => {

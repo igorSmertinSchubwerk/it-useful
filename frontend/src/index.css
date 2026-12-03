@@ -153,6 +153,20 @@
   --color-dock-active-ink: #854d0e;
 }
 
+[data-section='plants'] {
+  --color-canvas: #f4f8ec;
+  --color-surface: #ffffff;
+  --color-ink: #1f2a0a;
+  --color-muted: #4a5d24;
+  --color-brand: #3f6212;
+  --color-line: #d4e3b8;
+  --color-on-brand: #ffffff;
+  --color-dock: #3f6212;
+  --color-dock-ink: #ffffff;
+  --color-dock-active: #ffffff;
+  --color-dock-active-ink: #3f6212;
+}
+
 [data-section='settings'] {
   --color-canvas: #f3f4f6;
   --color-surface: #ffffff;
@@ -249,6 +263,20 @@
   --color-dock-ink: #ffffff;
   --color-dock-active: #ffffff;
   --color-dock-active-ink: #713f12;
+}
+
+:root[data-theme='dark'] [data-section='plants'] {
+  --color-canvas: #0f1608;
+  --color-surface: #1a2410;
+  --color-ink: #ecf5dc;
+  --color-muted: #b9cf94;
+  --color-brand: #b5d67a;
+  --color-line: #34481c;
+  --color-on-brand: #1f2a0a;
+  --color-dock: #3f6212;
+  --color-dock-ink: #ffffff;
+  --color-dock-active: #ffffff;
+  --color-dock-active-ink: #3f6212;
 }
 
 :root[data-theme='dark'] [data-section='settings'] {
@@ -363,4 +391,59 @@ header [role='region'] :focus-visible {
       transition-duration: 0.01ms !important;
     }
   }
+}
+
+/*
+ * The text style menu of the editor. Where the browser can style a select, the
+ * arrow sits right after the label and the list opens as a rounded panel in the
+ * section colours. Other browsers keep their own select.
+ */
+.style-select,
+.style-select::picker(select) {
+  appearance: base-select;
+}
+
+.style-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding-inline: 0.75rem 0.625rem;
+}
+
+.style-select::picker-icon {
+  transition: rotate 0.2s;
+}
+
+.style-select:open::picker-icon {
+  rotate: 180deg;
+}
+
+.style-select::picker(select) {
+  margin-block-start: 0.375rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+  padding: 0.25rem;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: 0 12px 28px -12px rgb(15 23 42 / 0.35);
+}
+
+.style-select option {
+  border-radius: 0.5rem;
+  padding: 0.375rem 0.75rem;
+  font-weight: 600;
+}
+
+.style-select option::checkmark {
+  display: none;
+}
+
+.style-select option:hover,
+.style-select option:focus-visible {
+  background: var(--color-canvas);
+}
+
+.style-select option:checked {
+  background: var(--color-brand);
+  color: var(--color-on-brand);
 }

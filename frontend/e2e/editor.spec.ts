@@ -484,3 +484,35 @@ test('Cancel and Save stay at the bottom of the window on a long form', async ({
       .evaluate((node) => getComputedStyle(node).boxShadow),
   )
 })
+
+test('the text style menu keeps its arrow beside the label and opens a rounded list in the section colours', async ({
+  page,
+}) => {
+  await mockApi(page)
+  await page.goto('/it-definitions/new')
+  const style = page.getByRole('combobox', { name: 'Text style' }).first()
+  await expect(style).toHaveCSS('appearance', 'base-select')
+  expect(
+    parseFloat(
+      await style.evaluate((node) => getComputedStyle(node).paddingRight),
+    ),
+  ).toBeGreaterThanOrEqual(8)
+  await style.click()
+  const picker = await style.evaluate((node) => {
+    const list = getComputedStyle(node, '::picker(select)')
+    const chosen = getComputedStyle(node.querySelector('option:checked')!)
+    const brand = getComputedStyle(node).getPropertyValue('--color-brand')
+    return {
+      radius: list.borderTopLeftRadius,
+      border: list.borderTopColor,
+      chosen: chosen.backgroundColor,
+      chosenRadius: chosen.borderTopLeftRadius,
+      brand: brand.trim(),
+    }
+  })
+  expect(parseFloat(picker.radius)).toBeGreaterThanOrEqual(8)
+  expect(picker.border).not.toBe('rgb(0, 0, 0)')
+  expect(parseFloat(picker.chosenRadius)).toBeGreaterThanOrEqual(6)
+  expect(picker.chosen).toBe('rgb(29, 78, 216)')
+  await page.keyboard.press('Escape')
+})

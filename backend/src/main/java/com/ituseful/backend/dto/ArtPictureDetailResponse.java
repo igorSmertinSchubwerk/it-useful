@@ -21,7 +21,9 @@ public record ArtPictureDetailResponse(
 						entry.getKey(),
 						entry.getValue().getName(),
 						entry.getValue().getArtist(),
-						entry.getValue().getInfo()
+						entry.getValue().getInfo(),
+						entry.getValue().getMuseum(),
+						entry.getValue().getArtistCountry()
 				))
 				.toList();
 		return new ArtPictureDetailResponse(

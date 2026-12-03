@@ -64,6 +64,7 @@ async function serve(page: Page, initial: Stored[]) {
           imageName,
           names: byLanguage(translations, 'name'),
           artists: byLanguage(translations, 'artist'),
+          museums: {},
           updatedAt: stamp.updatedAt,
         })),
       })
@@ -114,9 +115,12 @@ for (const theme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: theme })
     await page.setViewportSize({ width: 375, height: 812 })
     await page.goto('/art')
+    // On a phone the section links sit in the burger menu.
+    await page.getByRole('button', { name: 'Menu' }).click()
     await expect(
       page.getByRole('link', { name: 'Art', exact: true }),
     ).toHaveAttribute('aria-current', 'page')
+    await page.keyboard.press('Escape')
     await expect(page.locator('[data-section]')).toHaveAttribute(
       'data-section',
       'art',
@@ -235,7 +239,9 @@ test('a picture is created with its image, edited and deleted', async ({
   ]) {
     await page.getByRole('tab', { name: label }).click()
     await page.getByRole('textbox', { name: 'Name' }).fill(name)
-    await page.getByRole('textbox', { name: 'Artist' }).fill('Edvard Munch')
+    await page
+      .getByRole('textbox', { name: 'Artist', exact: true })
+      .fill('Edvard Munch')
   }
   await page.getByRole('textbox', { name: 'Year' }).fill('1893')
   await page.getByRole('button', { name: 'Save picture' }).click()
@@ -267,18 +273,24 @@ test('a picture is created with its image, edited and deleted', async ({
             name: 'The Scream',
             artist: 'Edvard Munch',
             info: '',
+            museum: '',
+            artistCountry: '',
           },
           {
             languageCode: 'DE',
             name: 'Der Schrei',
             artist: 'Edvard Munch',
             info: '',
+            museum: '',
+            artistCountry: '',
           },
           {
             languageCode: 'RU',
             name: 'Крик',
             artist: 'Edvard Munch',
             info: 'Темпера и пастель.',
+            museum: '',
+            artistCountry: '',
           },
         ],
       },

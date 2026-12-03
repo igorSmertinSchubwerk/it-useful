@@ -241,7 +241,7 @@ export function RichTextEditor({
             aria-label={t.formatStyle}
             title={t.formatStyle}
             value={level}
-            className="mr-1 h-9 max-w-full rounded-lg border border-line bg-surface px-2 font-semibold"
+            className="style-select mr-1 h-9 max-w-full rounded-lg border border-line bg-surface font-semibold"
             onChange={(event) => {
               const chosen = Number(event.target.value)
               const chain = editor.chain().focus()

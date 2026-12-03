@@ -69,18 +69,27 @@ async function serve(page: Page, initial: Stored[]) {
     const request = route.request()
     if (request.method() === 'GET')
       return route.fulfill({
-        json: beers.map(({ id, brand, rating, imageNames, translations }) => ({
-          id,
-          brand,
-          rating,
-          ...(imageNames[0] ? { imageName: imageNames[0] } : {}),
-          names: Object.fromEntries(
-            translations
-              .filter((entry) => entry.name)
-              .map((entry) => [entry.languageCode, entry.name]),
-          ),
-          updatedAt: stamp.updatedAt,
-        })),
+        json: beers.map(
+          ({ id, brand, strength, rating, imageNames, translations }) => ({
+            id,
+            brand,
+            strength,
+            rating,
+            origins: Object.fromEntries(
+              translations.map((entry) => [entry.languageCode, entry.origin]),
+            ),
+            kinds: Object.fromEntries(
+              translations.map((entry) => [entry.languageCode, entry.kind]),
+            ),
+            ...(imageNames[0] ? { imageName: imageNames[0] } : {}),
+            names: Object.fromEntries(
+              translations
+                .filter((entry) => entry.name)
+                .map((entry) => [entry.languageCode, entry.name]),
+            ),
+            updatedAt: stamp.updatedAt,
+          }),
+        ),
       })
     const body = request.postDataJSON() as Omit<Stored, 'id'>
     writes.push({ method: 'POST', body })
@@ -126,9 +135,12 @@ for (const theme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: theme })
     await page.setViewportSize({ width: 375, height: 812 })
     await page.goto('/beerjoy')
+    // On a phone the section links sit in the burger menu.
+    await page.getByRole('button', { name: 'Menu' }).click()
     await expect(
       page.getByRole('link', { name: 'BeerJoy', exact: true }),
     ).toHaveAttribute('aria-current', 'page')
+    await page.keyboard.press('Escape')
     await expect(page.locator('[data-section]')).toHaveAttribute(
       'data-section',
       'beerjoy',
@@ -290,4 +302,24 @@ test('a beer is created with two images, edited and deleted', async ({
     .click()
   await expect(page.getByText('No beers yet.')).toBeVisible()
   expect(writes[2]).toEqual({ method: 'DELETE', body: 'id-1' })
+})
+
+test('the table keeps every column heading on one line', async ({ page }) => {
+  await serve(page, [
+    { ...westmalle, brand: 'Altenmünster Winterbier Dunkel mit langem Namen' },
+    sol,
+  ])
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto('/beerjoy?view=table')
+  const table = page.getByRole('table', { name: 'Beers' })
+  for (const name of [
+    'Name',
+    'Country of origin',
+    'Kind',
+    'Strength',
+    'Rating',
+  ]) {
+    const heading = table.getByRole('button', { name, exact: true })
+    expect((await heading.boundingBox())!.height).toBeLessThan(30)
+  }
 })

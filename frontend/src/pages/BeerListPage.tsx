@@ -7,7 +7,8 @@ import { parseView } from '../utils/listView'
 import type { ListView } from '../utils/listView'
 import { useCanEdit } from '../features/auth/context'
 import { DeleteBeerDialog } from '../features/beer/DeleteBeerDialog'
-import { beerTitle, selectBeers } from '../features/beer/list'
+import { beerSortKeys, beerTitle, selectBeers } from '../features/beer/list'
+import type { BeerSort } from '../features/beer/list'
 import { useBeers } from '../features/beer/queries'
 import { ContentLanguageSwitch } from '../features/elements/ContentLanguageSwitch'
 import {
@@ -25,7 +26,7 @@ import { localizeApiError } from '../i18n/errors'
 import { beerJoyPath, beerPath } from '../utils/paths'
 
 const headClass =
-  'bg-canvas px-4 py-3 shadow-[inset_0_-1px_0_var(--color-line)]'
+  'whitespace-nowrap bg-canvas px-4 py-3 shadow-[inset_0_-1px_0_var(--color-line)]'
 
 export function BeerListPage() {
   const canEdit = useCanEdit()
@@ -45,9 +46,18 @@ export function BeerListPage() {
   const [search, setSearch] = useState('')
   const [selected, setSelected] = useState<BeerListItem | null>(null)
   const [deleted, setDeleted] = useState(false)
+  const [sort, setSort] = useState<BeerSort>({ key: 'name', descending: false })
   const heading = useRef<HTMLHeadingElement>(null)
   const titleOf = (item: BeerListItem) => beerTitle(item, contentLanguage)
-  const items = selectBeers(query.data ?? [], contentLanguage, search)
+  const items = selectBeers(query.data ?? [], contentLanguage, search, sort)
+  const lang = contentLanguage.toLowerCase()
+  const columnLabels = {
+    name: t.beerName,
+    origin: t.beerOrigin,
+    kind: t.beerKind,
+    strength: t.beerStrength,
+    rating: t.beerRating,
+  }
   return (
     <div className="min-w-0 space-y-5">
       <div className={cardClass}>
@@ -137,16 +147,44 @@ export function BeerListPage() {
           <p className={cardClass}>{t.beersNoMatches}</p>
         ) : view === 'table' ? (
           <div className="min-w-0 overflow-auto rounded-2xl border border-line bg-surface shadow-sm">
-            <table className="w-full text-left">
+            {/* Words wrap between, never inside, so a narrow screen scrolls the table instead. */}
+            <table className="w-full [overflow-wrap:normal] text-left max-md:min-w-[640px]">
               <caption className="sr-only">{t.beers}</caption>
               <thead>
                 <tr>
-                  <th scope="col" className={headClass}>
-                    {t.beerName}
-                  </th>
-                  <th scope="col" className={headClass}>
-                    {t.beerRating}
-                  </th>
+                  {beerSortKeys.map((key) => {
+                    const sorted = sort.key === key
+                    return (
+                      <th
+                        key={key}
+                        scope="col"
+                        aria-sort={
+                          sorted
+                            ? sort.descending
+                              ? 'descending'
+                              : 'ascending'
+                            : 'none'
+                        }
+                        className={headClass}
+                      >
+                        <button
+                          type="button"
+                          className="inline-flex cursor-pointer items-center gap-1 font-bold hover:text-brand"
+                          onClick={() =>
+                            setSort({
+                              key,
+                              descending: sorted && !sort.descending,
+                            })
+                          }
+                        >
+                          {columnLabels[key]}
+                          <span aria-hidden="true" className="w-3 text-xs">
+                            {sorted ? (sort.descending ? '▼' : '▲') : ''}
+                          </span>
+                        </button>
+                      </th>
+                    )
+                  })}
                   {canEdit && (
                     <th scope="col" className={`${headClass} w-px`}>
                       {t.actions}
@@ -168,6 +206,15 @@ export function BeerListPage() {
                       >
                         {titleOf(item)}
                       </Link>
+                    </td>
+                    <td className="px-4 py-3" lang={lang}>
+                      {item.origins[contentLanguage]}
+                    </td>
+                    <td className="px-4 py-3" lang={lang}>
+                      {item.kinds[contentLanguage]}
+                    </td>
+                    <td className="whitespace-nowrap px-4 py-3">
+                      {item.strength} %
                     </td>
                     <td className="px-4 py-3">{item.rating}</td>
                     {canEdit && (

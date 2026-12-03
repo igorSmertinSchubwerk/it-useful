@@ -20,6 +20,7 @@ test.beforeEach(async ({ page }) => {
     route.fulfill({ json: [] }),
   )
   await page.route('**/api/beers', (route) => route.fulfill({ json: [] }))
+  await page.route('**/api/plants', (route) => route.fulfill({ json: [] }))
   await page.route('**/api/elements', (route) =>
     route.fulfill({
       json: [

@@ -132,12 +132,12 @@ test('main menu has six tabs and the settings icon opens Settings', async () => 
       .getAllByRole('link')
       .map((link) => link.textContent),
   ).toEqual([
-    'Dashboard',
     'IT definitions',
     'MD runner',
     'History',
     'Art',
     'BeerJoy',
+    'Plants',
   ])
   expect(
     within(main).getByRole('link', { name: 'IT definitions' }),
@@ -401,6 +401,7 @@ test('dashboard has a History card and every card button takes the colour of its
           id: 'g',
           names: { EN: 'Guernica' },
           artists: { EN: 'Picasso' },
+          museums: {},
           year: '1937',
           imageName: '0b2b8a10-1c2d-4e5f-8a9b-0c1d2e3f4a5b.jpg',
           updatedAt: '2026-01-01T00:00:00Z',
@@ -446,6 +447,9 @@ test('the BeerJoy card counts the beers and links the ones changed last', async 
           id: 'old',
           brand: 'Sol',
           names: {},
+          origins: {},
+          kinds: {},
+          strength: 5,
           rating: 6.5,
           updatedAt: '2026-11-01T10:00:00Z',
         },
@@ -453,6 +457,9 @@ test('the BeerJoy card counts the beers and links the ones changed last', async 
           id: 'new',
           brand: 'Westmalle',
           names: { EN: 'Dubbel' },
+          origins: {},
+          kinds: {},
+          strength: 5,
           rating: 9,
           updatedAt: '2026-11-02T10:00:00Z',
         },

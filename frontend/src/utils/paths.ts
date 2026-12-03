@@ -27,3 +27,10 @@ export const beerJoyPath = '/beerjoy'
 export function beerPath(id: string, edit = false) {
   return `${beerJoyPath}/${encodeURIComponent(id)}${edit ? '/edit' : ''}`
 }
+
+export const plantsPath = '/plants'
+export const plantCalendarPath = '/plants/calendar'
+
+export function plantPath(id: string, edit = false) {
+  return `${plantsPath}/${encodeURIComponent(id)}${edit ? '/edit' : ''}`
+}

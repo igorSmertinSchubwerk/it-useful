@@ -65,12 +65,12 @@ test('History is a tab and lists the articles by title in the chosen language', 
       .getAllByRole('link')
       .map((link) => link.textContent),
   ).toEqual([
-    'Dashboard',
     'IT definitions',
     'MD runner',
     'History',
     'Art',
     'BeerJoy',
+    'Plants',
   ])
   await screen.findByRole('link', { name: 'ENIAC' })
   const table = screen.getByRole('table')

@@ -135,7 +135,7 @@ test('returns to the remembered page once after sign-in, then follows the menu',
     }),
   ).toBeVisible()
 
-  await userEvent.click(screen.getByRole('link', { name: 'Dashboard' }))
+  await userEvent.click(screen.getByRole('link', { name: 'Magpie' }))
   expect(
     await screen.findByRole('heading', { level: 1, name: 'Dashboard' }),
   ).toBeVisible()

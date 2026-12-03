@@ -186,6 +186,9 @@ class BeerControllerIntegrationTests {
 				.andExpect(jsonPath("$.length()").value(48))
 				.andExpect(jsonPath("$[?(@.brand == 'Westmalle')].names.RU").value("Dubbel"))
 				.andExpect(jsonPath("$[?(@.brand == 'Westmalle')].rating").value(9.0))
+				.andExpect(jsonPath("$[?(@.brand == 'Westmalle')].strength").value(7.0))
+				.andExpect(jsonPath("$[?(@.brand == 'Westmalle')].origins.DE").value("Belgien"))
+				.andExpect(jsonPath("$[?(@.brand == 'Westmalle')].kinds.RU").value("тёмное"))
 				.andReturn().getResponse().getContentAsString();
 		List<String> ids = JsonPath.read(list, "$[?(@.brand == 'Westmalle')].id");
 		List<String> covers = JsonPath.read(list, "$[?(@.brand == 'Westmalle')].imageName");

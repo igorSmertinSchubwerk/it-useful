@@ -18,6 +18,7 @@ const pictures = [
     id: 'night-id',
     names: { EN: 'The Starry Night', DE: 'Sternennacht', RU: 'Звёздная ночь' },
     artists: { EN: 'Vincent van Gogh', DE: 'Vincent van Gogh', RU: 'Ван Гог' },
+    museums: { EN: 'Museum of Modern Art, New York' },
     year: '1889',
     imageName: nightImage,
     updatedAt: stamp.updatedAt,
@@ -30,6 +31,7 @@ const pictures = [
       DE: 'Leonardo da Vinci',
       RU: 'Леонардо да Винчи',
     },
+    museums: { EN: 'Louvre, Paris', RU: 'Лувр, Париж' },
     year: 'c. 1503',
     imageName: image,
     updatedAt: stamp.updatedAt,
@@ -45,6 +47,8 @@ const mona = {
       name: 'Mona Lisa',
       artist: 'Leonardo da Vinci',
       info: 'Oil on **poplar**.',
+      museum: 'Louvre, Paris',
+      artistCountry: 'Italy',
     },
     {
       languageCode: 'DE',
@@ -120,12 +124,12 @@ test('Art is a tab and its table shows name, artist and year and sorts by each',
       .getAllByRole('link')
       .map((link) => link.textContent),
   ).toEqual([
-    'Dashboard',
     'IT definitions',
     'MD runner',
     'History',
     'Art',
     'BeerJoy',
+    'Plants',
   ])
   await screen.findByRole('link', { name: 'Mona Lisa' })
   expect(rows()).toEqual([
@@ -177,7 +181,7 @@ test('a row opens the picture with main info, the image and additional info', as
   expect(
     await screen.findByRole('heading', { level: 2, name: 'Mona Lisa' }),
   ).toBeVisible()
-  expect(screen.getByText('Leonardo da Vinci')).toBeVisible()
+  expect(screen.getByText('Leonardo da Vinci (Italy)')).toBeVisible()
   expect(screen.getByText('c. 1503')).toBeVisible()
   expect(screen.getByRole('img', { name: 'Mona Lisa' })).toHaveAttribute(
     'src',
@@ -262,18 +266,29 @@ test('a new picture needs main info and an image, then saves all of it', async (
       year: '1893',
       imageName: image,
       translations: [
-        { languageCode: 'EN', name: 'The Scream', artist: 'Munch', info: '' },
+        {
+          languageCode: 'EN',
+          name: 'The Scream',
+          artist: 'Munch',
+          info: '',
+          museum: '',
+          artistCountry: '',
+        },
         {
           languageCode: 'DE',
           name: 'Der Schrei',
           artist: 'Munch DE',
           info: '',
+          museum: '',
+          artistCountry: '',
         },
         {
           languageCode: 'RU',
           name: 'Крик',
           artist: 'Мунк',
           info: 'Темпера.',
+          museum: '',
+          artistCountry: '',
         },
       ],
     },
@@ -312,6 +327,63 @@ test('editing loads the stored picture and replaces it on save', async () => {
     expect(router.state.location.pathname).toBe('/art/mona-id'),
   )
   expect(updates).toMatchObject([{ year: '1503–1506', imageName: image }])
+})
+
+test('the table shows the museum and sorts by every column', async () => {
+  server.use(http.get(api, () => HttpResponse.json(pictures)))
+  mount('/art?view=table')
+  const user = userEvent.setup()
+  await screen.findByRole('link', { name: 'Mona Lisa' })
+  const museums = () =>
+    within(screen.getByRole('table'))
+      .getAllByRole('row')
+      .slice(1)
+      .map((row) => within(row).getAllByRole('cell')[3].textContent)
+  expect(museums()).toEqual(['Louvre, Paris', 'Museum of Modern Art, New York'])
+  await user.click(screen.getByRole('button', { name: 'Museum' }))
+  await user.click(screen.getByRole('button', { name: 'Museum' }))
+  expect(museums()).toEqual(['Museum of Modern Art, New York', 'Louvre, Paris'])
+  expect(screen.getByRole('columnheader', { name: 'Museum' })).toHaveAttribute(
+    'aria-sort',
+    'descending',
+  )
+})
+
+test('a picture names its museum and the country of its artist', async () => {
+  server.use(http.get(`${api}/mona-id`, () => HttpResponse.json(mona)))
+  mount('/art/mona-id')
+  expect(await screen.findByText('Leonardo da Vinci (Italy)')).toBeVisible()
+  expect(screen.getByText('Louvre, Paris')).toBeVisible()
+})
+
+test('editing saves the museum and the artist country', async () => {
+  const updates: unknown[] = []
+  server.use(
+    http.get(`${api}/mona-id`, () => HttpResponse.json(mona)),
+    http.put(`${api}/mona-id`, async ({ request }) => {
+      updates.push(await request.json())
+      return HttpResponse.json(mona)
+    }),
+  )
+  mount('/art/mona-id/edit')
+  const user = userEvent.setup()
+  const country = await screen.findByRole('textbox', {
+    name: 'Country of the artist',
+  })
+  expect(screen.getByRole('textbox', { name: 'Museum' })).toHaveValue(
+    'Louvre, Paris',
+  )
+  await user.clear(country)
+  await user.type(country, 'Italia')
+  await user.click(screen.getByRole('button', { name: 'Save picture' }))
+  await waitFor(() => expect(updates).toHaveLength(1))
+  expect(updates[0]).toMatchObject({
+    translations: [
+      { languageCode: 'EN', museum: 'Louvre, Paris', artistCountry: 'Italia' },
+      { languageCode: 'DE', museum: '', artistCountry: '' },
+      { languageCode: 'RU', museum: '', artistCountry: '' },
+    ],
+  })
 })
 
 test('a missing picture shows a clear message instead of content', async () => {
