@@ -173,6 +173,36 @@ test('Plants is the sixth tab, opens as a gallery and switches to a table, both 
   ).toHaveLength(2)
 })
 
+test('the plant table has no heading text over the numbers and sorts by every column', async () => {
+  serve()
+  mount('/plants?view=table')
+  const user = userEvent.setup()
+  const table = await screen.findByRole('table', { name: 'Plants' })
+  const column = (index: number) =>
+    within(table)
+      .getAllByRole('row')
+      .slice(1)
+      .map((row) => within(row).getAllByRole('cell')[index].textContent)
+  const numberHeading = within(table).getAllByRole('columnheader')[0]
+  expect(numberHeading).not.toHaveTextContent('No.')
+  expect(numberHeading).toHaveAccessibleName(/^Number/)
+  expect(numberHeading).toHaveAttribute('aria-sort', 'ascending')
+  expect(column(0)).toEqual(['4', '10'])
+  await user.click(within(numberHeading).getByRole('button'))
+  expect(column(0)).toEqual(['10', '4'])
+  await user.click(screen.getByRole('button', { name: 'Name' }))
+  expect(column(1)).toEqual(['Monstera', 'Unidentified plant'])
+  expect(within(numberHeading).getByRole('button')).toHaveTextContent('↕')
+  await user.click(screen.getByRole('button', { name: 'Name' }))
+  expect(column(1)).toEqual(['Unidentified plant', 'Monstera'])
+  expect(screen.getByRole('columnheader', { name: 'Name' })).toHaveAttribute(
+    'aria-sort',
+    'descending',
+  )
+  await user.click(screen.getByRole('button', { name: 'Latin name' }))
+  expect(column(2)).toEqual(['Monstera deliciosa', ''])
+})
+
 test('a plant shows its photos, passport, care and its own calendar, and marks an entry done', async () => {
   serve()
   const marked: unknown[] = []

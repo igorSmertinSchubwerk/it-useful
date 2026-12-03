@@ -7,7 +7,9 @@ import { parseView } from '../utils/listView'
 import type { ListView } from '../utils/listView'
 import { useCanEdit } from '../features/auth/context'
 import { DeletePlantDialog } from '../features/plants/DeletePlantDialog'
-import { selectPlants } from '../features/plants/list'
+import { plantSortKeys, selectPlants } from '../features/plants/list'
+import type { PlantSort } from '../features/plants/list'
+import { SortHeader } from '../components/SortHeader'
 import { usePlants } from '../features/plants/queries'
 import { ContentLanguageSwitch } from '../features/elements/ContentLanguageSwitch'
 import {
@@ -46,9 +48,18 @@ export function PlantListPage() {
   const [search, setSearch] = useState('')
   const [selected, setSelected] = useState<PlantListItem | null>(null)
   const [deleted, setDeleted] = useState(false)
+  const [sort, setSort] = useState<PlantSort>({
+    key: 'number',
+    descending: false,
+  })
   const heading = useRef<HTMLHeadingElement>(null)
   const titleOf = (item: PlantListItem) => item.names[contentLanguage] ?? ''
-  const items = selectPlants(query.data ?? [], contentLanguage, search)
+  const items = selectPlants(query.data ?? [], contentLanguage, search, sort)
+  const columnLabels = {
+    number: t.plantNumber,
+    name: t.plantName,
+    latinName: t.plantLatinName,
+  }
   const lang = contentLanguage.toLowerCase()
   return (
     <div className="min-w-0 space-y-5">
@@ -146,15 +157,22 @@ export function PlantListPage() {
               <caption className="sr-only">{t.plants}</caption>
               <thead>
                 <tr>
-                  <th scope="col" className={`${headClass} w-px`}>
-                    {t.plantNo}
-                  </th>
-                  <th scope="col" className={headClass}>
-                    {t.plantName}
-                  </th>
-                  <th scope="col" className={headClass}>
-                    {t.plantLatinName}
-                  </th>
+                  {plantSortKeys.map((key) => (
+                    <SortHeader
+                      key={key}
+                      label={columnLabels[key]}
+                      hideLabel={key === 'number'}
+                      sorted={sort.key === key}
+                      descending={sort.descending}
+                      onSort={() =>
+                        setSort({
+                          key,
+                          descending: sort.key === key && !sort.descending,
+                        })
+                      }
+                      className={`${headClass} ${key === 'number' ? 'w-px' : ''}`}
+                    />
+                  ))}
                   {canEdit && (
                     <th scope="col" className={`${headClass} w-px`}>
                       {t.actions}

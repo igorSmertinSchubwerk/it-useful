@@ -1,5 +1,8 @@
 import { useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { SortHeader } from '../components/SortHeader'
+import { sortByTextOrDate } from '../utils/listSort'
+import type { TextOrDateSort } from '../utils/listSort'
 import type { HistoryArticleListItem } from '../api/contracts'
 import { EditIcon, RefreshIcon, TrashIcon } from '../components/icons'
 import { useCanEdit } from '../features/auth/context'
@@ -34,18 +37,22 @@ export function HistoryListPage() {
   const locale = contentLanguage.toLowerCase()
   const titleOf = (item: HistoryArticleListItem) =>
     item.titles[contentLanguage] ?? ''
-  const needle = search.trim().toLocaleLowerCase(locale)
-  const collator = new Intl.Collator(locale, {
-    sensitivity: 'base',
-    numeric: true,
+  const [sort, setSort] = useState<TextOrDateSort>({
+    key: 'text',
+    descending: false,
   })
-  const items = (query.data ?? [])
-    .filter((item) => titleOf(item).toLocaleLowerCase(locale).includes(needle))
-    .sort(
-      (a, b) =>
-        collator.compare(titleOf(a), titleOf(b)) || a.id.localeCompare(b.id),
-    )
+  const needle = search.trim().toLocaleLowerCase(locale)
+  const items = sortByTextOrDate(
+    (query.data ?? []).filter((item) =>
+      titleOf(item).toLocaleLowerCase(locale).includes(needle),
+    ),
+    titleOf,
+    sort,
+    locale,
+  )
   const dateFormat = new Intl.DateTimeFormat(language, { dateStyle: 'medium' })
+  const headClass =
+    'sticky top-0 z-10 bg-canvas px-4 py-3 shadow-[inset_0_-1px_0_var(--color-line)] lg:top-40'
   return (
     <div className="min-w-0 space-y-5">
       <div className={cardClass}>
@@ -144,16 +151,35 @@ export function HistoryListPage() {
                 <caption className="sr-only">{t.historyArticles}</caption>
                 <thead>
                   <tr>
-                    {[t.title, t.updated, ...(canEdit ? [t.actions] : [])].map(
-                      (label) => (
-                        <th
-                          key={label}
-                          scope="col"
-                          className={`sticky top-0 z-10 bg-canvas px-4 py-3 shadow-[inset_0_-1px_0_var(--color-line)] lg:top-40 ${label === t.actions ? 'w-px' : ''}`}
-                        >
-                          {label}
-                        </th>
-                      ),
+                    <SortHeader
+                      label={t.title}
+                      sorted={sort.key === 'text'}
+                      descending={sort.descending}
+                      onSort={() =>
+                        setSort({
+                          key: 'text',
+                          descending: sort.key === 'text' && !sort.descending,
+                        })
+                      }
+                      className={headClass}
+                    />
+                    <SortHeader
+                      label={t.updated}
+                      sorted={sort.key === 'updated'}
+                      descending={sort.descending}
+                      onSort={() =>
+                        setSort({
+                          key: 'updated',
+                          descending:
+                            sort.key === 'updated' && !sort.descending,
+                        })
+                      }
+                      className={headClass}
+                    />
+                    {canEdit && (
+                      <th scope="col" className={`${headClass} w-px`}>
+                        {t.actions}
+                      </th>
                     )}
                   </tr>
                 </thead>
