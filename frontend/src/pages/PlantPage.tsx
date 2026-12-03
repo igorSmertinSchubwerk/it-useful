@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { ApiError } from '../api/errors'
+import { Accordion } from '../components/Accordion'
 import { BackIcon, EditIcon } from '../components/icons'
 import { useCanEdit } from '../features/auth/context'
 import { ContentLanguageSwitch } from '../features/elements/ContentLanguageSwitch'
@@ -137,27 +138,16 @@ export function PlantPage() {
           ].map(
             ([heading, text]) =>
               text && (
-                <section
-                  key={heading}
-                  aria-label={heading}
-                  className={`${cardClass} min-w-0 space-y-3`}
-                >
-                  <h2 className="text-2xl font-bold text-brand">{heading}</h2>
-                  <div lang={lang}>
+                <Accordion key={heading} title={heading!}>
+                  <div lang={lang} className="p-5 sm:p-6">
                     <SafeMarkdown>{text}</SafeMarkdown>
                   </div>
-                </section>
+                </Accordion>
               ),
           )}
-          <section
-            aria-label={t.careOfPlant}
-            className="min-w-0 rounded-2xl border border-line bg-surface shadow-sm"
-          >
-            <div className="flex flex-wrap items-center gap-3 p-5 sm:px-6">
-              <h2 className="mr-auto text-2xl font-bold text-brand">
-                {t.careOfPlant}
-              </h2>
-              {canEdit && (
+          <Accordion title={t.careOfPlant}>
+            {canEdit && (
+              <div className="px-5 pt-4 sm:px-6">
                 <button
                   type="button"
                   disabled={logWatering.isPending}
@@ -166,30 +156,32 @@ export function PlantPage() {
                 >
                   {t.careLogWatering}
                 </button>
-              )}
-            </div>
+              </div>
+            )}
             {logWatering.isError && (
-              <p role="alert" className="px-5 pb-3 text-red-800 sm:px-6">
+              <p role="alert" className="px-5 pt-3 text-red-800 sm:px-6">
                 {localizeApiError(logWatering.error, language).message}
               </p>
             )}
             {calendar.isPending && (
-              <p role="status" className="px-5 pb-5 sm:px-6">
+              <p role="status" className="p-5 sm:px-6">
                 {t.careLoading}
               </p>
             )}
             {calendar.data &&
               (entries.length === 0 ? (
-                <p className="px-5 pb-5 sm:px-6">{t.careEmpty}</p>
+                <p className="p-5 sm:px-6">{t.careEmpty}</p>
               ) : (
-                <CareTable
-                  entries={entries}
-                  contentLanguage={contentLanguage}
-                  label={t.careOfPlant}
-                  showPlant={false}
-                />
+                <div className="pt-4">
+                  <CareTable
+                    entries={entries}
+                    contentLanguage={contentLanguage}
+                    label={t.careOfPlant}
+                    showPlant={false}
+                  />
+                </div>
               ))}
-          </section>
+          </Accordion>
         </>
       )}
       <div data-dock className={dockClass}>

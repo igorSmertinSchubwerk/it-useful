@@ -7,6 +7,11 @@ release.
 
 ### Changed
 
+- A plant page shows passport, care and calendar as accordions, closed until
+  opened.
+- The tables of IT definitions, MD runner, History and Plants sort by their
+  column headings and start in order of title, name or number. The Plants
+  table shows its numbers without a heading text.
 - The dock has no Dashboard link and the dashboard no visible title. The site
   name leads to the dashboard.
 - On phones and tablets the dock stays on top and keeps the section links in a

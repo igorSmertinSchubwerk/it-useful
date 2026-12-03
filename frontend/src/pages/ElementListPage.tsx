@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { SortHeader } from '../components/SortHeader'
 import type { ElementListItem } from '../api/contracts'
 import { useI18n } from '../i18n/context'
 import { localizeApiError } from '../i18n/errors'
@@ -60,6 +61,8 @@ export default function ElementListPage() {
     )
   }
   const dateFormat = new Intl.DateTimeFormat(language, { dateStyle: 'medium' })
+  const headClass =
+    'sticky top-0 z-10 bg-canvas px-4 py-3 shadow-[inset_0_-1px_0_var(--color-line)] lg:top-40'
   return (
     <div className="min-w-0 space-y-5">
       <div className={cardClass}>
@@ -184,16 +187,34 @@ export default function ElementListPage() {
                 <caption className="sr-only">{t.definitions}</caption>
                 <thead>
                   <tr>
-                    {[t.title, t.updated, ...(canEdit ? [t.actions] : [])].map(
-                      (label) => (
-                        <th
-                          key={label}
-                          scope="col"
-                          className={`sticky top-0 z-10 bg-canvas px-4 py-3 lg:top-40 shadow-[inset_0_-1px_0_var(--color-line)] ${label === t.actions ? 'w-px' : ''}`}
-                        >
-                          {label}
-                        </th>
-                      ),
+                    <SortHeader
+                      label={t.title}
+                      sorted={sort === 'title-asc' || sort === 'title-desc'}
+                      descending={sort === 'title-desc'}
+                      onSort={() =>
+                        updateParam(
+                          'sort',
+                          sort === 'title-asc' ? 'title-desc' : 'title-asc',
+                        )
+                      }
+                      className={headClass}
+                    />
+                    <SortHeader
+                      label={t.updated}
+                      sorted={sort === 'newest' || sort === 'oldest'}
+                      descending={sort === 'newest'}
+                      onSort={() =>
+                        updateParam(
+                          'sort',
+                          sort === 'oldest' ? 'newest' : 'oldest',
+                        )
+                      }
+                      className={headClass}
+                    />
+                    {canEdit && (
+                      <th scope="col" className={`${headClass} w-px`}>
+                        {t.actions}
+                      </th>
                     )}
                   </tr>
                 </thead>

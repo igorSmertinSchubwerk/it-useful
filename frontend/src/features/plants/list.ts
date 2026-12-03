@@ -4,21 +4,42 @@ import type {
   PlantListItem,
 } from '../../api/contracts'
 
-/** The plants whose name, number or Latin name contains the search, by number. */
+export const plantSortKeys = ['number', 'name', 'latinName'] as const
+export type PlantSort = {
+  key: (typeof plantSortKeys)[number]
+  descending: boolean
+}
+
+/** The plants whose name, number or Latin name contains the search, ordered by one column, by number unless chosen. */
 export function selectPlants(
   items: PlantListItem[],
   language: LanguageCode,
   search: string,
+  sort: PlantSort = { key: 'number', descending: false },
 ) {
   const locale = language.toLowerCase()
   const needle = search.trim().toLocaleLowerCase(locale)
+  const collator = new Intl.Collator(locale, {
+    sensitivity: 'base',
+    numeric: true,
+  })
+  const text = (item: PlantListItem) =>
+    (sort.key === 'name' ? item.names[language] : item.latinName) ?? ''
+  const direction = sort.descending ? -1 : 1
   return items
     .filter((item) =>
       [item.names[language], String(item.number), item.latinName]
         .filter(Boolean)
-        .some((text) => text!.toLocaleLowerCase(locale).includes(needle)),
+        .some((value) => value!.toLocaleLowerCase(locale).includes(needle)),
     )
-    .sort((a, b) => a.number - b.number)
+    .sort((a, b) => {
+      if (sort.key === 'number') return (a.number - b.number) * direction
+      // A plant without a Latin name stays last in either direction.
+      if (!text(a) !== !text(b)) return text(a) ? -1 : 1
+      return (
+        collator.compare(text(a), text(b)) * direction || a.number - b.number
+      )
+    })
 }
 
 /** A day of the calendar as 01.12.2026, the form the plant passports use in every language. */

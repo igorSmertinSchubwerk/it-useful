@@ -1,5 +1,8 @@
 import { useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { SortHeader } from '../components/SortHeader'
+import { sortByTextOrDate } from '../utils/listSort'
+import type { TextOrDateSort } from '../utils/listSort'
 import { useQueryClient } from '@tanstack/react-query'
 import type { MdFileListItem } from '../api/contracts'
 import {
@@ -58,11 +61,22 @@ export function MdFileListPage() {
   const [uploading, setUploading] = useState(false)
   const [uploaded, setUploaded] = useState<MdUploadOutcome>()
   const heading = useRef<HTMLHeadingElement>(null)
+  const [sort, setSort] = useState<TextOrDateSort>({
+    key: 'text',
+    descending: false,
+  })
   const needle = search.trim().toLocaleLowerCase()
-  const items = (query.data ?? []).filter((item) =>
-    item.name.toLocaleLowerCase().includes(needle),
+  const items = sortByTextOrDate(
+    (query.data ?? []).filter((item) =>
+      item.name.toLocaleLowerCase().includes(needle),
+    ),
+    (item) => item.name,
+    sort,
+    language,
   )
   const dateFormat = new Intl.DateTimeFormat(language, { dateStyle: 'medium' })
+  const headClass =
+    'sticky top-0 z-10 bg-canvas px-4 py-3 shadow-[inset_0_-1px_0_var(--color-line)] lg:top-40'
   async function upload(files: File[]) {
     setUploading(true)
     try {
@@ -160,16 +174,35 @@ export function MdFileListPage() {
                 <caption className="sr-only">{t.mdFiles}</caption>
                 <thead>
                   <tr>
-                    {[t.mdName, t.updated, ...(canEdit ? [t.actions] : [])].map(
-                      (label) => (
-                        <th
-                          key={label}
-                          scope="col"
-                          className={`sticky top-0 z-10 bg-canvas px-4 py-3 shadow-[inset_0_-1px_0_var(--color-line)] lg:top-40 ${label === t.actions ? 'w-px' : ''}`}
-                        >
-                          {label}
-                        </th>
-                      ),
+                    <SortHeader
+                      label={t.mdName}
+                      sorted={sort.key === 'text'}
+                      descending={sort.descending}
+                      onSort={() =>
+                        setSort({
+                          key: 'text',
+                          descending: sort.key === 'text' && !sort.descending,
+                        })
+                      }
+                      className={headClass}
+                    />
+                    <SortHeader
+                      label={t.updated}
+                      sorted={sort.key === 'updated'}
+                      descending={sort.descending}
+                      onSort={() =>
+                        setSort({
+                          key: 'updated',
+                          descending:
+                            sort.key === 'updated' && !sort.descending,
+                        })
+                      }
+                      className={headClass}
+                    />
+                    {canEdit && (
+                      <th scope="col" className={`${headClass} w-px`}>
+                        {t.actions}
+                      </th>
                     )}
                   </tr>
                 </thead>

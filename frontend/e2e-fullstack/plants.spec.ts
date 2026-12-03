@@ -22,9 +22,11 @@ test('the imported plants show with photos, a plant shows its passport and calen
   await expect(
     page.getByRole('heading', { level: 2, name: /Monstera/ }),
   ).toBeVisible()
+  await page.getByRole('button', { name: 'Passport' }).click()
   await expect(
     page.getByRole('heading', { name: 'State at the last inspection' }),
   ).toBeVisible()
+  await page.getByRole('button', { name: 'Calendar of this plant' }).click()
   const calendar = page.getByRole('region', { name: 'Calendar of this plant' })
   const planned = calendar
     .getByRole('row')
