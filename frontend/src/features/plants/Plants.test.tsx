@@ -189,8 +189,25 @@ test('a plant shows its photos, passport, care and its own calendar, and marks a
   ).toBeVisible()
   expect(screen.getByText('Monstera deliciosa')).toBeVisible()
   expect(screen.getAllByRole('img', { name: /^Monstera/ })).toHaveLength(2)
+  // Passport, care and calendar start closed.
+  for (const name of ['Passport', 'Care', 'Calendar of this plant'])
+    expect(screen.getByRole('button', { name })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    )
+  expect(screen.queryByRole('region', { name: 'Passport' })).toBeNull()
+  await user.click(screen.getByRole('button', { name: 'Passport' }))
+  expect(screen.getByRole('button', { name: 'Passport' })).toHaveAttribute(
+    'aria-expanded',
+    'true',
+  )
   expect(screen.getByText('tropical')).toHaveProperty('tagName', 'STRONG')
+  expect(screen.getByText('tropical')).toBeVisible()
+  await user.click(screen.getByRole('button', { name: 'Care' }))
   expect(screen.getByRole('cell', { name: '18–24 °C' })).toBeVisible()
+  await user.click(
+    screen.getByRole('button', { name: 'Calendar of this plant' }),
+  )
   expect(screen.getByRole('link', { name: 'Care calendar' })).toHaveAttribute(
     'href',
     '/plants/calendar',
@@ -230,6 +247,9 @@ test('a watering logged on a plant page is saved as done today', async () => {
   )
   mount('/plants/monstera-id')
   const user = userEvent.setup()
+  await user.click(
+    await screen.findByRole('button', { name: 'Calendar of this plant' }),
+  )
   await user.click(
     await screen.findByRole('button', { name: 'Log watering today' }),
   )

@@ -18,6 +18,14 @@ function Icon({ children }: { children: ReactNode }) {
   )
 }
 
+export function ChevronIcon() {
+  return (
+    <Icon>
+      <path d="m6 9 6 6 6-6" />
+    </Icon>
+  )
+}
+
 export function MenuIcon() {
   return (
     <Icon>

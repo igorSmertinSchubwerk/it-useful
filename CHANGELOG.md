@@ -7,6 +7,8 @@ release.
 
 ### Changed
 
+- A plant page shows passport, care and calendar as accordions, closed until
+  opened.
 - The dock has no Dashboard link and the dashboard no visible title. The site
   name leads to the dashboard.
 - On phones and tablets the dock stays on top and keeps the section links in a
