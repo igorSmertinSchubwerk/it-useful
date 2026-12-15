@@ -13,6 +13,10 @@ export const server = setupServer(
   http.get('http://localhost/api/art-pictures', () => HttpResponse.json([])),
   http.get('http://localhost/api/beers', () => HttpResponse.json([])),
   http.get('http://localhost/api/plants', () => HttpResponse.json([])),
+  http.get('http://localhost/api/english-words', () => HttpResponse.json([])),
+  http.get('http://localhost/api/english-words/chapters', () =>
+    HttpResponse.json([]),
+  ),
   http.get('http://localhost/api/plant-care-entries', () =>
     HttpResponse.json([]),
   ),

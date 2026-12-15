@@ -98,6 +98,7 @@ test('BeerJoy is the fifth tab and shows every beer as a card with image, name a
     'Art',
     'BeerJoy',
     'Plants',
+    'English',
   ])
   const link = await screen.findByRole('link', { name: 'Westmalle Dubbel' })
   expect(link).toHaveAttribute('href', '/beerjoy/westmalle-id')

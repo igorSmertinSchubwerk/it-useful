@@ -7,6 +7,8 @@ release.
 
 ### Changed
 
+- Below 1280 pixels the dock folds its section links into the burger menu, so
+  seven sections fit on one line above that width.
 - A plant page shows passport, care and calendar as accordions, closed until
   opened.
 - The tables of IT definitions, MD runner, History and Plants sort by their
@@ -81,6 +83,10 @@ release.
 
 ### Added
 
+- A new English section with 5,625 words by letter and 300 phrases, each with
+  its Russian translation. Admins add, edit, delete and star entries. Learning
+  cards show a word, a translation or synonyms first and the whole entry on a
+  click, for all words, the fresh ones or the phrases.
 - Plants: a seventh section in leaf green with the 22 house plants of the
   passports, each with two photos, passport and care in English, German and
   Russian. It switches between gallery and table, a plant page shows its own

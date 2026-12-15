@@ -208,6 +208,30 @@ export interface PlantWriteRequest {
   }[]
 }
 
+export const englishWordSchema = z.object({
+  id: z.string(),
+  /** A letter from A to Z or PHRASES. */
+  chapter: z.string(),
+  word: z.string(),
+  synonyms: z.string().optional(),
+  transcription: z.string().optional(),
+  translation: z.string(),
+  fresh: z.boolean(),
+  updatedAt: z.string(),
+})
+export const englishChapterSchema = z.object({
+  chapter: z.string(),
+  count: z.number(),
+})
+export type EnglishWord = z.infer<typeof englishWordSchema>
+export interface EnglishWordRequest {
+  chapter: string
+  word: string
+  synonyms: string
+  transcription: string
+  translation: string
+}
+
 export const beerListSchema = z.object({
   id: z.string(),
   brand: z.string(),

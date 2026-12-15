@@ -11,6 +11,7 @@ const errorKeys: Record<string, MessageKey> = {
   history_article_not_found: 'errorHistoryArticleMissing',
   art_picture_not_found: 'errorArtPictureMissing',
   beer_not_found: 'errorBeerMissing',
+  english_word_not_found: 'errorEnglishWordMissing',
   plant_not_found: 'errorPlantMissing',
   plant_care_entry_not_found: 'errorPlantCareEntryMissing',
   plant_number_taken: 'errorPlantNumberTaken',

@@ -34,3 +34,11 @@ export const plantCalendarPath = '/plants/calendar'
 export function plantPath(id: string, edit = false) {
   return `${plantsPath}/${encodeURIComponent(id)}${edit ? '/edit' : ''}`
 }
+
+export const englishPath = '/english'
+export const englishLearnPath = '/english/learn'
+
+/** A chapter is a letter from A to Z or PHRASES. */
+export function englishChapterPath(chapter: string) {
+  return `${englishPath}/${chapter === 'PHRASES' ? 'phrases' : chapter}`
+}

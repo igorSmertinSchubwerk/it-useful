@@ -10,6 +10,7 @@ import { historyMessages } from './historyMessages'
 import { artMessages } from './artMessages'
 import { beerMessages } from './beerMessages'
 import { plantMessages } from './plantMessages'
+import { englishMessages } from './englishMessages'
 export type UiLanguage = 'en' | 'de' | 'ru'
 
 const en = {
@@ -25,6 +26,7 @@ const en = {
   ...artMessages.en,
   ...beerMessages.en,
   ...plantMessages.en,
+  ...englishMessages.en,
   skip: 'Skip to content',
   nav: 'Main navigation',
   menu: 'Menu',
@@ -64,6 +66,7 @@ const en = {
   errorArtPictureMissing: 'This picture was not found.',
   errorBeerMissing: 'This beer was not found.',
   errorPlantMissing: 'This plant was not found.',
+  errorEnglishWordMissing: 'This word was not found.',
   errorPlantCareEntryMissing: 'This calendar entry was not found.',
   errorPlantNumberTaken: 'Another plant already has this number.',
   errorImage: 'Choose a valid JPEG, PNG, or WebP image.',
@@ -97,6 +100,7 @@ export const messages: Record<UiLanguage, Messages> = {
     ...artMessages.de,
     ...beerMessages.de,
     ...plantMessages.de,
+    ...englishMessages.de,
     skip: 'Zum Inhalt springen',
     nav: 'Hauptnavigation',
     menu: 'Menü',
@@ -137,6 +141,7 @@ export const messages: Record<UiLanguage, Messages> = {
     errorArtPictureMissing: 'Dieses Bild wurde nicht gefunden.',
     errorBeerMissing: 'Dieses Bier wurde nicht gefunden.',
     errorPlantMissing: 'Diese Pflanze wurde nicht gefunden.',
+    errorEnglishWordMissing: 'Dieses Wort wurde nicht gefunden.',
     errorPlantCareEntryMissing: 'Dieser Kalendereintrag wurde nicht gefunden.',
     errorPlantNumberTaken: 'Eine andere Pflanze hat bereits diese Nummer.',
     errorImage: 'Wähle ein gültiges JPEG-, PNG- oder WebP-Bild.',
@@ -168,6 +173,7 @@ export const messages: Record<UiLanguage, Messages> = {
     ...artMessages.ru,
     ...beerMessages.ru,
     ...plantMessages.ru,
+    ...englishMessages.ru,
     skip: 'Перейти к содержимому',
     nav: 'Основная навигация',
     menu: 'Меню',
@@ -207,6 +213,7 @@ export const messages: Record<UiLanguage, Messages> = {
     errorArtPictureMissing: 'Эта картина не найдена.',
     errorBeerMissing: 'Это пиво не найдено.',
     errorPlantMissing: 'Это растение не найдено.',
+    errorEnglishWordMissing: 'Это слово не найдено.',
     errorPlantCareEntryMissing: 'Эта запись календаря не найдена.',
     errorPlantNumberTaken: 'У другого растения уже есть этот номер.',
     errorImage: 'Выбери корректное изображение JPEG, PNG или WebP.',
