@@ -108,6 +108,11 @@ public class ApiExceptionHandler {
 		return response(HttpStatus.CONFLICT, exception.getMessage(), "plant_number_taken", request);
 	}
 
+	@ExceptionHandler(EnglishWordNotFoundException.class)
+	ResponseEntity<ProblemDetail> handleEnglishWordNotFound(EnglishWordNotFoundException exception, HttpServletRequest request) {
+		return response(HttpStatus.NOT_FOUND, exception.getMessage(), "english_word_not_found", request);
+	}
+
 	@ExceptionHandler(ImageNotFoundException.class)
 	ResponseEntity<ProblemDetail> handleImageNotFound(ImageNotFoundException exception, HttpServletRequest request) {
 		return response(HttpStatus.NOT_FOUND, exception.getMessage(), "image_not_found", request);

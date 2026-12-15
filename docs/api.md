@@ -384,6 +384,26 @@ photos each, and their care calendar of 146 entries until 30.12.2026. The
 photos ship under `plant-catalog/images` and are copied to the upload store at
 start, as the beer photos are.
 
+## English word endpoints
+
+An entry has an `id`, `updatedAt`, a `chapter` (a letter from `A` to `Z`, or
+`PHRASES`), a `word` of 1–255 characters, its Russian `translation` of 1–1,000
+characters, the optional texts `synonyms` and `transcription` of at most 255
+characters each, and the mark `fresh`.
+
+| Method and path | Body | Success |
+| --- | --- | --- |
+| `GET /api/english-words/chapters` | – | `200` with `chapter` and `count` per chapter that has entries |
+| `GET /api/english-words` | – | `200` with the entries by word. `?chapter=A` limits them to a chapter, `?fresh=true` to the fresh ones. |
+| `POST /api/english-words` | `{ "chapter", "word", "synonyms", "transcription", "translation" }` | `201` with the entry and a `Location` header. A new entry is fresh. |
+| `PUT /api/english-words/{id}` | as `POST` | `200` with the entry. The `fresh` mark stays. |
+| `PUT /api/english-words/{id}/fresh` | `{ "fresh" }` | `200` with the entry |
+| `DELETE /api/english-words/{id}` | – | `204` |
+
+An unknown entry answers `404` with code `english_word_not_found`.
+
+Migration `V20` imports 5,625 words and 300 phrases. 177 of them start as fresh.
+
 ## Inline image endpoints
 
 Images placed inside a Markdown text, in a definition or an MD runner file. The
