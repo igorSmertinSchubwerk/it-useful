@@ -30,11 +30,15 @@ export function DeleteMdFileDialog({
     onSuccess: async () => {
       client.removeQueries({ queryKey: mdFileKeys.detail(file.id) })
       await client.invalidateQueries({ queryKey: mdFileKeys.list })
+      dialog.current?.close()
       onDeleted()
     },
   })
   function dismiss() {
-    if (!mutation.isPending) onCancel()
+    if (mutation.isPending) return
+    // The browser gives the focus back only when an attached dialog closes.
+    dialog.current?.close()
+    onCancel()
   }
   return (
     <dialog

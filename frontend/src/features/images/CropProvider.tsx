@@ -30,10 +30,16 @@ function CropDialog({ file, aspect, resolve }: Omit<Request, 'id'>) {
     return () => node.close()
   }, [])
 
+  function finish(result: File | null) {
+    // The browser gives the focus back only when an attached dialog closes.
+    dialog.current?.close()
+    resolve(result)
+  }
+
   async function use() {
-    if (coversWholeImage(crop) || !image.current) return resolve(file)
+    if (coversWholeImage(crop) || !image.current) return finish(file)
     try {
-      resolve(await cropFile(file, image.current, crop!))
+      finish(await cropFile(file, image.current, crop!))
     } catch {
       setFailed(true)
     }
@@ -46,7 +52,7 @@ function CropDialog({ file, aspect, resolve }: Omit<Request, 'id'>) {
       className="m-auto w-[calc(100%-2rem)] max-w-2xl rounded-xl border border-line bg-surface p-6 text-ink backdrop:bg-black/50"
       onCancel={(event) => {
         event.preventDefault()
-        resolve(null)
+        finish(null)
       }}
     >
       <h2 id="crop-heading" className="text-xl font-bold">
@@ -78,7 +84,7 @@ function CropDialog({ file, aspect, resolve }: Omit<Request, 'id'>) {
             className="max-h-[60vh] max-w-full"
             // A file the browser cannot show has no part to choose. It passes
             // on unchanged, and the place that asked reports the broken image.
-            onError={() => resolve(file)}
+            onError={() => finish(file)}
             onLoad={(event) => {
               if (!aspect) return
               const { width, height } = event.currentTarget
@@ -106,7 +112,7 @@ function CropDialog({ file, aspect, resolve }: Omit<Request, 'id'>) {
       <div className="mt-5 flex flex-wrap gap-3">
         <button
           type="button"
-          onClick={() => resolve(null)}
+          onClick={() => finish(null)}
           className="cursor-pointer rounded border border-line px-4 py-2"
         >
           {t.cancel}
@@ -138,17 +144,19 @@ export function CropProvider({ children }: { children: ReactNode }) {
   const count = useRef(0)
   const cropImage = useCallback<CropImage>(
     (file, options) =>
-      new Promise((resolve) =>
+      new Promise((resolve) => {
+        const id = ++count.current
         setRequest({
-          id: ++count.current,
+          id,
           file,
           aspect: options?.aspect,
           resolve: (result) => {
-            setRequest(null)
+            // A late second answer must not remove the step of the next image.
+            setRequest((current) => (current?.id === id ? null : current))
             resolve(result)
           },
-        }),
-      ),
+        })
+      }),
     [],
   )
   return (

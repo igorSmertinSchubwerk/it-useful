@@ -6,14 +6,23 @@ import {
   dockPrimaryClass,
 } from '../features/elements/formStyles'
 import { chapters, phrases } from '../features/english/list'
-import { useEnglishChapters } from '../features/english/queries'
+import {
+  useEnglishChapters,
+  useEnglishWords,
+} from '../features/english/queries'
 import { useI18n } from '../i18n/context'
 import { localizeApiError } from '../i18n/errors'
-import { englishChapterPath, englishLearnPath } from '../utils/paths'
+import { StarIcon } from '../components/icons'
+import {
+  englishChapterPath,
+  englishFreshPath,
+  englishLearnPath,
+} from '../utils/paths'
 
 export function EnglishPage() {
   const { t, language } = useI18n()
   const query = useEnglishChapters()
+  const fresh = useEnglishWords({ fresh: true })
   const countOf = (chapter: string) =>
     query.data?.find((item) => item.chapter === chapter)?.count ?? 0
   return (
@@ -52,6 +61,31 @@ export function EnglishPage() {
           </button>
         </div>
       )}
+      <Link
+        to={englishFreshPath}
+        className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border border-line bg-surface px-5 py-4 shadow-sm transition hover:-translate-y-0.5 hover:border-brand hover:shadow-md"
+      >
+        <span className="text-brand">
+          <StarIcon filled />
+        </span>
+        <span className="text-xl font-extrabold text-brand">
+          {t.englishSetFresh}
+        </span>
+        {fresh.data && (
+          <span className="text-sm text-muted">
+            {formatCount(
+              language,
+              fresh.data.filter((word) => word.fresh).length,
+              {
+                one: t.englishEntriesOne,
+                few: t.englishEntriesFew,
+                many: t.englishEntriesMany,
+                other: t.englishEntriesOther,
+              },
+            )}
+          </span>
+        )}
+      </Link>
       {query.data && (
         <ul
           aria-label={t.englishChapters}

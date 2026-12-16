@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import { http, HttpResponse } from 'msw'
@@ -183,6 +183,73 @@ test('a letter link with a search opens the filtered table', async () => {
   mount('/english/A?search=apple')
   await screen.findByRole('rowheader', { name: 'apple' })
   expect(rowWords()).toEqual(['apple'])
+})
+
+test('the overview links the fresh words with their count', async () => {
+  mount('/english')
+  const link = await screen.findByRole('link', { name: /^Fresh words/ })
+  expect(link).toHaveAttribute('href', '/english/fresh')
+  await waitFor(() => expect(link).toHaveTextContent('1 entry'))
+})
+
+test('the fresh words list words and phrases together, and an entry leaves it with its star', async () => {
+  words[2].fresh = true
+  mount('/english/fresh')
+  const user = userEvent.setup()
+  await screen.findByRole('rowheader', { name: 'apple' })
+  expect(
+    screen.getByRole('heading', { level: 1, name: 'English: Fresh words' }),
+  ).toBeVisible()
+  expect(rowWords()).toEqual(['apple', 'work out'])
+  await user.click(screen.getByRole('button', { name: 'Fresh: apple' }))
+  await waitFor(() => expect(rowWords()).toEqual(['work out']))
+  expect(words[1].fresh).toBe(false)
+  await user.click(screen.getByRole('button', { name: 'Fresh: work out' }))
+  expect(await screen.findByText('No fresh words.')).toBeVisible()
+})
+
+test('taking a star away does not repeat the notice of an earlier delete', async () => {
+  words[2].fresh = true
+  mount('/english/fresh')
+  const user = userEvent.setup()
+  await user.click(await screen.findByRole('button', { name: 'Delete: apple' }))
+  await user.click(
+    within(screen.getByRole('dialog')).getByRole('button', { name: 'Delete' }),
+  )
+  expect(await screen.findByText(/Entry deleted/)).toBeVisible()
+  await user.click(screen.getByRole('button', { name: 'Fresh: work out' }))
+  expect(await screen.findByText('No fresh words.')).toBeVisible()
+  expect(screen.queryByText(/Entry deleted/)).toBeNull()
+})
+
+test('the overview does not count an entry that lost its star, even before the list loads again', async () => {
+  const router = mount('/english/fresh')
+  const user = userEvent.setup()
+  const star = await screen.findByRole('button', { name: 'Fresh: apple' })
+  server.use(http.get(api, () => new Promise<never>(() => {})))
+  await user.click(star)
+  await waitFor(() => expect(star).not.toBeInTheDocument())
+  await act(() => router.navigate('/english'))
+  expect(
+    await screen.findByRole('link', { name: /^Fresh words/ }),
+  ).toHaveTextContent('0 entries')
+})
+
+test('an entry edited in the fresh words keeps its letter or stays a phrase', async () => {
+  words[2].fresh = true
+  mount('/english/fresh')
+  const user = userEvent.setup()
+  await user.click(
+    await screen.findByRole('button', { name: 'Edit entry: work out' }),
+  )
+  const dialog = screen.getByRole('dialog', { name: 'Edit entry' })
+  expect(within(dialog).queryByLabelText(/^Transcription/)).toBeNull()
+  await user.type(within(dialog).getByLabelText(/^Phrase/), ' well')
+  await user.click(within(dialog).getByRole('button', { name: 'Save' }))
+  expect(
+    await screen.findByRole('rowheader', { name: 'work out well' }),
+  ).toBeVisible()
+  expect(words[2].chapter).toBe('PHRASES')
 })
 
 test('an unknown letter is not found', async () => {

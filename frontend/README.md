@@ -361,11 +361,14 @@ admin role.
 The English tab stores words and phrases with their Russian translation through
 `/api/english-words`.
 
-- **Overview** (`/english`): a link with a count for each letter and for the
-  phrases, and the way to the learning cards.
+- **Overview** (`/english`): a link with a count for the fresh words, for each
+  letter and for the phrases, and the way to the learning cards.
 - **Letter** (`/english/A`, `/english/phrases`): a table with search and
   sorting. Admins add, edit and delete entries in a dialog. The star marks an
   entry as fresh. A new entry starts with it.
+- **Fresh words** (`/english/fresh`): every entry with a star, words and
+  phrases together. An entry leaves the list when its star is taken away. New
+  entries are added on the page of their letter.
 - **Learning cards** (`/english/learn`): choose what a card shows first (word,
   translation or synonyms) and which entries to use (all words, fresh ones or
   phrases). A click shows the whole entry, the next click the next card. The

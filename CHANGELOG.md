@@ -87,6 +87,8 @@ release.
   its Russian translation. Admins add, edit, delete and star entries. Learning
   cards show a word, a translation or synonyms first and the whole entry on a
   click, for all words, the fresh ones or the phrases.
+- A page with all fresh English words and phrases, linked above the letters.
+  An entry leaves it when its star is taken away.
 - Plants: a seventh section in leaf green with the 22 house plants of the
   passports, each with two photos, passport and care in English, German and
   Russian. It switches between gallery and table, a plant page shows its own
@@ -129,6 +131,11 @@ release.
 
 ### Fixed
 
+- Focus returns to the button that opened a dialog when the dialog closes, and
+  to the page heading after a delete, in MD runner, History, Art, BeerJoy and
+  Plants. It also returns to the file field after an image upload.
+- A double click on "Use image" no longer loses the images of a definition that
+  were chosen together.
 - Saving or uploading in a tab that was open during an update of the server no
   longer fails with "The request could not be completed". The app fetches the
   new security token and repeats the request once.
