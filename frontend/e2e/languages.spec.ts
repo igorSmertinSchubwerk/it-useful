@@ -17,6 +17,12 @@ test.beforeEach(async ({ page }) => {
   )
   await page.route('**/api/beers', (route) => route.fulfill({ json: [] }))
   await page.route('**/api/plants', (route) => route.fulfill({ json: [] }))
+  await page.route('**/api/english-words**', (route) =>
+    route.fulfill({ json: [] }),
+  )
+  await page.route('**/api/english-words/chapters', (route) =>
+    route.fulfill({ json: [] }),
+  )
 })
 
 for (const language of ['en', 'de', 'ru'] as const) {

@@ -9,6 +9,7 @@ import {
   artPath,
   beerJoyPath,
   definitionsPath,
+  englishPath,
   historyPath,
   mdRunnerPath,
   plantsPath,
@@ -81,21 +82,21 @@ export function AppLayout() {
         ref={header}
         className="sticky top-3 z-30 px-3 pt-4 sm:top-5 sm:px-6"
       >
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-1 rounded-3xl bg-dock p-2 text-dock-ink shadow-[0_22px_48px_-14px_rgb(15_23_42/0.45),0_6px_16px_-6px_rgb(15_23_42/0.25)] ring-1 ring-black/5 lg:w-fit lg:max-w-full lg:justify-center lg:rounded-full">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-1 rounded-3xl bg-dock p-2 text-dock-ink shadow-[0_22px_48px_-14px_rgb(15_23_42/0.45),0_6px_16px_-6px_rgb(15_23_42/0.25)] ring-1 ring-black/5 xl:w-fit xl:max-w-full xl:justify-center xl:rounded-full">
           <NavLink
             to="/"
             onClick={() => setMenuOpen(false)}
-            className="mr-auto rounded-full px-3 py-2 text-lg font-extrabold tracking-tight lg:mr-0"
+            className="mr-auto rounded-full px-3 py-2 text-lg font-extrabold tracking-tight xl:mr-0"
           >
             Magpie
           </NavLink>
           {state.status === 'signedIn' && (
-            // Below the large breakpoint the links fold into the burger menu, as a panel inside the dock.
+            // Below the extra large breakpoint the links fold into the burger menu, as a panel inside the dock.
             <nav
               ref={nav}
               id={navId}
               aria-label={t.nav}
-              className={`${menuOpen ? 'flex' : 'max-lg:hidden'} order-last w-full flex-col gap-1 border-t border-dock-ink/20 pt-2 lg:order-none lg:flex lg:w-auto lg:flex-row lg:flex-wrap lg:border-0 lg:pt-0`}
+              className={`${menuOpen ? 'flex' : 'max-xl:hidden'} order-last w-full flex-col gap-1 border-t border-dock-ink/20 pt-2 xl:order-none xl:flex xl:w-auto xl:flex-row xl:flex-wrap xl:border-0 xl:pt-0`}
               onClick={(event) => {
                 if ((event.target as Element).closest('a')) setMenuOpen(false)
               }}
@@ -117,6 +118,9 @@ export function AppLayout() {
               </NavLink>
               <NavLink to={plantsPath} className={dockLinkClass}>
                 {t.plants}
+              </NavLink>
+              <NavLink to={englishPath} className={dockLinkClass}>
+                {t.english}
               </NavLink>
             </nav>
           )}
@@ -161,7 +165,7 @@ export function AppLayout() {
                   title={t.menu}
                   aria-expanded={menuOpen}
                   aria-controls={navId}
-                  className={`${iconButtonClass} lg:hidden`}
+                  className={`${iconButtonClass} xl:hidden`}
                   onClick={() => setMenuOpen(!menuOpen)}
                 >
                   <MenuIcon />

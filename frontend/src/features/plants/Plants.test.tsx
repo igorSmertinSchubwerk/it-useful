@@ -128,6 +128,7 @@ test('Plants is the sixth tab, opens as a gallery and switches to a table, both 
     'Art',
     'BeerJoy',
     'Plants',
+    'English',
   ])
   const gallery = await screen.findByRole('list', { name: 'Plants' })
   const [card, unknown] = within(gallery).getAllByRole('listitem')

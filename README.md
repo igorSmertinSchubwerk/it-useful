@@ -6,19 +6,20 @@ Russian. Entries and their images can be created, changed, and deleted from the
 browser.
 
 The app is organized in sections. After sign-in, the dashboard shows one card
-per section with its key figures. The header has six tabs: Dashboard, IT
-definitions, MD runner, History, Art and BeerJoy. Admins create entries with the button in
-the dock at the bottom of each list. Settings shows its parts as cards on one
-page: Accounts for admins on the server variant, and Change password on the
-server variant.
+per section with its key figures. The header has seven tabs: IT
+definitions, MD runner, History, Art, BeerJoy, Plants and English. Admins
+create entries with the button in the dock at the bottom of each list. Settings
+shows its parts as cards on one page: Accounts for admins on the server
+variant, and Change password on the server variant.
 
 A floating dock at the top holds the tabs and, on its right, icons that switch
 between light and dark mode, change the interface language, open Settings, and
 show the signed-in account with the sign-out button. Without a saved choice, the
 app opens in the operating system's color scheme. Each section has its own
 colors, the dock's included: graphite for the dashboard, blue for IT
-definitions, teal for the MD runner, dark red for History, purple for Art, gold
-for BeerJoy, and grey and white for Settings.
+definitions, teal for the MD runner, dark red for History, terracotta for
+Art, gold for BeerJoy, leaf green for Plants, London bus red for English, and
+grey and white for Settings.
 
 The application uses Java 21 with Spring Boot, React with TypeScript and
 Tailwind CSS, PostgreSQL with Flyway, and Docker Compose.

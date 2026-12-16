@@ -9,6 +9,8 @@ test.beforeEach(async ({ page }) => {
     'art-pictures',
     'beers',
     'plants',
+    'english-words?fresh=true',
+    'english-words/chapters',
   ])
     await page.route(`**/api/${path}`, (route) => route.fulfill({ json: [] }))
 })
@@ -29,7 +31,7 @@ test('the dock has no Dashboard link, the site name leads home, and the dashboar
   expect((await title.boundingBox())!.width).toBeLessThanOrEqual(1)
 })
 
-for (const width of [375, 820]) {
+for (const width of [375, 820, 1024]) {
   test(`at ${width}px the dock stays on top and keeps its links in a burger menu`, async ({
     page,
   }) => {

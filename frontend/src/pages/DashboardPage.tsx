@@ -10,6 +10,11 @@ import { useBeers } from '../features/beer/queries'
 import { beerTitle } from '../features/beer/list'
 import { useHistoryArticles } from '../features/history/queries'
 import { useMdFiles } from '../features/mdFiles/queries'
+import { phrases } from '../features/english/list'
+import {
+  useEnglishChapters,
+  useEnglishWords,
+} from '../features/english/queries'
 import { usePlants } from '../features/plants/queries'
 import type { Section } from '../utils/sections'
 import {
@@ -19,6 +24,8 @@ import {
   beerPath,
   definitionsPath,
   elementPath,
+  englishChapterPath,
+  englishPath,
   historyArticlePath,
   historyPath,
   mdFilePath,
@@ -317,6 +324,45 @@ function PlantsCard() {
   )
 }
 
+function EnglishCard() {
+  const { t, language } = useI18n()
+  const query = useEnglishChapters()
+  const fresh = useEnglishWords({ fresh: true })
+  const words = query.data
+    ?.filter((item) => item.chapter !== phrases)
+    .reduce((sum, item) => sum + item.count, 0)
+  return (
+    <SectionCard
+      id="dashboard-english"
+      section="english"
+      title={t.english}
+      linkLabel={t.openEnglish}
+      to={englishPath}
+      // The count stays visible when only the fresh words fail to load.
+      query={fresh.isError ? fresh : query}
+      loading={t.englishLoading}
+      count={
+        words === undefined
+          ? undefined
+          : formatCount(language, words, {
+              one: t.englishWordsOne,
+              few: t.englishWordsFew,
+              many: t.englishWordsMany,
+              other: t.englishWordsOther,
+            })
+      }
+      empty={words === 0 ? t.englishEmpty : fresh.data ? t.englishNoFresh : ''}
+      latest={[...(fresh.data ?? [])]
+        .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+        .slice(0, 3)
+        .map((item) => ({
+          to: `${englishChapterPath(item.chapter)}?search=${encodeURIComponent(item.word)}`,
+          label: item.word,
+        }))}
+    />
+  )
+}
+
 export function DashboardPage() {
   const { t } = useI18n()
   return (
@@ -330,6 +376,7 @@ export function DashboardPage() {
         <ArtCard />
         <BeerJoyCard />
         <PlantsCard />
+        <EnglishCard />
       </div>
     </>
   )

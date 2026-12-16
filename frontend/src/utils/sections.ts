@@ -3,6 +3,7 @@ import {
   artPath,
   beerJoyPath,
   definitionsPath,
+  englishPath,
   historyPath,
   mdRunnerPath,
   plantsPath,
@@ -16,6 +17,7 @@ export type Section =
   | 'art'
   | 'beerjoy'
   | 'plants'
+  | 'english'
   | 'settings'
   | 'neutral'
 
@@ -39,6 +41,7 @@ export function sectionOf(pathname: string): Section {
   if (matchPath({ path: artPath, end: false }, pathname)) return 'art'
   if (matchPath({ path: beerJoyPath, end: false }, pathname)) return 'beerjoy'
   if (matchPath({ path: plantsPath, end: false }, pathname)) return 'plants'
+  if (matchPath({ path: englishPath, end: false }, pathname)) return 'english'
   if (matchPath({ path: '/settings', end: false }, pathname)) return 'settings'
   return 'neutral'
 }

@@ -130,6 +130,7 @@ test('Art is a tab and its table shows name, artist and year and sorts by each',
     'Art',
     'BeerJoy',
     'Plants',
+    'English',
   ])
   await screen.findByRole('link', { name: 'Mona Lisa' })
   expect(rows()).toEqual([

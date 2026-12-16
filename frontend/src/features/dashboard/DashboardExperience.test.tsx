@@ -122,7 +122,7 @@ test('dashboard shows a card per section with definition count and latest change
   expect(document.title).toBe('Dashboard | Magpie')
 })
 
-test('main menu has six tabs and the settings icon opens Settings', async () => {
+test('main menu has seven tabs and the settings icon opens Settings', async () => {
   renderApp('/it-definitions')
   const main = await screen.findByRole('navigation', {
     name: 'Main navigation',
@@ -138,6 +138,7 @@ test('main menu has six tabs and the settings icon opens Settings', async () => 
     'Art',
     'BeerJoy',
     'Plants',
+    'English',
   ])
   expect(
     within(main).getByRole('link', { name: 'IT definitions' }),
