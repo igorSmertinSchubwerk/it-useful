@@ -25,6 +25,7 @@ import {
 } from '../elements/formStyles'
 import { validateImageFile } from '../elements/imageValidation'
 import { useCropImage } from '../images/cropContext'
+import { useFocusAfterUpload } from '../images/useFocusAfterUpload'
 import { inlineImagePath, uploadInlineImage } from '../elements/inlineImages'
 import { LanguageSwitch } from '../elements/LanguageSwitch'
 import { parseContentLanguage } from '../elements/list'
@@ -144,6 +145,7 @@ export function ArtPictureForm({
     return () => window.removeEventListener('beforeunload', warn)
   }, [isDirty])
   const locked = isSubmitting || upload.busy
+  const fileField = useFocusAfterUpload(upload.busy)
 
   async function chooseImage(file: File) {
     const invalid = validateImageFile(file)
@@ -331,6 +333,7 @@ export function ArtPictureForm({
               <UploadIcon />
               {upload.busy ? t.artImageUploading : t.artChooseImage}
               <input
+                ref={fileField}
                 type="file"
                 aria-label={t.artChooseImage}
                 aria-describedby="art-image-hint"

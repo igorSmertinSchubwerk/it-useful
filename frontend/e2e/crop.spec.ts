@@ -112,3 +112,128 @@ test('a beer image is first proposed in the card shape, and Whole image takes th
   await expect.poll(() => uploads).toHaveLength(2)
   expect(uploads[1]).toMatchObject({ width: 400, height: 200 })
 })
+
+test('focus returns to the file field when the crop step closes', async ({
+  page,
+}) => {
+  await serve(page)
+  await page.goto('/art/new')
+  const file = await picture(page)
+  const dialog = page.getByRole('dialog', { name: 'Choose the part to show' })
+  const choose = page.getByLabel('Choose picture')
+
+  for (const leave of [
+    () => page.keyboard.press('Escape'),
+    () => dialog.getByRole('button', { name: 'Cancel' }).click(),
+    () => dialog.getByRole('button', { name: 'Use image' }).click(),
+  ]) {
+    await choose.focus()
+    await choose.setInputFiles(file)
+    await expect(dialog.getByRole('img', { name: 'canvas.png' })).toBeVisible()
+    await leave()
+    await expect(dialog).toHaveCount(0)
+    await expect(choose).toBeFocused()
+  }
+})
+
+for (const [path, field] of [
+  ['/art/new', 'Choose picture'],
+  ['/beerjoy/new', 'Add image'],
+  ['/plants/new', 'Add photo'],
+])
+  test(`${path}: focus is back on the file field after the upload that follows the crop step`, async ({
+    page,
+  }) => {
+    const uploads = await serve(page)
+    await page.goto(path)
+    const choose = page.getByLabel(field)
+    await choose.focus()
+    await choose.setInputFiles(await picture(page))
+    await page.getByRole('button', { name: 'Use image' }).click()
+    await expect.poll(() => uploads).toHaveLength(1)
+    await expect(choose).toBeEnabled()
+    await expect(choose).toBeFocused()
+  })
+
+test('an upload leaves the focus alone when someone moved on meanwhile', async ({
+  page,
+}) => {
+  await serve(page)
+  let release = () => {}
+  const held = new Promise<void>((resolve) => (release = resolve))
+  await page.route('**/api/inline-images', async (route) => {
+    await held
+    await route.fulfill({ status: 201, json: { name: stored } })
+  })
+  await page.goto('/art/new')
+  const choose = page.getByLabel('Choose picture')
+  await choose.setInputFiles(await picture(page))
+  await page.getByRole('button', { name: 'Use image' }).click()
+  await expect(choose).toBeDisabled()
+  const tab = page.getByRole('tab').first()
+  await tab.focus()
+  release()
+  await expect(choose).toBeEnabled()
+  await expect(tab).toBeFocused()
+})
+
+test('a double click on Use image keeps every image of the round', async ({
+  page,
+}) => {
+  await page.goto('/it-definitions/new')
+  const file = await picture(page)
+  await page
+    .locator('input[type="file"][multiple]')
+    .setInputFiles([file, { ...file, name: 'second.png' }])
+  const dialog = page.getByRole('dialog', { name: 'Choose the part to show' })
+  const box = (await dialog
+    .getByRole('img', { name: 'canvas.png' })
+    .boundingBox())!
+  await page.mouse.move(box.x + 20, box.y + 20)
+  await page.mouse.down()
+  await page.mouse.move(box.x + 120, box.y + 80, { steps: 5 })
+  await page.mouse.up()
+  const use = dialog.getByRole('button', { name: 'Use image' })
+  await use.evaluate((button: HTMLButtonElement) => {
+    button.click()
+    button.click()
+  })
+  await expect(dialog.getByRole('img', { name: 'second.png' })).toBeVisible()
+  // Time for the late answer of the second click to do its damage.
+  await page.waitForTimeout(300)
+  await use.click()
+  await expect(dialog).toHaveCount(0)
+  await expect(
+    page.getByRole('region', { name: 'Images' }).getByRole('listitem'),
+  ).toHaveCount(2)
+})
+
+test('an image placed in the text editor leaves the focus in the text', async ({
+  page,
+}) => {
+  await serve(page)
+  await page.goto('/history/new')
+  const insert = page.locator('input[type="file"]').first()
+  await insert.focus()
+  await insert.setInputFiles(await picture(page))
+  await page.getByRole('button', { name: 'Use image' }).click()
+  const text = page.locator('[contenteditable="true"]').first()
+  await expect(text.getByRole('img')).toHaveCount(1)
+  await expect(insert).toBeEnabled()
+  await expect(text).toBeFocused()
+})
+
+test('a failed upload in the text editor returns the focus to its image button', async ({
+  page,
+}) => {
+  await page.route('**/api/inline-images', (route) =>
+    route.fulfill({ status: 500, json: { code: 'internal_error' } }),
+  )
+  await page.goto('/history/new')
+  const insert = page.locator('input[type="file"]').first()
+  await insert.focus()
+  await insert.setInputFiles(await picture(page))
+  await page.getByRole('button', { name: 'Use image' }).click()
+  await expect(page.getByRole('alert').first()).toBeVisible()
+  await expect(insert).toBeFocused()
+})

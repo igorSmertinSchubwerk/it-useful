@@ -26,6 +26,7 @@ import {
 } from '../elements/formStyles'
 import { validateImageFile } from '../elements/imageValidation'
 import { useCropImage } from '../images/cropContext'
+import { useFocusAfterUpload } from '../images/useFocusAfterUpload'
 import { inlineImagePath, uploadInlineImage } from '../elements/inlineImages'
 import { LanguageSwitch } from '../elements/LanguageSwitch'
 import { parseContentLanguage } from '../elements/list'
@@ -135,6 +136,7 @@ export function PlantForm({
     return () => window.removeEventListener('beforeunload', warn)
   }, [isDirty])
   const locked = isSubmitting || upload.busy
+  const fileField = useFocusAfterUpload(upload.busy)
   const setImages = (next: string[]) =>
     setValue('imageNames', next, { shouldDirty: true })
 
@@ -350,6 +352,7 @@ export function PlantForm({
               <UploadIcon />
               {upload.busy ? t.plantImageUploading : t.plantAddImage}
               <input
+                ref={fileField}
                 type="file"
                 aria-label={t.plantAddImage}
                 aria-describedby="plant-images-hint"

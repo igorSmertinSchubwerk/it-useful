@@ -33,11 +33,15 @@ export function DeletePlantDialog({
     onSuccess: async () => {
       client.removeQueries({ queryKey: plantKeys.detail(plant.id) })
       await client.invalidateQueries({ queryKey: plantKeys.all })
+      dialog.current?.close()
       onDeleted()
     },
   })
   function dismiss() {
-    if (!mutation.isPending) onCancel()
+    if (mutation.isPending) return
+    // The browser gives the focus back only when an attached dialog closes.
+    dialog.current?.close()
+    onCancel()
   }
   return (
     <dialog

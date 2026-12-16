@@ -129,6 +129,11 @@ release.
 
 ### Fixed
 
+- Focus returns to the button that opened a dialog when the dialog closes, and
+  to the page heading after a delete, in MD runner, History, Art, BeerJoy and
+  Plants. It also returns to the file field after an image upload.
+- A double click on "Use image" no longer loses the images of a definition that
+  were chosen together.
 - Saving or uploading in a tab that was open during an update of the server no
   longer fails with "The request could not be completed". The app fetches the
   new security token and repeats the request once.

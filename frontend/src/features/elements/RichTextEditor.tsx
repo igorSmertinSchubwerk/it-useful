@@ -11,6 +11,7 @@ import { ImageIcon, LinkIcon } from '../../components/icons'
 import { localizeApiError } from '../../i18n/errors'
 import { isInlineImagePath, uploadInlineImage } from './inlineImages'
 import { useCropImage } from '../images/cropContext'
+import { useFocusAfterUpload } from '../images/useFocusAfterUpload'
 import { useI18n } from '../../i18n/context'
 import type { MessageKey } from '../../i18n/messages'
 
@@ -157,6 +158,7 @@ export function RichTextEditor({
   const [image, setImage] = useState<{ busy: boolean; error?: unknown }>({
     busy: false,
   })
+  const imageField = useFocusAfterUpload(image.busy)
   const attributes = {
     id,
     role: 'textbox',
@@ -321,6 +323,7 @@ export function RichTextEditor({
               {image.busy ? t.imageInserting : t.formatImage}
             </span>
             <input
+              ref={imageField}
               type="file"
               aria-label={t.formatImage}
               disabled={disabled || image.busy}
