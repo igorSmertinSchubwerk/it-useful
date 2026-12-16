@@ -40,20 +40,37 @@ export function EnglishChapterPage() {
   const chapter = parseChapter(useParams().chapter)
   // The key starts a fresh search and order when the address names another chapter.
   return chapter ? (
-    <Chapter key={chapter} chapter={chapter} />
+    <WordTable key={chapter} chapter={chapter} />
   ) : (
     <NotFoundPage />
   )
 }
 
-function Star({ word }: { word: EnglishWord }) {
+/** All entries with a star, words and phrases together. */
+export function EnglishFreshPage() {
+  return <WordTable chapter={null} />
+}
+
+function Star({
+  word,
+  onMark,
+  onLeave,
+}: {
+  word: EnglishWord
+  onMark: () => void
+  /** For a list that an entry leaves with its star. Runs while the row is still there. */
+  onLeave?: (row: HTMLTableRowElement) => void
+}) {
   const canEdit = useCanEdit()
   const { t, language } = useI18n()
   const client = useQueryClient()
+  const button = useRef<HTMLButtonElement>(null)
   const mutation = useMutation({
     mutationFn: () => englishApi.markFresh(word.id, !word.fresh),
     retry: false,
     onSuccess: (saved) => {
+      if (!saved.fresh && document.activeElement === button.current)
+        onLeave?.(button.current!.closest('tr')!)
       // The open table changes in place. Only the list of fresh entries must load again.
       client.setQueriesData<EnglishWord[]>(
         { queryKey: englishKeys.lists },
@@ -73,14 +90,21 @@ function Star({ word }: { word: EnglishWord }) {
   return (
     <>
       <button
+        ref={button}
         type="button"
         aria-pressed={word.fresh}
         aria-label={`${t.englishFresh}: ${word.word}`}
         title={t.englishFresh}
         // A disabled button would lose the keyboard focus.
         aria-disabled={mutation.isPending}
+        // The focus moves on when a row leaves, so a held key would clear the list.
+        onKeyDown={(event) => {
+          if (event.repeat) event.preventDefault()
+        }}
         onClick={() => {
-          if (!mutation.isPending) mutation.mutate()
+          if (mutation.isPending) return
+          onMark()
+          mutation.mutate()
         }}
         className={`inline-flex size-9 cursor-pointer items-center justify-center rounded-full hover:bg-line aria-disabled:opacity-50 ${word.fresh ? 'text-brand' : 'text-muted'}`}
       >
@@ -95,11 +119,14 @@ function Star({ word }: { word: EnglishWord }) {
   )
 }
 
-function Chapter({ chapter }: { chapter: string }) {
+/** The entries of a chapter, or every fresh entry when the chapter is null. */
+function WordTable({ chapter }: { chapter: string | null }) {
   const canEdit = useCanEdit()
   const { t, language } = useI18n()
   const [params] = useSearchParams()
-  const query = useEnglishWords({ chapter })
+  const query = useEnglishWords(
+    chapter === null ? { fresh: true } : { chapter },
+  )
   const [search, setSearch] = useState(params.get('search') ?? '')
   const [sort, setSort] = useState<WordSort>({ key: 'word', descending: false })
   const [edited, setEdited] = useState<EnglishWord | 'new' | null>(null)
@@ -107,7 +134,22 @@ function Chapter({ chapter }: { chapter: string }) {
   const [deleted, setDeleted] = useState(false)
   const heading = useRef<HTMLHeadingElement>(null)
   const isPhrases = chapter === phrases
-  const items = selectWords(query.data ?? [], search, sort)
+  const isFresh = chapter === null
+  const title = isFresh
+    ? t.englishSetFresh
+    : isPhrases
+      ? t.englishPhrases
+      : chapter
+  // The loaded list can still hold an entry that just lost its star.
+  const entries = isFresh
+    ? query.data?.filter((word) => word.fresh)
+    : query.data
+  const items = selectWords(entries ?? [], search, sort)
+  /** Keeps the keyboard in the list when the row with the focus disappears. */
+  function focusNeighbour(row: HTMLTableRowElement) {
+    const next = row.nextElementSibling ?? row.previousElementSibling
+    ;(next?.querySelector('button') ?? heading.current)?.focus()
+  }
   function openEditor(target: EnglishWord | 'new') {
     setDeleted(false)
     setEdited(target)
@@ -136,7 +178,7 @@ function Chapter({ chapter }: { chapter: string }) {
           tabIndex={-1}
           className="text-3xl font-bold tracking-tight sm:text-4xl"
         >
-          {`${t.english}: ${isPhrases ? t.englishPhrases : chapter}`}
+          {`${t.english}: ${title}`}
         </h1>
       </div>
       {query.isError && (
@@ -182,30 +224,38 @@ function Chapter({ chapter }: { chapter: string }) {
           {deleted ? `${t.englishDeleted} ` : ''}
           {query.isPending ? (
             t.englishLoading
-          ) : query.data ? (
+          ) : entries ? (
             <>
               <span className="max-sm:sr-only">{t.results}: </span>
-              {items.length} / {query.data.length}
+              {items.length} / {entries.length}
             </>
           ) : (
             ''
           )}
         </p>
       </div>
-      {query.data &&
+      {entries &&
         (items.length === 0 ? (
           <p className={cardClass}>
-            {query.data.length === 0 ? t.englishEmpty : t.englishNoMatches}
+            {entries.length > 0
+              ? t.englishNoMatches
+              : isFresh
+                ? t.englishNoFresh
+                : t.englishEmpty}
           </p>
         ) : (
           <div className="min-w-0 overflow-auto rounded-2xl border border-line bg-surface shadow-sm">
             <table className="w-full text-left [overflow-wrap:normal] max-sm:text-sm">
-              <caption className="sr-only">
-                {isPhrases ? t.englishPhrases : chapter}
-              </caption>
+              <caption className="sr-only">{title}</caption>
               <thead>
                 <tr>
-                  {sortHeader('fresh', t.englishFresh, `${headClass} w-px`)}
+                  {isFresh ? (
+                    <th scope="col" className={`${headClass} w-px`}>
+                      <span className="sr-only">{t.englishFresh}</span>
+                    </th>
+                  ) : (
+                    sortHeader('fresh', t.englishFresh, `${headClass} w-px`)
+                  )}
                   {sortHeader(
                     'word',
                     isPhrases ? t.englishPhrase : t.englishWord,
@@ -230,7 +280,11 @@ function Chapter({ chapter }: { chapter: string }) {
                     className="border-b border-line last:border-0 hover:bg-canvas"
                   >
                     <td className="px-2 py-2 text-center">
-                      <Star word={word} />
+                      <Star
+                        word={word}
+                        onMark={() => setDeleted(false)}
+                        onLeave={isFresh ? focusNeighbour : undefined}
+                      />
                     </td>
                     <th
                       scope="row"
@@ -308,7 +362,7 @@ function Chapter({ chapter }: { chapter: string }) {
           <BackIcon />
           {t.englishBack}
         </Link>
-        {canEdit && (
+        {canEdit && !isFresh && (
           <button
             type="button"
             className={dockPrimaryClass}
@@ -320,7 +374,7 @@ function Chapter({ chapter }: { chapter: string }) {
       </div>
       {edited && (
         <WordDialog
-          chapter={chapter}
+          chapter={edited === 'new' ? chapter! : edited.chapter}
           word={edited === 'new' ? undefined : edited}
           onCancel={() => setEdited(null)}
           onSaved={(saved) => {

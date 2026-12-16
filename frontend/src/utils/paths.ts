@@ -37,6 +37,7 @@ export function plantPath(id: string, edit = false) {
 
 export const englishPath = '/english'
 export const englishLearnPath = '/english/learn'
+export const englishFreshPath = '/english/fresh'
 
 /** A chapter is a letter from A to Z or PHRASES. */
 export function englishChapterPath(chapter: string) {

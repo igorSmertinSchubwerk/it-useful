@@ -14,6 +14,9 @@ test.beforeEach(async ({ page }) => {
   await page.route('**/api/english-words?chapter=A', (route) =>
     route.fulfill({ json: words }),
   )
+  await page.route('**/api/english-words?fresh=true', (route) =>
+    route.fulfill({ json: words.filter((word) => word.fresh) }),
+  )
   await page.route('**/api/english-words/*', (route) => {
     const id = route.request().url().split('/').at(-1)!
     if (route.request().method() === 'DELETE') {
@@ -64,4 +67,45 @@ test('the star keeps the focus, so the keyboard can take the mark back', async (
   await expect(star).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(star).toHaveAttribute('aria-pressed', 'false')
+})
+
+test('taking stars away in the fresh words keeps the keyboard in the list, and the heading gets the focus after the last one', async ({
+  page,
+}) => {
+  for (const word of ['abandon', 'apple']) {
+    const star = page.getByRole('button', { name: `Fresh: ${word}` })
+    await star.click()
+    await expect(star).toHaveAttribute('aria-pressed', 'true')
+  }
+  await page.goto('/english/fresh')
+  const first = page.getByRole('button', { name: 'Fresh: abandon' })
+  const second = page.getByRole('button', { name: 'Fresh: apple' })
+  await first.press('Enter')
+  await expect(first).toHaveCount(0)
+  await expect(second).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(second).toHaveCount(0)
+  await expect(page.getByRole('heading', { level: 1 })).toBeFocused()
+})
+
+test('the last row hands the focus to the one above, and a held key takes only one star away', async ({
+  page,
+}) => {
+  for (const word of ['abandon', 'apple']) {
+    const star = page.getByRole('button', { name: `Fresh: ${word}` })
+    await star.click()
+    await expect(star).toHaveAttribute('aria-pressed', 'true')
+  }
+  await page.goto('/english/fresh')
+  const first = page.getByRole('button', { name: 'Fresh: abandon' })
+  const second = page.getByRole('button', { name: 'Fresh: apple' })
+  await second.focus()
+  await page.keyboard.down('Enter')
+  await expect(second).toHaveCount(0)
+  await expect(first).toBeFocused()
+  // A second down without an up is what a held key sends.
+  await page.keyboard.down('Enter')
+  await page.keyboard.up('Enter')
+  await page.waitForTimeout(400)
+  await expect(first).toHaveAttribute('aria-pressed', 'true')
 })

@@ -17,7 +17,10 @@ import { ArtEditorPage } from '../pages/ArtEditorPage'
 import { BeerListPage } from '../pages/BeerListPage'
 import { BeerPage } from '../pages/BeerPage'
 import { BeerEditorPage } from '../pages/BeerEditorPage'
-import { EnglishChapterPage } from '../pages/EnglishChapterPage'
+import {
+  EnglishChapterPage,
+  EnglishFreshPage,
+} from '../pages/EnglishChapterPage'
 import { EnglishLearnPage } from '../pages/EnglishLearnPage'
 import { EnglishPage } from '../pages/EnglishPage'
 import { PlantCalendarPage } from '../pages/PlantCalendarPage'
@@ -177,6 +180,7 @@ export function AppRoutes() {
           />
           <Route path="english" element={<EnglishPage />} />
           <Route path="english/learn" element={<EnglishLearnPage />} />
+          <Route path="english/fresh" element={<EnglishFreshPage />} />
           <Route path="english/:chapter" element={<EnglishChapterPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>

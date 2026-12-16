@@ -87,6 +87,8 @@ release.
   its Russian translation. Admins add, edit, delete and star entries. Learning
   cards show a word, a translation or synonyms first and the whole entry on a
   click, for all words, the fresh ones or the phrases.
+- A page with all fresh English words and phrases, linked above the letters.
+  An entry leaves it when its star is taken away.
 - Plants: a seventh section in leaf green with the 22 house plants of the
   passports, each with two photos, passport and care in English, German and
   Russian. It switches between gallery and table, a plant page shows its own
